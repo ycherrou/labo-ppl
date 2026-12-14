@@ -3,7 +3,7 @@
 Recueil animé pour préparer la PPL au Maroc, du premier jour à l'examen.
 
 **Site en ligne : https://ycherrou.github.io/labo-ppl/**
-67 simulateurs interactifs (2D et 3D) répartis en 12 rubriques, avec formules, points à retenir, QCM corrigés et examen blanc.
+72 simulateurs interactifs (2D et 3D) répartis en 13 rubriques, avec formules, points à retenir, QCM corrigés et examen blanc.
 
 Le site tient en une seule page statique : pas de serveur, pas de base de données, pas de compte, pas de traceur.
 La progression de chaque visiteur (curseurs, cases cochées du parcours) est gardée dans son propre navigateur (localStorage).
@@ -57,7 +57,8 @@ Chaque simulateur a sa propre ancre, pratique pour partager un lien précis ou l
 |---|---|
 | Débuter | L'avion (`#avion`) · Les trois axes (`#axes`) · Le tableau de bord (`#tableau`) · Ton parcours PPL (`#parcours`) |
 | Réglementation | Suis-je en VMC ? (`#vmc`) · Espaces aériens (`#espaces`) · Niveaux de croisière (`#niveaux`) · Hauteurs minimales (`#hauteurs`) · Zones P, R, D (`#zones`) · Plan de vol (`#pdv`) · Météo qui se dégrade (`#degradation`) · Signaux (`#signaux`) · Transpondeur et interception (`#transpondeur`) · Priorités de passage (`#priorites`) · Jour et nuit (`#jour`) |
-| Aéronef | Moteur et magnétos (`#moteur4t`) · Carburateur (`#carbu`) · Circuits électrique et carburant (`#circuits`) · Gyroscope (`#gyro`) · Pitot-statique (`#pitot`) · Compas et bille (`#compas`) |
+| Aéronef | Moteur et magnétos (`#moteur4t`) · Carburateur (`#carbu`) · Circuits électrique et carburant (`#circuits`) |
+| Instruments | Pitot-statique (`#pitot`) · Anémomètre (`#anemo`) · Altimètre (`#altim`) · Variomètre (`#vario`) · Gyroscope (`#gyro`) · Instruments gyroscopiques (`#gyroinst`) · Compas et bille (`#compas`) · Instruments moteur (`#instmot`) |
 | Mécanique du vol | Forces en vol (`#forces`) · Profil et polaire (`#polaire`) · Courbes de puissance (`#puissance`) · Centrage et stabilité (`#stabilite`) · Effets moteur (`#moteur`) · Vrille (`#vrille`) · Effet de sol (`#effetsol`) · Turbulence de sillage (`#sillage`) · Compensateur (trim) (`#trim`) |
 | Performances | Masse et centrage (`#centrage`) · Décollage et atterrissage (`#distances`) · Lire un abaque (`#abaque`) · Carburant et réserves (`#carburant`) · Vitesses Vi, Vp, Vs (`#vitesses`) |
 | Facteurs humains | Hypoxie (`#hypoxie`) · Oreille interne (`#oreille`) · Illusions visuelles (`#illusions`) · Voir et éviter (`#collision`) |

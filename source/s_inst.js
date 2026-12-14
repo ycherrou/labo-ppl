@@ -30,7 +30,7 @@ function draw(c,m){
 const DIAG={ok:['Tout est normal : les trois instruments lisent juste.',''],pitot:['Pitot bouché, purge comprise : la pression totale est piégée. Le badin réagit comme un altimètre : il augmente en montée et diminue en descente.','bad'],
   entree:['Entrée bouchée, purge libre : la pression totale fuit par la purge. Le badin chute vers zéro.','bad'],statique:['Prise statique bouchée : altimètre figé, variomètre à zéro, badin faux (il sous-indique en montée et sur-indique en descente).','bad'],
   secours:['Prise de secours en cabine : la pression y est un peu plus basse. Altimètre et badin indiquent un peu trop, le variomètre fait un bref saut vers le haut.','warn']};
-reg({id:'pitot',grp:'aero',tab:'Pitot-statique',title:'Circuit Pitot-statique et pannes',
+reg({id:'pitot',grp:'inst',o:10,tab:'Pitot-statique',title:'Circuit Pitot-statique et pannes',
   lead:'Choisis une panne puis fais monter ou descendre l\'avion : compare ce qu\'indiquent le badin, l\'altimètre et le variomètre avec les valeurs réelles. Temps accéléré ×3.',
   ctl:[{k:'pan',t:'s',l:'Panne',v:'pitot',o:Object.entries(PAN),on:c=>cap(c)},{k:'man',t:'s',l:'Manœuvre',v:'monte',o:[['monte','Monter à 700 ft/min'],['palier','Palier'],['desc','Descendre à 700 ft/min']]},
     {k:'vi',l:'Vitesse réelle tenue',min:60,max:150,v:90,u:'kt'},{t:'b',b:[['Recommencer à 3 000 ft',c=>{c.st.h=3000;cap(c)}]]}],
@@ -60,7 +60,7 @@ reg({id:'pitot',grp:'aero',tab:'Pitot-statique',title:'Circuit Pitot-statique et
 
 { /* --- Compas et bille-aiguille --- */
 const V=100*KT;
-reg({id:'compas',grp:'aero',tab:'Compas et bille',title:'Compas magnétique et bille-aiguille',
+reg({id:'compas',grp:'inst',o:70,tab:'Compas et bille',title:'Compas magnétique et bille-aiguille',
   lead:'Fais virer l\'avion : le compas retarde vers le nord et avance vers le sud, il s\'affole en accélération. La bille montre si le virage est symétrique.',
   ctl:[{k:'phi',l:'Inclinaison',min:-30,max:30,v:15,f:v=>v===0?'0°':`${Math.abs(v)}° ${v>0?'à droite':'à gauche'}`},{k:'rud',l:'Palonnier',min:-1,max:1,st:.05,v:0,f:v=>Math.abs(v)<.01?'neutre':`${fr(Math.abs(v)*100)} % ${v>0?'à droite':'à gauche'}`},
     {k:'acc',l:'Accélération',min:-3,max:3,st:.5,v:0,f:v=>v===0?'vitesse constante':`${v>0?'accélère':'décélère'} ${fr(Math.abs(v),1)} kt/s`},{k:'lat',l:'Latitude',min:0,max:60,v:34,f:v=>v+'° N'},

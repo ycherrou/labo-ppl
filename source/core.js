@@ -86,7 +86,7 @@ function place3(el,p,cam,w,h,txt){
 }
 
 /* ===== Cadre des simulateurs ===== */
-const GROUPS=[['deb','Débuter'],['regl','Réglementation'],['aero','Aéronef'],['vol','Mécanique du vol'],['perf','Performances'],['fh','Facteurs humains'],['meteo','Météo'],['nav','Navigation'],['proc','Procédures'],['radio','Radio'],['pilot','En vol'],['rev','Révision']];
+const GROUPS=[['deb','Débuter'],['regl','Réglementation'],['aero','Aéronef'],['inst','Instruments'],['vol','Mécanique du vol'],['perf','Performances'],['fh','Facteurs humains'],['meteo','Météo'],['nav','Navigation'],['proc','Procédures'],['radio','Radio'],['pilot','En vol'],['rev','Révision']];
 const SIMS=[];const reg=s=>SIMS.push(s);
 const KEY='labo-ppl-v1';let store={};
 try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}

@@ -241,7 +241,7 @@ reg({id:'circuits',grp:'aero',tab:'Circuits électrique et carburant',title:'Cir
 }
 
 { /* --- Le gyroscope --- */
-reg({id:'gyro',grp:'aero',tab:'Gyroscope',title:'Le gyroscope : rigidité et précession',
+reg({id:'gyro',grp:'inst',o:50,tab:'Gyroscope',title:'Le gyroscope : rigidité et précession',
   lead:'Une toupie lancée garde son axe dans l\'espace (rigidité) ; poussée, elle réagit 90° plus loin dans le sens de rotation (précession). Les instruments gyroscopiques utilisent ces deux propriétés.',
   ctl:[{k:'m',t:'s',l:'Propriété',v:'rig',o:[['rig','Rigidité dans l\'espace'],['pre','Précession'],['der','Dérive du conservateur de cap']]},{k:'bk',l:'Inclinaison de l\'avion',min:-60,max:60,v:30,f:v=>sg(v)+'°',when:S=>S.m==='rig'},{k:'lat',l:'Latitude',min:0,max:60,v:34,f:v=>v+'° N',when:S=>S.m==='der'},{k:'min',l:'Temps écoulé depuis le recalage',min:0,max:60,st:5,v:15,u:'min',when:S=>S.m==='der'},playCtl()],
   stage:'<svg class="full"></svg>',
