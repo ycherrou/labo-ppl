@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labo PPL</title>
+<meta name="claude:search" content="Recueil animé de 67 simulateurs interactifs en onglets pour préparer le brevet de pilote privé (PPL) au Maroc, du premier jour à l'examen. On règle des curseurs et on voit en 2D ou en 3D les forces en vol, la réglementation VFR, la météo, la navigation, les procédures, la radio et le pilotage, avec formules et points à retenir. Comprend un parcours pas à pas, des QCM corrigés par matière et un examen blanc.">
+<meta name="description" content="Labo PPL : 67 simulateurs animés et gratuits pour préparer le brevet de pilote privé (PPL) au Maroc. Mécanique du vol, réglementation VFR, météo, navigation, procédures, radio, QCM et examen blanc.">
+<meta name="theme-color" content="#1f5fa8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Labo PPL : recueil animé pour préparer la PPL au Maroc">
+<meta property="og:description" content="67 simulateurs interactifs, du premier jour à l'examen : forces en vol, VFR, météo, navigation, radio, QCM corrigés.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fa8'/%3E%3Cpath d='M32 8l4 14 20 10v5l-20-4-1 13 7 6v4l-10-3-10 3v-4l7-6-1-13-20 4v-5l20-10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f151b);--ink:light-dark(#121a22,#e6edf3);--mut:light-dark(#56636f,#9badbb);--line:light-dark(#dfe5ea,#26323d);--soft:light-dark(#e4f0fa,#172636);--stage:light-dark(#f3f7fa,#111a22);--sky:#1f5fa8;--skyi:light-dark(#1f5fa8,#86b6ff);--hi:light-dark(#c2410c,#ff8a5c);--ok:light-dark(#137a3a,#5fd08a);--bad:light-dark(#c62828,#ff7070);--warn:light-dark(#9a5b00,#ffb347)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;line-height:1.05;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ff5a1f;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:900px){body{display:block;height:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sky);color:#fff;padding:8px max(16px,2vw);display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;justify-content:space-between}
+header h1{font-size:clamp(30px,3.2vw,38px);font-weight:700}
+header p{margin:0;font-size:15px;opacity:.9}
+#grp{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+#grp button{flex:none;min-height:44px;padding:0 11px;border:0;border-radius:8px;background:transparent;color:#fff;font-weight:600}
+#grp button:hover{background:rgba(255,255,255,.15)}
+#grp button[aria-selected=true]{background:#fff;color:var(--sky)}
+#sub{display:flex;gap:6px;overflow-x:auto;padding:6px max(16px,2vw);border-bottom:1px solid var(--line);background:var(--bg)}
+#sub button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);font-weight:600}
+#sub button:hover{border-color:var(--skyi)}
+#sub button[aria-selected=true]{background:var(--soft);border-color:var(--skyi);color:var(--skyi)}
+</style>
+<header>
+  <div><h1>Labo PPL</h1><p>Recueil animé pour préparer la PPL au Maroc, du premier jour à l'examen</p></div>
+  <nav id="grp" role="tablist" aria-label="Matières"></nav>
+</header>
+<nav id="sub" role="tablist" aria-label="Simulateurs"></nav>
+
+<style>
+main{flex:1;min-height:0;position:relative}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,430px);height:100%}
+.stage{position:relative;overflow:hidden;background:var(--stage);min-height:0}
+.stage.drag{touch-action:none}
+.stage.skyb{background:linear-gradient(#5d97d3,#cfe2f1)}
+.full{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage svg{font-family:Barlow,sans-serif;font-size:14px;fill:var(--ink)}
+.stage svg text{pointer-events:none}
+.stage svg .halo{paint-order:stroke;stroke:var(--stage);stroke-width:4px;stroke-linejoin:round}
+.stage svg .tk{font-size:13px;fill:var(--mut)}
+.stage svg .al{font-size:13px;fill:var(--mut);font-weight:600}
+.stage svg .gl{stroke:var(--line)}
+.stage svg .ax{stroke:var(--mut)}
+.labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lab{position:absolute;left:0;top:0;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.93);color:#121a22;font:600 13px/1.3 Barlow,sans-serif;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.lab i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.ovl{position:absolute;padding:8px 12px;border-radius:12px;background:rgba(14,20,27,.84);color:#fff;font-size:14px;line-height:1.35}
+.side{overflow-y:auto;padding:18px 20px 28px;border-left:1px solid var(--line);background:var(--bg)}
+.side h2{font-size:28px;font-weight:700}
+.lead{margin:6px 0 10px;color:var(--mut)}
+.side h3.h3{font-size:22px;font-weight:700;margin:22px 0 4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;margin:4px 0}
+.row span{font-weight:600}
+.row output{font-weight:700;font-variant-numeric:tabular-nums;color:var(--hi)}
+.row input,.row select{grid-column:1/-1;width:100%;margin:0}
+.row input{height:36px;accent-color:var(--sky)}
+.row select{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;line-height:1.25}
+.chk input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--sky)}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.btn{min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-weight:600}
+.btn:hover{border-color:var(--skyi)}
+.sub{font:600 15px/1.3 Barlow,sans-serif;color:var(--mut);margin:12px 0 0}
+.note{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--soft);font-weight:500;line-height:1.35}
+.note.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.note.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.note.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px;margin:16px 0 4px}
+.fig small{display:block;font-size:13px;color:var(--mut);line-height:1.2}
+.fig b{font:700 27px/1.15 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums}
+.fig em{font-style:normal;font-size:14px;color:var(--mut);margin-left:3px}
+.fig.key b{color:var(--hi)}
+.fx{padding:9px 0;border-top:1px solid var(--line)}
+.fx:first-child{border-top:0}
+.fx h4{margin:0;font:600 14px/1.3 Barlow,sans-serif;color:var(--mut)}
+.fx .eq{font:600 20px/1.25 'Barlow Condensed',sans-serif;margin:2px 0}
+.fx .num{margin:0;font-size:15px;font-variant-numeric:tabular-nums}
+.fx .num b{color:var(--hi)}
+.ret{margin:0;padding-left:1.1em}
+.ret li{margin:7px 0}
+.extra{margin-top:14px}
+.extra table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.extra th,.extra td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right}
+.extra th:first-child,.extra td:first-child{text-align:left}
+.extra th{font-size:13px;color:var(--mut);font-weight:600}
+.extra tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
+.extra tr.cur td{background:var(--soft);font-weight:700}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.6em;align-items:center;gap:8px;margin:5px 0;font-size:15px}
+.bar div{height:14px;border-radius:7px;background:var(--soft);position:relative}
+.bar div i{display:block;height:100%;border-radius:7px}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}
+.bar small{display:block;font-size:13px;color:var(--mut);line-height:1.1}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.chain span{padding:6px 10px;border-radius:8px;background:var(--soft);font-weight:700}
+.chain em{font-style:normal;color:var(--mut);font-size:14px}
+.foot{font-size:13px;color:var(--mut);margin:18px 0 0}
+.nogl{position:absolute;left:16px;right:16px;top:40%;margin:0;padding:12px 16px;border-radius:10px;background:var(--bg);color:var(--ink)}
+@media(max-width:900px){main{flex:none}.sim{display:block;height:auto}.stage{height:60vh;min-height:360px}.side{border:0;overflow:visible}}
+</style>
+<style>
+.hst{overflow:auto;padding:18px max(16px,3vw)}
+.prog{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.prog div{height:100%;background:var(--ok)}
+.pt{margin:6px 0 10px;color:var(--mut);font-size:14px}
+.steps{margin:0;padding-left:1.4em}.steps li{margin:0 0 12px;padding:8px 12px;border-radius:10px;border:1px solid var(--line)}
+.steps li b{display:block}.steps li span{display:block;color:var(--mut);font-size:15px}.steps li.done{opacity:.6}.steps li.done b::after{content:" ✓";color:var(--ok)}
+.steps li.next{border-color:var(--hi);background:color-mix(in srgb,var(--hi) 8%,transparent)}.steps .btn{margin-top:8px}
+.fpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fpl button{text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:56px}
+.fpl button small{display:block;font-size:13px;color:var(--mut);line-height:1.2}.fpl button b{font:700 18px/1.3 'Barlow Condensed',monospace}
+.fpl button.on{border-color:var(--hi);box-shadow:0 0 0 2px var(--hi)}
+.tl{position:relative;height:74px;margin:28px 0 10px}.tlb{position:absolute;top:0;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink);overflow:hidden}
+.tl i{position:absolute;top:40px;font-style:normal;font-size:13px;color:var(--mut);transform:translateX(-50%);white-space:nowrap;border-left:2px solid var(--ink);padding-left:4px}
+.qz{max-width:760px;margin:0 auto}.qz h3{font:700 24px/1.2 'Barlow Condensed',sans-serif;margin:6px 0 14px}
+.qz .op{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;min-height:48px}
+.qz .op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.qz .op.ko{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.qz .ex{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--soft)}.qz .meta{color:var(--mut);font-size:14px}
+.dlg{display:grid;gap:8px;max-width:760px;margin:0 auto}.dlg p{margin:0;padding:10px 14px;border-radius:12px;max-width:85%;line-height:1.35}
+.dlg .pi{background:color-mix(in srgb,#2563eb 14%,transparent);justify-self:start}.dlg .at{background:color-mix(in srgb,#0b9a87 16%,transparent);justify-self:end}
+.dlg p small{display:block;font-size:13px;color:var(--mut)}.dlg p.off{opacity:.25}
+.metar{font:600 18px/1.4 'Barlow Condensed',monospace;padding:10px 12px;border-radius:8px;background:var(--soft);word-break:break-word}
+.tok{display:inline-block;margin:2px;padding:1px 6px;border-radius:6px;cursor:pointer}.tok.on{background:var(--hi);color:#fff}
+textarea.in{width:100%;min-height:70px;font:16px/1.4 monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+</style>
+<main id="main" aria-live="off"></main>
