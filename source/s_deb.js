@@ -20,42 +20,25 @@ const PARTS={
   statique:['Prise statique','Un petit orifice sur le flanc : il capte la pression de l\'air ambiant pour l\'altimètre, le variomètre et le badin.'],
   reserv:['Réservoirs','Dans les ailes : sur un avion à aile haute, l\'essence descend vers le moteur par gravité.'],
   feux:['Feux de navigation','Rouge à gauche, vert à droite, blanc à l\'arrière : ils permettent de savoir dans quel sens vole un autre avion.']};
-const TOPV=['fuselage','cabine','aile','aileron','volet','stab','prof','trim','helice','capot','pitot','reserv','feux'],SIDEV=['fuselage','cabine','aile','aileron','hauban','derive','dir','stab','prof','helice','capot','pitot','statique','train','nez'];
+const TOPV=['fuselage','cabine','aile','aileron','volet','stab','prof','trim','derive','dir','helice','capot','pitot','reserv','feux'],SIDEV=['fuselage','cabine','aile','volet','hauban','derive','dir','stab','prof','helice','capot','pitot','statique','train','nez','feux'];
+const ANC_T={fuselage:[0,22],cabine:[0,-24],aile:[42,-8],aileron:[-43,-1.5],volet:[19,-.5],stab:[-13,36.5],prof:[12,42.5],trim:[7.5,45.6],derive:[0,32],dir:[0,45],helice:[-20,-51],capot:[0,-42],pitot:[-32.7,-20],reserv:[19,-9.6],feux:[56.4,-9.6]};
+const ANC_S={fuselage:[-26,-4.5],cabine:[11,-13],aile:[6,-21.6],volet:[-4.4,-18.4],hauban:[8.2,-6],derive:[-37,-15],dir:[-49.5,-14],stab:[-40,-3],prof:[-52,-3],helice:[51,-20],capot:[42,-1],pitot:[18.6,-16.2],statique:[12,-2.2],train:[-5.4,18],nez:[40.4,16.4],feux:[-51,-4.4]};
 function draw(c){
-  const w=c.w,h=c.h;if(!w||!h)return;const S=c.S,sel=S.p,all=S.all;
-  const top=S.v==='dessus',s=top?Math.min(w/9.6,(h-40)/11.8):Math.min(w/9.6,(h-40)/4.4),tx=w*.5+.6*s,ty=h*.5+8,T2=(x,y)=>[tx+x*s,ty+y*s],sx=w*.5+.6*s,sy=h*.5+.2*s,S2=(x,z)=>[sx+x*s,sy-z*s];
-  const col=p=>p===sel?'var(--hi)':'var(--bg)',stk=p=>p===sel?'var(--hi)':'var(--ink)';
-  const poly=(p,pts,f,extra='')=>`<path data-p="${p}" d="${PL(pts.map(q=>f(...q)))}Z" fill="${col(p)}" fill-opacity="${p===sel?.85:1}" stroke="${stk(p)}" stroke-width="1.6" ${extra} style="cursor:pointer"/>`;
-  const rect=(p,x1,y1,x2,y2,f,extra)=>poly(p,[[x1,y1],[x2,y1],[x2,y2],[x1,y2]],f,extra);
+  const w=c.w,h=c.h;if(!w||!h)return;const S=c.S,sel=S.p,all=S.all,top=S.v==='dessus';
+  const mx=all?Math.min(200,w*.28):Math.min(160,w*.22),s=top?Math.min((w-2*mx)/116,(h-50)/104):Math.min((w-2*mx)/114,(h-60)/58),cx=w/2,cy=top?h/2+4:h/2-2;
   let o=T(16,24,top?'Vue de dessus':'Vue de côté','class="tk" font-weight="600"');
-  if(top){
-  o+=rect('aile',-.2,-5.5,1.3,5.5,T2);
-  for(const sg of [1,-1]){o+=rect('aileron',-.45,3.1*sg,-.2,5.3*sg,T2)+rect('volet',-.48,.62*sg,-.2,3.0*sg,T2)}
-  o+=rect('reserv',.35,.9,1.1,2.6,T2,'stroke-dasharray="4 3"')+rect('reserv',.35,-2.6,1.1,-.9,T2,'stroke-dasharray="4 3"');
-  o+=poly('fuselage',[[3.2,0],[3.05,.38],[2.0,.55],[1.6,.58],[-.4,.58],[-4.6,.15],[-4.95,.1],[-4.95,-.1],[-4.6,-.15],[-.4,-.58],[1.6,-.58],[2.0,-.55],[3.05,-.38]],T2);
-  o+=poly('capot',[[3.3,0],[3.12,.36],[2.0,.55],[2.0,-.55],[3.12,-.36]],T2)+poly('cabine',[[1.9,.5],[1.9,-.5],[0,-.55],[0,.55]],T2);
-  o+=rect('stab',-4.82,-1.9,-3.85,1.9,T2)+rect('prof',-5.22,-1.85,-4.82,1.85,T2)+rect('trim',-5.22,.35,-5.04,.95,T2);
-  o+=rect('helice',3.33,-1.05,3.43,1.05,T2)+rect('pitot',1.3,-2.62,1.75,-2.52,T2);
-  {const [a,b]=T2(.55,-5.55),[a2,b2]=T2(.55,5.55),[a3,b3]=T2(-5.02,0);o+=`<g data-p="feux" style="cursor:pointer">${C(a,b,6,'fill="#e0483e" stroke="var(--ink)"')}${C(a2,b2,6,'fill="#2fae5a" stroke="var(--ink)"')}${C(a3,b3,5,'fill="#fff" stroke="var(--ink)"')}</g>`}
-  }else{
-  o+=poly('fuselage',[[3.2,0],[3.1,.32],[2.0,.48],[1.45,.86],[-.2,.86],[-2.4,.45],[-4.9,.22],[-5.0,.3],[-5.05,0],[-4.9,-.06],[-2.0,-.34],[-.6,-.6],[1.6,-.56],[3.1,-.18]],S2);
-  o+=poly('capot',[[3.25,0],[3.12,.3],[2.0,.48],[2.0,-.5],[3.1,-.2]],S2)+poly('cabine',[[1.9,.44],[1.42,.8],[-.1,.8],[-.1,.2],[1.9,.2]],S2);
-  o+=rect('aile',-.2,.86,1.3,.98,S2)+rect('aileron',-.45,.86,-.2,.96,S2);
-  o+=poly('hauban',[[.6,-.42],[.72,-.42],[.55,.86],[.43,.86]],S2);
-  o+=poly('derive',[[-4.85,.3],[-3.6,.3],[-4.4,1.6],[-4.9,1.6]],S2)+poly('dir',[[-4.9,.25],[-4.9,1.6],[-5.25,1.55],[-5.3,.25]],S2);
-  o+=rect('stab',-4.8,.2,-3.85,.28,S2)+rect('prof',-5.2,.2,-4.8,.27,S2);
-  o+=rect('helice',3.3,-1.0,3.42,1.0,S2)+rect('pitot',1.3,.72,1.72,.76,S2);
-  {const [a,b]=S2(-.9,.05);o+=C(a,b,4,`data-p="statique" fill="${col('statique')}" stroke="${stk('statique')}" stroke-width="2" style="cursor:pointer"`)}
-  for(const [p,x,r] of [['train',.3,.3],['nez',2.6,.24]]){const [a,b]=S2(x,-1.05),[a2,b2]=S2(x*.95,-.45);o+=`<g data-p="${p}" style="cursor:pointer">${L(a,b,a2,b2,`stroke="${stk(p)}" stroke-width="4"`)}${C(a,b,r*s,`fill="${p===sel?'var(--hi)':'var(--ink)'}"`)}</g>`}
-  }
-  const anchors={fuselage:[top?T2(-2.6,0):S2(-2.6,.3),0],aile:[top?T2(.6,4.3):S2(.9,.95),1],aileron:[top?T2(-.3,-4.4):S2(-.35,.95),1],stab:[top?T2(-4.3,1.4):S2(-4.3,.24),1],prof:[top?T2(-5,-1.5):S2(-5,.24),1],helice:[top?T2(3.38,.8):S2(3.36,.8),0],capot:[top?T2(2.6,0):S2(2.6,.1),0],cabine:[top?T2(1,0):S2(.9,.5),1],pitot:[top?T2(1.7,-2.57):S2(1.5,.74),1],volet:[T2(-.35,-1.9),1],trim:[T2(-5.1,.65),1],derive:[S2(-4.3,1.2),0],dir:[S2(-5.1,1.1),0],train:[S2(.3,-1.05),0],nez:[S2(2.6,-1.05),0],hauban:[S2(.6,.2),0],statique:[S2(-.9,.05),0],reserv:[T2(.7,1.75),1],feux:[T2(.55,5.55),1]};
-  const keys=(all?Object.keys(PARTS):[sel]).filter(k=>(top?TOPV:SIDEV).includes(k));
-  for(const k of keys){const a=anchors[k];if(!a)continue;const [x,y]=a[0],dx=x>w*.62?-1:1,ly=y+(y<h*.5?-1:1)*(all?14:30);
-    o+=L(x,y,x+dx*24,ly,'stroke="var(--mut)"')+T(x+dx*28,ly+4,PARTS[k][0],`text-anchor="${dx<0?'end':'start'}" class="halo" font-weight="${k===sel?700:500}" ${k===sel?'fill="var(--hi)"':''} font-size="${all&&k!==sel?13:15}"`)}
+  if(!top){const gy=cy+20.8*s;o+=`<rect width="${w}" height="${n1(gy)}" fill="url(#g-skyl)" opacity=".55"/><rect x="0" y="${n1(gy)}" width="${w}" height="${n1(Math.min(h-gy,4*s))}" fill="url(#g-runway)"/><rect x="0" y="${n1(gy+4*s)}" width="${w}" height="${n1(Math.max(0,h-gy-4*s))}" fill="url(#g-grass)"/><ellipse cx="${n1(cx-2*s)}" cy="${n1(gy+2)}" rx="${n1(46*s)}" ry="${n1(2.4*s)}" fill="#000" opacity=".22"/>`}
+  else o+=`<ellipse cx="${n1(cx+4*s)}" cy="${n1(cy+8*s)}" rx="${n1(54*s)}" ry="${n1(10*s)}" fill="#000" opacity=".07"/>`;
+  o+=top?acTop(cx,cy,s,{hl:[sel],data:1,col:'#1f5fa8'}):acSide(cx,cy,s,{hl:[sel],data:1,col:'#1f5fa8',feux:1});
+  const anc=top?ANC_T:ANC_S,keys=(all?Object.keys(PARTS):[sel]).filter(k=>(top?TOPV:SIDEV).includes(k)&&anc[k]);
+  const items=keys.map(k=>{const [ux,uy]=anc[k];return {k,x:cx+ux*s,y:cy+uy*s,side:ux<0||(ux===0&&uy>0)?-1:1}});
+  for(const sd of [-1,1]){const L_=items.filter(i=>i.side===sd).sort((a,b)=>a.y-b.y);let last=-1e9;for(const it of L_){it.ly=Math.max(it.y,last+(all?21:28));last=it.ly}const over=last-(h-14);if(over>0)for(const it of L_)it.ly-=over;}
+  for(const it of items){const lx=it.side<0?cx-58*s-10:cx+58*s+10,on=it.k===sel,nm=PARTS[it.k][0];
+    o+=`<path d="M${n1(it.x)} ${n1(it.y)}L${n1(lx-it.side*-0)} ${n1(it.ly)}" stroke="${on?'#ff5a1f':'var(--mut)'}" stroke-width="${on?2:1.2}" fill="none"/>`+C(it.x,it.y,on?4:3,`fill="${on?'#ff5a1f':'var(--ink)'}" stroke="#fff" stroke-width="1.5"`)+T(lx+it.side*6,it.ly+4,nm,`text-anchor="${it.side<0?'end':'start'}" class="halo" font-weight="${on?700:500}" ${on?'fill="var(--hi)"':''} font-size="${all&&!on?13.5:15.5}"`)}
   svgOut(c,o);
 }
 reg({id:'avion',grp:'deb',tab:'L\'avion',title:'L\'avion et ses éléments',
-  lead:'Un avion école à aile haute, vu de dessus et de côté. Clique sur une pièce, ou choisis-la dans la liste, pour savoir à quoi elle sert.',
+  lead:'Un avion école à aile haute, vu de dessus et de côté. Clique sur une pièce de l\'avion, ou choisis-la dans la liste, pour savoir à quoi elle sert.',
   ctl:[{k:'p',t:'s',l:'Élément',v:'aileron',o:Object.entries(PARTS).map(([k,v])=>[k,v[0]]),on:c=>{if(!(c.S.v==='dessus'?TOPV:SIDEV).includes(c.S.p))c.S.v=c.S.v==='dessus'?'cote':'dessus'}},{k:'v',t:'s',l:'Vue',v:'dessus',o:[['dessus','De dessus'],['cote','De côté']],on:c=>{const l=c.S.v==='dessus'?TOPV:SIDEV;if(!l.includes(c.S.p))c.S.p=l[0]}},{k:'all',t:'c',l:'Afficher tous les noms',v:false}],
   stage:'<svg class="full"></svg>',
   ret:['Trois gouvernes mobiles pilotent l\'avion : ailerons (roulis), profondeur (tangage), direction (lacet).','Les plans fixes, stabilisateur et dérive, rendent l\'avion stable, comme l\'empennage d\'une flèche.','Les volets servent au décollage et à l\'atterrissage : plus de portance, mais aussi plus de traînée.','Feux de navigation : rouge à gauche, vert à droite, blanc à l\'arrière.'],

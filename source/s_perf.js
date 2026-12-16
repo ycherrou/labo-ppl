@@ -19,7 +19,7 @@ reg({id:'centrage',grp:'perf',tab:'Masse et centrage',title:'Devis de masse et c
   up(c){
     const S=c.S,r=calc(S),w=c.w,h=c.h;if(!w||!h)return;
     const hs=Math.max(110,h*.28),ax0=40,ax1=w-30,AX=v=>ax0+(v+.4)/3.4*(ax1-ax0),yb=hs*.58;
-    let o=`<path d="${PL([[-.4,yb+22],[-.4,yb-26],[.25,yb-30],[.6,yb-52],[2.4,yb-52],[3.0,yb-30],[3.0,yb+22]].map(p=>[AX(p[0]),p[1]]))}" fill="none" stroke="var(--mut)" stroke-width="2"/>`;
+    const FP=p=>[AX(p[0]),p[1]];let o=`<g filter="url(#f-sh2)"><path d="${PL([[-.4,yb+22],[-.4,yb-26],[.25,yb-30],[.6,yb-52],[2.4,yb-52],[3.0,yb-30],[3.0,yb+22]].map(FP))}" fill="url(#g-body)" fill-opacity=".75" stroke="#2b3743" stroke-width="1.5"/></g><path d="${PL([[.32,yb-31],[.62,yb-49],[.95,yb-49],[.95,yb-31]].map(FP))}Z" fill="url(#g-glass)" opacity=".8"/><path d="${PL([[1.05,yb-49],[1.75,yb-49],[1.75,yb-33],[1.05,yb-33]].map(FP))}Z" fill="url(#g-glass)" opacity=".8"/><path d="${PL([[1.85,yb-49],[2.35,yb-49],[2.7,yb-33],[1.85,yb-33]].map(FP))}Z" fill="url(#g-glass)" opacity=".8"/><path d="${PL([[-.4,yb+4],[3,yb+4]].map(FP))}" stroke="#2b3743" stroke-width="1" opacity=".4"/>`;
     o+=L(AX(-.4),yb+34,AX(3),yb+34,'class="ax"');for(let v=0;v<=3;v+=.5)o+=L(AX(v),yb+34,AX(v),yb+39,'class="ax"')+T(AX(v),yb+54,fr(v,1)+' m','text-anchor="middle" class="tk"');
     o+=`<rect x="${n1(AX(fwd(r.m)))}" y="${n1(yb+30)}" width="${n1(AX(AFT)-AX(fwd(r.m)))}" height="8" fill="var(--ok)" opacity=".45"/>`;
     const st=[['Avant',S.av,ARM.av],['Arrière',S.ar,ARM.ar],['Bagages',S.bg,ARM.bg],['Carbu.',r.fuK,ARM.fu]];
@@ -71,7 +71,7 @@ reg({id:'distances',grp:'perf',tab:'Décollage et atterrissage',title:'Distances
     const S=c.S,r=calc(S),w=c.w,h=c.h;if(!w||!h)return;
     const span=Math.max(S.piste,r.fin)*1.1,x0=28,k=(w-56)/span,gy=h*.66,h15=Math.min(120,h*.3),X=d=>x0+d*k;
     let o=`<defs><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0e0"/><stop offset="1" stop-color="#dcebf6"/></linearGradient><pattern id="dhat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#ff5a1f" opacity=".45"/></pattern></defs>`;
-    o+=`<rect width="${w}" height="${n1(gy)}" fill="url(#dsky)"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="${S.sol==='dur'?'#8fae6a':'#7fa35a'}"/>`;
+    o+=`<rect width="${w}" height="${n1(gy)}" fill="url(#g-sky)" opacity=".85"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="url(#g-grass)"/>`;
     o+=`<rect x="${n1(X(0))}" y="${n1(gy-4)}" width="${n1(S.piste*k)}" height="10" fill="${S.sol==='dur'?'#4a5560':'#5f8a45'}" stroke="#2d3740"/>`;
     if(r.fin>S.piste)o+=`<rect x="${n1(X(S.piste))}" y="${n1(gy-4)}" width="${n1((r.fin-S.piste)*k)}" height="10" fill="#d62f2f" opacity=".55"/>`;
     o+=L(X(0),gy-h15,X(span),gy-h15,'stroke="#fff" stroke-dasharray="6 6" stroke-width="1.5"')+T(10,gy-h15-8,'hauteur 15 m (exagérée)','fill="#1d2f40" font-size="13"');

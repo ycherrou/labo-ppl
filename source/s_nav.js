@@ -1,5 +1,5 @@
 /* ===== Navigation ===== */
-const planeIcon=(x,y,a,s=1,col='var(--ink)')=>`<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(a)}) scale(${s})"><path d="M0 -16L2.5 -10L2.5 -3L16 3L16 6L2.5 4L2 11L6 14L6 16L0 15L-6 16L-6 14L-2 11L-2.5 4L-16 6L-16 3L-2.5 -3L-2.5 -10Z" fill="${col}" stroke="var(--stage)" stroke-width="1.2"/></g>`;
+/* planeIcon : défini dans core2.js */
 const side=t=>Math.abs(t)<15?'de face':Math.abs(t)>165?'arrière':Math.abs(t)<60?`de trois-quarts avant ${t>0?'droit':'gauche'}`:Math.abs(t)<=120?`de travers, de la ${t>0?'droite':'gauche'}`:`de trois-quarts arrière ${t>0?'droit':'gauche'}`;
 
 { /* --- Triangle des vitesses --- */

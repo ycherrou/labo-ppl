@@ -13,7 +13,7 @@ reg({id:'finale',grp:'pilot',tab:'Finale et PAPI',title:'Finale à 3° et PAPI',
   ret:['Plan standard de 3° : environ 300 ft de hauteur par NM de distance. À 3 NM, on doit être vers 1 000 ft.','Taux de descente à tenir ≈ vitesse sol × 5 : à 80 kt, environ 400 ft/min. Avec du vent de face, la vitesse sol baisse, le taux aussi.','PAPI : deux blancs, deux rouges, on est sur le plan. Tout blanc : trop haut. Tout rouge : trop bas, danger d\'obstacles.','Trop haut, la piste paraît longue et étroite ; trop bas, elle paraît écrasée et large.'],
   init(c){
     const cv=c.q('canvas'),t=mk3(cv);if(!t){c.q('.nogl').hidden=false;return}c.t=t;const {T3,scene,cam,ren}=t;
-    scene.fog=new T3.Fog(0xcfe2f1,3000,18000);cam.fov=14;cam.near=1;cam.far=30000;cam.updateProjectionMatrix();
+    scene.fog=new T3.Fog(0xdbe7f0,3000,18000);cam.fov=14;cam.near=1;cam.far=30000;cam.updateProjectionMatrix();
     scene.add(new T3.HemisphereLight(0xeaf4ff,0x7d8f63,.95));const sun=new T3.DirectionalLight(0xffffff,.6);sun.position.set(-1,2,1);scene.add(sun);
     const ft=new T3.CanvasTexture(field());ft.wrapS=ft.wrapT=T3.RepeatWrapping;ft.repeat.set(120,120);ft.anisotropy=ren.capabilities.getMaxAnisotropy();
     const gg=new T3.PlaneGeometry(60000,60000);gg.rotateX(-Math.PI/2);scene.add(new T3.Mesh(gg,new T3.MeshLambertMaterial({map:ft,color:0xd2d9c6})));

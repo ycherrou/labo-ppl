@@ -31,7 +31,7 @@ reg({id:'nuages',grp:'meteo',o:5,tab:'Les nuages',title:'Les nuages : dix genres
   foot:'Hauteurs typiques des latitudes moyennes ; les limites d\'étages varient avec la latitude et la saison.',
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;let o='';
     if(S.m==='gen'){const top=h*.05,bot=h*.95,Y=km=>bot-km/12.5*(bot-top),X=f=>w*(.06+f*.88),sel=S.g;
-      o+=`<defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7fc6"/><stop offset="1" stop-color="#bcdaf2"/></linearGradient></defs><rect width="${w}" height="${n1(bot)}" fill="url(#nsky)"/><rect y="${n1(bot)}" width="${w}" height="${n1(h-bot)}" fill="#7d9a5e"/>`;
+      o+=`<defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7fc6"/><stop offset="1" stop-color="#bcdaf2"/></linearGradient></defs><rect width="${w}" height="${n1(bot)}" fill="url(#nsky)"/><rect y="${n1(bot)}" width="${w}" height="${n1(h-bot)}" fill="url(#g-grass)"/>`;
       for(const [km,t] of [[2,'≈ 2 km (6 500 ft)'],[6,'≈ 6 km (20 000 ft)']])o+=L(0,Y(km),w,Y(km),'stroke="#fff" stroke-dasharray="6 6" opacity=".7"')+T(w-8,Y(km)-6,t,'text-anchor="end" fill="#fff" font-size="12.5"');
       for(const [a,b,t] of [[6,12.5,'étage supérieur'],[2,6,'étage moyen'],[0,2,'étage inférieur']]){const ym=(Y(a)+Y(b))/2;o+=`<text x="16" y="${n1(ym)}" transform="rotate(-90 16 ${n1(ym)})" text-anchor="middle" font-weight="700" font-size="13" fill="#fff" stroke="#1d2f40" stroke-width="2.5" paint-order="stroke">${t}</text>`}
       const P={Ci:[.14,10.6],Cc:[.4,8.6],Cs:[.62,9.6],Ac:[.16,4.4],As:[.42,5.6],Ns:[.68,2.9],Sc:[.45,1.35],St:[.25,.45],Cu:[.07,1.7],Cb:[.9,5.5]},sw=w*.88;
@@ -40,7 +40,7 @@ reg({id:'nuages',grp:'meteo',o:5,tab:'Les nuages',title:'Les nuages : dix genres
         Cs:(x,y)=>`<rect x="${n1(x-sw*.1)}" y="${n1(y-9)}" width="${n1(sw*.2)}" height="18" rx="9" fill="#fff" opacity=".45"/>`+C(x+sw*.05,y,7,'fill="#fff6c7"')+C(x+sw*.05,y,20,'fill="none" stroke="#fff" stroke-width="2" opacity=".8"'),
         Ac:(x,y)=>{let s='';for(let i=0;i<4;i++)s+=cloud(x-sw*.06+i*sw*.04,y+(i%2)*6,sw*.035,16,'#f4f6f8','#b9c4ce');return s},
         As:(x,y)=>`<rect x="${n1(x-sw*.1)}" y="${n1(y-12)}" width="${n1(sw*.2)}" height="24" rx="6" fill="#aab6c2"/>`+C(x-sw*.04,y,8,'fill="#fff" opacity=".55"'),
-        Ns:(x,y)=>{let s=`<rect x="${n1(x-sw*.07)}" y="${n1(Y(5))}" width="${n1(sw*.14)}" height="${n1(Y(.8)-Y(5))}" rx="10" fill="#6d7884"/>`;for(let i=0;i<9;i++)s+=L(x-sw*.06+i*sw*.015,Y(.8),x-sw*.065+i*sw*.015,bot,'stroke="#7fa7cf" stroke-width="1.5"');return s},
+        Ns:(x,y)=>{let s=`<rect x="${n1(x-sw*.075)}" y="${n1(Y(4.2))}" width="${n1(sw*.15)}" height="${n1(Y(.8)-Y(4.2))}" rx="8" fill="url(#g-cv2)"/>`+cloud(x,(Y(5.1)+Y(3.6))/2,sw*.17,Y(3.6)-Y(5.1),'#8d98a3');for(let i=0;i<9;i++)s+=L(x-sw*.06+i*sw*.015,Y(.8),x-sw*.065+i*sw*.015,bot,'stroke="#7fa7cf" stroke-width="1.5"');return s},
         Sc:(x,y)=>{let s='';for(let i=0;i<5;i++)s+=cloud(x-sw*.08+i*sw*.04,y,sw*.045,22,'#d3d9df','#9aa6b2');return s},
         St:(x,y)=>`<rect x="${n1(x-sw*.08)}" y="${n1(y-8)}" width="${n1(sw*.16)}" height="16" fill="#b4bcc5"/>`,
         Cu:(x,y)=>cloud(x,y,sw*.08,Y(1)-Y(2.6),'#fff','#a9b6c3'),
@@ -80,7 +80,7 @@ reg({id:'perturb',grp:'meteo',o:45,tab:'La perturbation',title:'Une perturbation
     o+=T(Lx,Ly+8,'D','text-anchor="middle" font-size="24" font-weight="800" fill="#d62f2f"')+arr(Lx+20,Ly-28,Lx+70,Ly-28,'#59636d',2.5,9)+T(Lx+74,Ly-24,'déplacement','font-size="12" fill="#59636d"');
     o+=C(Ox,Oy,7,'fill="#ff5a1f" stroke="#fff" stroke-width="2"')+T(Ox+10,Oy+20,'ton aérodrome','font-weight="700" fill="#1d2f40"')+T((xw+xc)/2,Oy+40,'secteur chaud','text-anchor="middle" font-size="12.5" fill="#9a4b1f"');
     // coupe verticale
-    const cy0=mh+8,ch=h-cy0-8,gy=cy0+ch*.92,Yk=km=>gy-km/9*(ch*.85);o+=`<rect y="${n1(cy0)}" width="${w}" height="${n1(ch)}" fill="#dfeaf5"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="#7d9a5e"/>`;
+    const cy0=mh+8,ch=h-cy0-8,gy=cy0+ch*.92,Yk=km=>gy-km/9*(ch*.85);o+=`<rect y="${n1(cy0)}" width="${w}" height="${n1(ch)}" fill="#dfeaf5"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="url(#g-grass)"/>`;
     o+=`<path d="M${n1(xw)} ${n1(gy)}L${n1(xw+pk*1100)} ${n1(Yk(8.5))}L${n1(xw+pk*1100)} ${n1(Yk(7.8))}L${n1(xw+pk*400)} ${n1(Yk(4))}L${n1(xw+pk*120)} ${n1(Yk(.9))}L${n1(xw-pk*40)} ${n1(Yk(.9))}Z" fill="#c4ccd4"/>`;
     o+=`<path d="M${n1(xw+pk*150)} ${n1(Yk(.9))}L${n1(xw+pk*450)} ${n1(Yk(4))}L${n1(xw+pk*80)} ${n1(Yk(4))}L${n1(xw-pk*20)} ${n1(Yk(.6))}Z" fill="#7d8894"/>`;for(let i=0;i<7;i++){const x=xw-pk*10+i*pk*28;o+=L(x,Yk(.7),x-4,gy,'stroke="#5b8fc7" stroke-width="1.5"')}
     o+=`<rect x="${n1(xc+pk*20)}" y="${n1(Yk(.6))}" width="${n1(xw-xc-pk*60)}" height="${n1(Yk(.3)-Yk(.6))}" fill="#b4bcc5"/>`;

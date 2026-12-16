@@ -15,7 +15,7 @@ reg({id:'altimetrie',grp:'meteo',tab:'Calages altimétriques',title:'QNH, QFE, n
     const tint=dT<-3?'rgba(60,130,230,.10)':dT>3?'rgba(255,120,40,.10)':'none';
     let o=`<rect width="${w}" height="${h}" fill="${tint}"/>`;
     const tr=[[0,0],[w*.17,0],[w*.24,S.zt],[w*.44,S.zt],[w*.56,S.ob*.5],[w*.72,S.ob],[w*.86,S.ob*.45],[w,S.zt*.6]];
-    o+=`<path d="M0 ${n1(h)}L${tr.map(p=>n1(p[0])+' '+n1(Y(p[1]))).join('L')}L${w} ${n1(h)}Z" fill="#9db37a" stroke="#5d7a42" stroke-width="2"/><rect x="0" y="${n1(Y(0))}" width="${n1(w*.19)}" height="${n1(h-Y(0))}" fill="#5d97d3" opacity=".8"/>`;
+    o+=`<path d="M0 ${n1(h)}L${tr.map(p=>n1(p[0])+' '+n1(Y(p[1]))).join('L')}L${w} ${n1(h)}Z" fill="url(#g-grass)" stroke="#5d7a42" stroke-width="2"/><rect x="0" y="${n1(Y(0))}" width="${n1(w*.19)}" height="${n1(h-Y(0))}" fill="#5d97d3" opacity=".8"/>`;
     o+=`<rect x="${n1(w*.27)}" y="${n1(Y(S.zt)-4)}" width="${n1(w*.14)}" height="4" fill="#4a5560"/>`+T(w*.34,Y(S.zt)+20,`terrain ${fr(S.zt)} ft`,'text-anchor="middle" class="halo tk"');
     const line=(a,col,t,dash)=>L(0,Y(a),w,Y(a),`stroke="${col}" stroke-width="1.5" ${dash?'stroke-dasharray="7 5"':''}`)+T(8,Y(a)-6,t,`class="halo" fill="${col}" font-size="13" font-weight="600"`);
     o+=line(0,'#2a6fb0','niveau de la mer',0)+line(a13,'#7c3aed','surface 1013 hPa',1);
@@ -69,10 +69,10 @@ reg({id:'thermo',grp:'meteo',tab:'Convection et foehn',title:'Particule d\'air q
       if(r.top>0)o+=L(56,F.Y(r.top),cw-14,F.Y(r.top),'stroke="#ff5a1f" stroke-dasharray="2 4"')+T(cw-18,F.Y(r.top)-6,`sommet ${fr(r.top)} m`,'text-anchor="end" class="halo" fill="#c2410c" font-weight="700"');
       o+='</g>'+T(F.X(r.env(9000))+6,F.Y(9000),'atmosphère','class="halo" font-weight="600"')+T(F.X(-48),F.Y(11500),'orange : particule · pointillé vert : point de rosée','class="tk halo"');
       const kx=cw+(w-cw)/2,cl=r.real!=null&&r.top>r.real,dep=cl?r.top-r.real:0,ty=!r.top?'Pas d\'ascendance':!cl?'Thermiques sans nuage':dep<1500?'Cumulus de beau temps':(r.top<6000?'Cumulus bourgeonnant':'Cumulonimbus : orage');
-      o+=L(cw,F.Y(0),w,F.Y(0),'stroke="#5d7a42" stroke-width="3"');
+      o+=`<rect x="${n1(cw)}" y="18" width="${n1(w-cw)}" height="${n1(F.Y(0)-18)}" fill="url(#g-sky)" opacity=".5"/><rect x="${n1(cw)}" y="${n1(F.Y(0))}" width="${n1(w-cw)}" height="${n1(h-F.Y(0))}" fill="url(#g-grass)"/>`;
       if(cl){const yb=F.Y(r.real),yt=F.Y(r.top),bw=Math.min((w-cw)*.42,40+dep/60);let p=`M${n1(kx-bw)} ${n1(yb)}`;const n=6;for(let i=0;i<=n;i++){const yy=yb+(yt-yb)*i/n,xx=kx-bw*(1-.25*i/n)-8*Math.sin(i*1.7);p+=`Q${n1(xx-14)} ${n1(yy+8)} ${n1(xx)} ${n1(yy)}`}
         p+=`L${n1(kx+bw*.75)} ${n1(yt)}`;for(let i=n;i>=0;i--){const yy=yb+(yt-yb)*i/n,xx=kx+bw*(1-.25*i/n)+8*Math.sin(i*1.3);p+=`Q${n1(xx+14)} ${n1(yy-8)} ${n1(xx)} ${n1(yy)}`}p+='Z';
-        o+=`<path d="${p}" fill="#fff" stroke="#9fb0c0" stroke-width="2"/>`;if(r.top>=6000)o+=`<path d="M${n1(kx-bw*1.5)} ${n1(yt)}L${n1(kx+bw*1.6)} ${n1(yt)}L${n1(kx+bw*.6)} ${n1(yt+18)}L${n1(kx-bw*.6)} ${n1(yt+18)}Z" fill="#fff" stroke="#9fb0c0" stroke-width="2"/>`;
+        o+=(r.top>=6000?`<path d="M${n1(kx-bw*.6)} ${n1(yt+20)}L${n1(kx-bw*1.6)} ${n1(yt)}Q${n1(kx)} ${n1(yt-10)} ${n1(kx+bw*1.7)} ${n1(yt)}L${n1(kx+bw*.7)} ${n1(yt+20)}Z" fill="url(#g-cv0)" stroke="#b9c6d3" filter="url(#f-cl)"/>`:'')+cloud(kx,(yb+yt)/2,bw*2,yb-yt,'#fff');
         if(dep>4000)for(let i=-2;i<=2;i++)o+=L(kx+i*10,yb+6,kx+i*10-6,F.Y(0)-6,'stroke="#2a7fd6" stroke-width="2" stroke-dasharray="6 6"')}
       o+=T(kx,F.Y(0)+22,ty,'text-anchor="middle" font-weight="700" class="halo"');
       const stab=S.g>1?'absolument instable':S.g<.5?'stable':'instable seulement une fois saturée (instabilité conditionnelle)';
@@ -84,7 +84,7 @@ reg({id:'thermo',grp:'meteo',tab:'Convection et foehn',title:'Particule d\'air q
     }else{
       const r=foehn(S),zmax=Math.max(S.H,r.base)+900,X0=40,X1=w-40,mx=(X0+X1)/2,Y=z=>h-46-(z/zmax)*(h-90),hw=(X1-X0)*.32;
       o+=`<rect width="${w}" height="${h}" fill="transparent"/>`;
-      o+=`<path d="M0 ${n1(Y(0))}L${n1(mx-hw*1.3)} ${n1(Y(0))}C${n1(mx-hw*.6)} ${n1(Y(0))} ${n1(mx-hw*.3)} ${n1(Y(S.H))} ${n1(mx)} ${n1(Y(S.H))}C${n1(mx+hw*.3)} ${n1(Y(S.H))} ${n1(mx+hw*.6)} ${n1(Y(0))} ${n1(mx+hw*1.3)} ${n1(Y(0))}L${w} ${n1(Y(0))}L${w} ${h}L0 ${h}Z" fill="#9db37a" stroke="#5d7a42" stroke-width="2"/>`;
+      o+=`<path d="M0 ${n1(Y(0))}L${n1(mx-hw*1.3)} ${n1(Y(0))}C${n1(mx-hw*.6)} ${n1(Y(0))} ${n1(mx-hw*.3)} ${n1(Y(S.H))} ${n1(mx)} ${n1(Y(S.H))}C${n1(mx+hw*.3)} ${n1(Y(S.H))} ${n1(mx+hw*.6)} ${n1(Y(0))} ${n1(mx+hw*1.3)} ${n1(Y(0))}L${w} ${n1(Y(0))}L${w} ${h}L0 ${h}Z" fill="url(#g-grass)" stroke="#5d7a42" stroke-width="2"/>`;
       const fx=z=>{const f=Math.min(1,z/S.H);return mx-hw*1.3+(hw*1.3)*Math.pow(f,.7)};
       o+=`<path d="M${n1(X0)} ${n1(Y(0)-14)}L${n1(mx-hw*1.3)} ${n1(Y(0)-14)}Q${n1(mx-hw*.4)} ${n1(Y(S.H*.6))} ${n1(mx)} ${n1(Y(S.H)-24)}Q${n1(mx+hw*.4)} ${n1(Y(S.H*.6))} ${n1(mx+hw*1.3)} ${n1(Y(0)-14)}L${n1(X1)} ${n1(Y(0)-14)}" fill="none" stroke="#ff5a1f" stroke-width="3" stroke-dasharray="10 6"/>`;
       o+=arr(X1-60,Y(0)-14,X1,Y(0)-14,'#ff5a1f',3,12);

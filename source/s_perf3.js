@@ -11,7 +11,7 @@ reg({id:'pistes',grp:'perf',o:5,tab:'La piste et ses distances',title:'La piste 
   foot:'Schéma de principe, échelle horizontale déformée pour la lisibilité. Les distances réelles d\'un aérodrome marocain se lisent sur sa carte (AIP Maroc, AD 2).',
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const num=Math.round(S.q/10)%36||36,opp=((num+18-1)%36)+1,p2=n=>String(n).padStart(2,'0');
     const tot=S.L+Math.max(S.sw,S.cw),x0=w*.05,k=(w*.9)/tot,X=d=>x0+d*k,cy=h*.3,rw=Math.min(h*.16,70);let o='';
-    o+=`<rect width="${w}" height="${n1(h*.62)}" fill="#86a865"/>`;
+    o+=`<rect width="${w}" height="${n1(h*.62)}" fill="url(#g-grass)"/>`;
     if(S.cw)o+=`<rect x="${n1(X(S.L))}" y="${n1(cy-rw*1.3)}" width="${n1(S.cw*k)}" height="${n1(rw*2.6)}" fill="#9cbb7a" stroke="#fff" stroke-dasharray="6 5"/>`+T(X(S.L+S.cw/2),cy-rw*1.3-8,'CWY','text-anchor="middle" font-weight="700" fill="#fff"');
     if(S.sw){o+=`<rect x="${n1(X(S.L))}" y="${n1(cy-rw/2)}" width="${n1(S.sw*k)}" height="${n1(rw)}" fill="#8b8f94"/>`;for(let d=10;d<S.sw;d+=30)o+=`<path d="M${n1(X(S.L+d+18))} ${n1(cy-rw*.4)}L${n1(X(S.L+d))} ${n1(cy)}L${n1(X(S.L+d+18))} ${n1(cy+rw*.4)}" fill="none" stroke="#ffcc00" stroke-width="3"/>`;o+=T(X(S.L+S.sw/2),cy+rw/2+16,'SWY','text-anchor="middle" font-weight="700" fill="#fff"')}
     o+=`<rect x="${n1(X(0))}" y="${n1(cy-rw/2)}" width="${n1(S.L*k)}" height="${n1(rw)}" fill="#3d4247"/>`;

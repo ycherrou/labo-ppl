@@ -50,9 +50,14 @@ puis ouvre http://localhost:8000
 
 ## La formation guidée
 
-L'onglet « La formation » (`#formation`) présente le plan complet : Premiers pas, Principes du vol, Connaissance de l'avion, Performances et préparation du vol, Météorologie, Navigation, Réglementation, Performances humaines, Procédures opérationnelles, Communications, Le vol en pratique et Révision finale. Chaque module se termine par le QCM de sa matière. Le bouton « Continuer » ouvre la première leçon non terminée.
+Le site s'organise comme un cours : **12 modules** dans l'ordre conseillé pour débuter (Premiers pas, Principes du vol, Connaissance de l'avion, Performances et préparation du vol, Météorologie, Navigation, Réglementation, Performances humaines, Procédures opérationnelles, Communications, Le vol en pratique, Révision finale), chacun découpé en **chapitres** puis en **leçons numérotées** (3.4 L'hélice, par exemple).
 
-Dans chaque onglet concerné, le bloc « Le cours » (repliable) donne les objectifs, l'essentiel, les étapes guidées, le piège d'examen et deux questions, puis permet de marquer la leçon terminée et de passer à la suivante.
+- **L'arbre « Plan du cours »**, à gauche (bouton ☰ sur téléphone et tablette), montre tout le programme, la progression de chaque module, la leçon en cours et les leçons terminées. Une barre de recherche filtre les leçons.
+- **L'en-tête** rappelle où l'on se trouve (module › chapitre › leçon), l'avancement global, et propose les boutons « précédente » et « Suivante ».
+- **La vue d'ensemble** (`#formation`) présente le parcours complet sous forme de feuille de route, avec un bouton pour reprendre là où l'on s'était arrêté.
+- Dans chaque leçon, le bloc **« Le cours »** (repliable) donne les objectifs, l'essentiel, les étapes guidées qui pilotent le simulateur, le piège d'examen et deux questions. Chaque module se termine par le QCM de sa matière.
+
+Les illustrations utilisent un même jeu de dégradés, d'ombres et de dessins d'avion (profil, dessus, face) défini dans `shell.html` (bloc `#gdefs`) et `acft.js`.
 
 ## Liens directs vers un simulateur
 
@@ -77,7 +82,7 @@ Chaque simulateur a sa propre ancre, pratique pour partager un lien précis ou l
 
 ## Modifier le site
 
-Les sources sont dans `source/` : `shell.html` (structure et styles), `core.js` et `core2.js` (moteur commun, instruments, avion 3D), puis un fichier par rubrique (`s_regl.js`, `s_met2.js`, `s_quiz.js`…). Le contenu des leçons est dans `cours1.js`, `cours2.js` et `cours3.js` (objet `COURS`, une entrée par ancre : objectifs, paragraphes, étapes guidées et piège) ; le plan et le moteur de la formation sont dans `cours.js`.
+Les sources sont dans `source/` : `shell.html` (structure, styles et dégradés communs), `core.js` et `core2.js` (moteur commun, instruments, nuages, avion 3D), `acft.js` (illustrations d'avion en 2D), puis un fichier par rubrique (`s_regl.js`, `s_met2.js`, `s_quiz.js`…). Le contenu des leçons est dans `cours1.js`, `cours2.js` et `cours3.js` (objet `COURS`, une entrée par ancre : objectifs, paragraphes, étapes guidées et piège) ; le plan et le moteur de la formation sont dans `cours.js`.
 Chaque simulateur est déclaré avec `reg({id, grp, tab, title, lead, ctl, stage, ret, foot, init, up, tick})`.
 
 Pour reconstruire `index.html` après une modification (Python 3 requis) :

@@ -147,13 +147,7 @@ function draw(c){
   const w=c.w,h=c.h;if(!w||!h)return;const S=c.S,k=calc(S.cg,S.V),s=Math.min(w/10.5,h/5.4),X0=w*.5+1.4*s,Y0=h*.42,P=(x,y)=>[X0-x*s,Y0-y*s],th=c.st.th||0;
   const fus=[[-2.35,0],[-2.25,.32],[-1.3,.48],[-.2,.86],[1.6,.86],[2.5,.45],[5.0,.22],[5.45,.3],[5.5,0],[5.3,-.06],[2.0,-.34],[.6,-.6],[-1.6,-.56],[-2.3,-.16]];
   const [cx,cy]=P(k.xc,0);let g=`<g transform="rotate(${n1(-th)} ${n1(cx)} ${n1(cy)})">`;
-  g+=`<path d="${PL(fus.map(p=>P(...p)))}Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
-  g+=`<path d="${PL([[0,.86],[1.5,.86],[1.5,.98],[0,.98]].map(p=>P(...p)))}Z" fill="#9fb4c8" stroke="var(--ink)"/>`;
-  g+=`<path d="${PL([[4.6,.22],[5.45,.22],[5.45,.3],[4.6,.3]].map(p=>P(...p)))}Z" fill="#9fb4c8" stroke="var(--ink)"/>`;
-  g+=`<path d="${PL([[4.75,.3],[5.3,1.45],[5.75,1.45],[5.6,.3]].map(p=>P(...p)))}Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
-  g+=`<path d="${PL([[-1.2,.42],[-.25,.78],[.9,.78],[.9,.2],[-1.2,.2]].map(p=>P(...p)))}Z" fill="#2c3e50" opacity=".55"/>`;
-  for(const xx of [-1.6,.8]){const [a,b]=P(xx,-1.0),[a2,b2]=P(xx*.8,-.5);g+=L(a,b,a2,b2,'stroke="var(--ink)" stroke-width="3"')+C(a,b,.22*s,'fill="var(--ink)"')}
-  const [pa,pb]=P(-2.38,0);g+=`<rect x="${n1(pa-2)}" y="${n1(pb-.9*s)}" width="4" height="${n1(1.8*s)}" rx="2" fill="var(--ink)"/>`;
+  {const sg_=7.85*s/108;g+=acSide(X0+2.35*s-53*sg_,Y0+.6*s-8*sg_,sg_,{col:'#1f5fa8'})}
   const FS=1.5*s,[ax,ay]=P(k.xa,.98),[tx,ty]=P(k.xt,.3),lt=k.Lt/W0*FS*5;
   g+=arr(ax,ay,ax,ay-k.Lw/W0*FS,'#2563eb',4,14)+T(ax+8,ay-k.Lw/W0*FS+12,`Portance aile ${fr(k.Lw/10)} daN`,'class="halo" fill="#2563eb" font-weight="600"');
   g+=arr(tx,ty,tx,ty-lt,'#0b9a87',4,12)+T(tx+12,ty-lt+(lt<0?16:-4),`Empennage ${fr(k.Lt/10)} daN (×5)`,'class="halo" fill="#0b9a87" font-weight="600"');

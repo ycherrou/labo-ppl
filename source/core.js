@@ -134,13 +134,10 @@ function show(id){
   if(!s.c)s.c=build(s);
   cur=s;store._tab=s.id;store['_g'+s.grp]=s.id;save();
   try{history.replaceState(null,'','#'+s.id)}catch(e){}
-  $('#grp').innerHTML=GROUPS.map(([g,l])=>`<button role="tab" data-g="${g}" aria-selected="${g===s.grp}">${l}</button>`).join('');
-  $('#sub').innerHTML=SIMS.filter(x=>x.grp===s.grp).map(x=>`<button role="tab" data-s="${x.id}" aria-selected="${x===s}">${x.tab}</button>`).join('');
+  if(typeof navHook==='function')navHook(s);
   s.c.w=s.c.stage.clientWidth;s.c.h=s.c.stage.clientHeight;if(s.resize)s.resize(s.c);
   s.c.update();
 }
-$('#grp').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;show(store['_g'+g]||SIMS.find(x=>x.grp===g).id)});
-$('#sub').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)show(b.dataset.s)});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&(!cur||h!==cur.id)&&SIMS.some(x=>x.id===h))show(h)});
 let lastT=0;
 function loop(t){const dt=lastT?Math.min(.05,(t-lastT)/1000):0;lastT=t;if(cur&&cur.c&&cur.tick&&!document.hidden){try{cur.tick(cur.c,dt)}catch(e){console.error(e)}}requestAnimationFrame(loop)}

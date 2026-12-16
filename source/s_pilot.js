@@ -18,7 +18,7 @@ reg({id:'decrochage',grp:'pilot',tab:'Décrochage',title:'Décrochage et récup�
       const bump=(up?-1:1)*(near?ch*.06:ch*.03)*(1+al/10)*(up?1:.4);p+=` C${n1(cx-ch*.45)} ${n1(y0+bump*.2)} ${n1(cx-ch*.25)} ${n1(y0+bump)} ${n1(cx)} ${n1(y0+bump)} S${n1(cx+ch*.5)} ${n1(y0+bump*.2)} ${n1(cx+ch*.95)} ${n1(y0+(up?al*1.2:al*.6))}`;
       o+=`<path d="${p}" fill="none" stroke="#2563eb" stroke-width="2" opacity=".75"/>`}
     o+=arr(cx-ch*.95,cy+ch*.42,cx-ch*.6,cy+ch*.42,'var(--mut)',2.5,9)+T(cx-ch*.95,cy+ch*.42-8,'vent relatif','class="tk halo"');
-    o+=`<g transform="translate(${n1(cx)} ${n1(cy)}) rotate(${n1(rot)})"><path d="M${n1(-ch/2)} 0C${n1(-ch/2)} ${n1(-ch*.07)} ${n1(-ch*.3)} ${n1(-ch*.1)} ${n1(-ch*.1)} ${n1(-ch*.09)}C${n1(ch*.15)} ${n1(-ch*.07)} ${n1(ch*.4)} ${n1(-ch*.02)} ${n1(ch/2)} 0C${n1(ch*.3)} ${n1(ch*.02)} ${n1(-ch*.2)} ${n1(ch*.035)} ${n1(-ch*.4)} ${n1(ch*.03)}C${n1(-ch*.48)} ${n1(ch*.025)} ${n1(-ch/2)} ${n1(ch*.01)} ${n1(-ch/2)} 0Z" fill="#8a97a3" stroke="var(--ink)" stroke-width="1.5"/>`+L(-ch*.6,0,ch*.6,0,'stroke="var(--mut)" stroke-dasharray="5 4"')+`</g>`;
+    o+=`<g transform="translate(${n1(cx)} ${n1(cy)}) rotate(${n1(rot)})"><path d="M${n1(-ch/2)} 0C${n1(-ch/2)} ${n1(-ch*.07)} ${n1(-ch*.3)} ${n1(-ch*.1)} ${n1(-ch*.1)} ${n1(-ch*.09)}C${n1(ch*.15)} ${n1(-ch*.07)} ${n1(ch*.4)} ${n1(-ch*.02)} ${n1(ch/2)} 0C${n1(ch*.3)} ${n1(ch*.02)} ${n1(-ch*.2)} ${n1(ch*.035)} ${n1(-ch*.4)} ${n1(ch*.03)}C${n1(-ch*.48)} ${n1(ch*.025)} ${n1(-ch/2)} ${n1(ch*.01)} ${n1(-ch/2)} 0Z" fill="url(#g-foil)" stroke="#2b3743" stroke-width="1.5" filter="url(#f-sh)"/>`+L(-ch*.6,0,ch*.6,0,'stroke="var(--mut)" stroke-dasharray="5 4"')+`</g>`;
     o+=L(cx-ch*.62,cy,cx,cy,'stroke="#ff5a1f" stroke-dasharray="4 4"')+arc(cx,cy,ch*.58,270,270+Math.max(al,.01),'stroke="#ff5a1f" stroke-width="3"')+T(cx-ch*.62,cy-ch*.06,`α = ${fr(al,1)}°`,'text-anchor="end" font-weight="700" fill="#ff5a1f" class="halo"');
     if(warn)o+=`<g><rect x="${n1(cx-80)}" y="${n1(cy+ch*.28)}" width="160" height="32" rx="6" fill="${stall?'#e0483e':'#e8b400'}"/>`+T(cx,cy+ch*.28+21,stall?'DÉCROCHAGE':'AVERTISSEUR','text-anchor="middle" font-weight="800" fill="#fff"')+'</g>';
     // courbe Cz(α)
@@ -50,7 +50,7 @@ reg({id:'arrondi',grp:'pilot',tab:'Arrondi',title:'L\'arrondi et la remise de ga
   foot:'Modèle simplifié, avion école fictif : approche à 65 kt et 500 ft/min, décrochage vers 46 kt.',
   init(c){c.st.play=!RM;c.st.t=0},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const R=traj(S.hf,S.m);c.R=R;const P=R.pts,xmax=P[P.length-1][1]+300,g=h*.8,ky=h*.6/90,kx=(w-60)/Math.max(xmax,1200),X=x=>30+x*kx,Y=v=>g-v*ky;
-    let o=`<rect x="0" y="${n1(g)}" width="${w}" height="${n1(h-g)}" fill="#9db37a"/><rect x="${n1(X(P.find(p=>p[2]<20)?.[1]||0)-30)}" y="${n1(g)}" width="${n1(w)}" height="10" fill="#4a5560"/>`;
+    let o=`<rect width="${w}" height="${n1(g)}" fill="url(#g-sky)" opacity=".6"/><rect x="0" y="${n1(g)}" width="${w}" height="${n1(h-g)}" fill="url(#g-grass)"/><rect x="${n1(X(P.find(p=>p[2]<20)?.[1]||0)-30)}" y="${n1(g)}" width="${n1(w)}" height="10" fill="url(#g-runway)"/>`;
     for(const ft of [10,20,50]){o+=L(0,Y(ft),w,Y(ft),'class="gl"')+T(6,Y(ft)-4,ft+' ft','class="tk halo"')}
     o+=`<path d="${PL(P.map(p=>[X(p[1]),Y(p[2])]))}" fill="none" stroke="#ff5a1f" stroke-width="2.5" stroke-dasharray="7 5"/>`;
     const i=Math.min(P.length-1,Math.floor((c.st.t||0)/.05)),p=P[i],pitch=p[5]==='app'?-2:p[5]==='rg'?8:p[5]==='st'?-4:clamp(2+(8.3+p[3])*.9,0,10);o+=sideplane(X(p[1]),Y(p[2])-10,pitch,1.6,'var(--ink)');
@@ -72,7 +72,7 @@ reg({id:'ventravers',grp:'pilot',tab:'Vent de travers',title:'Atterrissage par v
   foot:'Piste 27 imaginaire, approche à 65 kt. Le Cessna 172, par exemple, annonce 15 kt de vent traversier démontré.',
   init(c){c.st.play=!RM;c.st.t=0},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const rel=(S.wd-270)*DEG,xw=S.wv*Math.sin(rel),hw=S.wv*Math.cos(rel),dr=Math.asin(clamp(xw/65,-1,1))/DEG,u=clamp((c.st.t||0)/8,0,1);
-    const rx=w*.5,rw=Math.min(w*.12,70),top=h*.06,thr=h*.5;let o=`<rect width="${w}" height="${h}" fill="#9db37a"/><rect x="${n1(rx-rw/2)}" y="${n1(top)}" width="${n1(rw)}" height="${n1(thr-top)}" fill="#4a5560"/>`;
+    const rx=w*.5,rw=Math.min(w*.12,70),top=h*.06,thr=h*.5;let o=fieldsBg(w,h,11,.95)+`<rect x="${n1(rx-rw/2-10)}" y="${n1(top-10)}" width="${n1(rw+20)}" height="${n1(thr-top+20)}" fill="#9fb27f" opacity=".9"/><rect x="${n1(rx-rw/2)}" y="${n1(top)}" width="${n1(rw)}" height="${n1(thr-top)}" fill="url(#g-runway)" stroke="#e8e8e8" stroke-width="1.5"/>`;
     for(let y=top+20;y<thr-30;y+=40)o+=L(rx,y,rx,y+20,'stroke="#fff" stroke-width="3"');o+=T(rx,thr-10,'27','text-anchor="middle" font-weight="800" fill="#fff" font-size="20"')+L(rx,thr,rx,h,'stroke="#fff" stroke-dasharray="4 8" opacity=".6"');
     const ay=h-(h-thr*.6)*u-30,dec=S.m==='cr'?(ay<thr+20?dr*clamp((thr+20-ay)/60,0,1):0):0,hd=S.m==='cr'?dr-dec:0;
     o+=planeIcon(rx,ay,hd,1.8,'#ff5a1f');

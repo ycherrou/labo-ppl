@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f151b);--ink:light-dark(#121a22,#e6edf3);--mut:light-dark(#56636f,#9badbb);--line:light-dark(#dfe5ea,#26323d);--soft:light-dark(#e4f0fa,#172636);--stage:light-dark(#f3f7fa,#111a22);--sky:#1f5fa8;--skyi:light-dark(#1f5fa8,#86b6ff);--hi:light-dark(#c2410c,#ff8a5c);--ok:light-dark(#137a3a,#5fd08a);--bad:light-dark(#c62828,#ff7070);--warn:light-dark(#9a5b00,#ffb347)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f151b);--ink:light-dark(#121a22,#e6edf3);--mut:light-dark(#56636f,#9badbb);--line:light-dark(#dfe5ea,#26323d);--soft:light-dark(#e4f0fa,#172636);--stage:light-dark(#eef3f8,#0d151d);--tree:light-dark(#f1f5f9,#0b1117);--hov:light-dark(#e4edf6,#16212c);--cur:light-dark(#dbe9f8,#132d47);--line2:light-dark(#b4c2cf,#3b4b5a);--card:light-dark(#f6f9fc,#121b25);--sky:#1f5fa8;--skyi:light-dark(#1f5fa8,#86b6ff);--hi:light-dark(#c2410c,#ff8a5c);--ok:light-dark(#137a3a,#5fd08a);--bad:light-dark(#c62828,#ff7070);--warn:light-dark(#9a5b00,#ffb347)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -31,32 +31,104 @@ button{cursor:pointer}
 </style>
 </head>
 <body>
+<svg id="gdefs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6cb5"/><stop offset=".55" stop-color="#86b7e3"/><stop offset="1" stop-color="#dcebf7"/></linearGradient>
+<linearGradient id="g-skyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0e0"/><stop offset="1" stop-color="#eaf3fb"/></linearGradient>
+<linearGradient id="g-dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a4a"/><stop offset=".6" stop-color="#5a5f86"/><stop offset="1" stop-color="#e9a774"/></linearGradient>
+<linearGradient id="g-grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3c771"/><stop offset=".45" stop-color="#7ea34f"/><stop offset="1" stop-color="#5a7d38"/></linearGradient>
+<linearGradient id="g-earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b99a6e"/><stop offset=".5" stop-color="#94754d"/><stop offset="1" stop-color="#6b5236"/></linearGradient>
+<linearGradient id="g-mount" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b7a585"/><stop offset=".5" stop-color="#8c7658"/><stop offset="1" stop-color="#5f4d38"/></linearGradient>
+<linearGradient id="g-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5aa6d6"/><stop offset=".5" stop-color="#2f74a6"/><stop offset="1" stop-color="#1c4c75"/></linearGradient>
+<linearGradient id="g-runway" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d636a"/><stop offset="1" stop-color="#383d43"/></linearGradient>
+<linearGradient id="g-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#eef2f6"/><stop offset=".78" stop-color="#c3ccd6"/><stop offset="1" stop-color="#94a0ac"/></linearGradient>
+<linearGradient id="g-bodyt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9b5c1"/><stop offset=".35" stop-color="#f1f5f8"/><stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#a9b5c1"/></linearGradient>
+<linearGradient id="g-wingt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset="1" stop-color="#ccd5de"/></linearGradient>
+<linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18304a"/><stop offset=".55" stop-color="#4a7fb0"/><stop offset="1" stop-color="#b3dbf5"/></linearGradient>
+<linearGradient id="g-foil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdfefe"/><stop offset=".45" stop-color="#dfe5eb"/><stop offset="1" stop-color="#8f9caa"/></linearGradient>
+<linearGradient id="g-steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d8894"/><stop offset=".4" stop-color="#eef2f5"/><stop offset=".6" stop-color="#c3cbd3"/><stop offset="1" stop-color="#66717c"/></linearGradient>
+<linearGradient id="g-cbase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a3b4" stop-opacity="0"/><stop offset="1" stop-color="#7d8fa2" stop-opacity=".55"/></linearGradient>
+<linearGradient id="g-cv0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f2f6f9"/><stop offset=".85" stop-color="#d3dce5"/><stop offset="1" stop-color="#b6c3cf"/></linearGradient>
+<linearGradient id="g-cv1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f4f6"/><stop offset=".55" stop-color="#cdd4db"/><stop offset="1" stop-color="#8f9ba7"/></linearGradient>
+<linearGradient id="g-cv2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6b0ba"/><stop offset=".5" stop-color="#76828e"/><stop offset="1" stop-color="#4a5560"/></linearGradient>
+<radialGradient id="g-puff" cx=".4" cy=".32" r=".72"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f7fa"/><stop offset="1" stop-color="#cfd9e3"/></radialGradient>
+<radialGradient id="g-puffg" cx=".4" cy=".32" r=".72"><stop offset="0" stop-color="#eef1f4"/><stop offset=".6" stop-color="#c3ccd5"/><stop offset="1" stop-color="#93a0ad"/></radialGradient>
+<radialGradient id="g-puffd" cx=".4" cy=".32" r=".72"><stop offset="0" stop-color="#9aa5b0"/><stop offset=".6" stop-color="#6c7884"/><stop offset="1" stop-color="#46515c"/></radialGradient>
+<radialGradient id="g-disc" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#d9e0e6"/><stop offset="1" stop-color="#8e99a4"/></radialGradient>
+<linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d49a"/><stop offset=".5" stop-color="#c79a4c"/><stop offset="1" stop-color="#8a6526"/></linearGradient>
+<radialGradient id="g-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffe88a"/><stop offset="1" stop-color="#ffd24d" stop-opacity="0"/></radialGradient>
+<filter id="f-sh" x="-25%" y="-40%" width="150%" height="190%"><feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#0b1a2a" flood-opacity=".3"/></filter>
+<filter id="f-sh2" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0b1a2a" flood-opacity=".22"/></filter>
+<filter id="f-cl" x="-10%" y="-20%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#2a3f57" flood-opacity=".18"/></filter>
+</defs></svg>
 
 <style>
-header{background:var(--sky);color:#fff;padding:8px max(16px,2vw);display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;justify-content:space-between}
-header h1{font-size:clamp(30px,3.2vw,38px);font-weight:700}
-header p{margin:0;font-size:15px;opacity:.9}
-#grp{display:flex;gap:2px;overflow-x:auto;max-width:100%}@media(min-width:900px){#grp{flex-wrap:wrap}#grp button{font-size:15px;padding:0 7px}}
-#grp button{flex:none;min-height:44px;padding:0 8px;border:0;border-radius:8px;background:transparent;color:#fff;font-weight:600}
-#grp button:hover{background:rgba(255,255,255,.15)}
-#grp button[aria-selected=true]{background:#fff;color:var(--sky)}
-#sub{display:flex;gap:6px;overflow-x:auto;padding:6px max(16px,2vw);border-bottom:1px solid var(--line);background:var(--bg)}
-#sub button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:var(--bg);font-weight:600}
-#sub button:hover{border-color:var(--skyi)}
-#sub button[aria-selected=true]{background:var(--soft);border-color:var(--skyi);color:var(--skyi)}
+header#top{position:relative;z-index:30;display:flex;align-items:center;gap:10px 14px;min-height:60px;padding:8px max(12px,1.4vw);color:#fff;background:linear-gradient(100deg,#0b2545 0%,#13406f 55%,#1d5d9b 100%);box-shadow:0 2px 14px rgba(6,22,40,.28)}
+#brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex:none}
+#brand svg{width:34px;height:34px;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+#brand b{font:700 26px/1 'Barlow Condensed',sans-serif;letter-spacing:.02em}
+#brand small{display:block;font-size:12px;font-weight:500;opacity:.75;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.ib{display:grid;place-items:center;width:44px;height:44px;flex:none;border:0;border-radius:10px;background:rgba(255,255,255,.1);color:#fff}
+.ib:hover{background:rgba(255,255,255,.2)}.ib svg{width:22px;height:22px}
+#crumb{flex:1;display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;font-size:15px;color:rgba(255,255,255,.78);padding-left:6px;border-left:1px solid rgba(255,255,255,.18);margin-left:4px}
+#crumb span{overflow:hidden;text-overflow:ellipsis}#crumb i{font-style:normal;opacity:.5}
+#crumb b{color:#fff;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#crumb .nm{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:11px;background:#ff7a3d;color:#fff;font:700 13px/1 Barlow,sans-serif;margin-right:4px}
+#pn{display:flex;align-items:center;gap:8px;flex:none}
+#pos{font-size:14px;color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums;white-space:nowrap}
+#pos svg{width:28px;height:28px;vertical-align:middle;margin-right:6px;transform:rotate(-90deg)}
+.nb{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#ff7a3d;color:#fff;font-weight:700;box-shadow:0 2px 8px rgba(255,122,61,.35)}
+.nb:hover{background:#ff8a52}
+#app{flex:1;min-height:0;display:grid;grid-template-columns:var(--tw,284px) minmax(0,1fr);position:relative}
+#app.tc{--tw:0px}#app.tc #tree{visibility:hidden}
+#tree{overflow-y:auto;overscroll-behavior:contain;background:var(--tree);border-right:1px solid var(--line);padding:14px 12px 40px;scrollbar-width:thin}
+#scrim{display:none}
+.tw-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 4px 8px}
+.tw-h b{font:700 19px/1 'Barlow Condensed',sans-serif;letter-spacing:.02em}
+.tw-h span{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tw-p{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:0 4px 10px}.tw-p i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#1f9d57,#46c37b)}
+.tw-s{display:block;width:100%;height:38px;margin:0 0 10px;padding:0 10px 0 34px;border:1px solid var(--line);border-radius:10px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b8794' stroke-width='2.2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 10px center/16px;font-size:15px}
+.t-home{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:6px 10px;margin:0 0 6px;border:0;border-radius:10px;background:transparent;text-align:left;font-weight:700;color:var(--ink)}
+.t-home svg{width:20px;height:20px;color:var(--skyi)}.t-home:hover{background:var(--hov)}.t-home.cur{background:var(--cur);color:var(--skyi)}
+.tm{margin:0 0 4px;border-radius:12px}.tm[open]{background:var(--bg);box-shadow:0 1px 0 var(--line),0 1px 6px rgba(15,40,70,.06)}
+.tm>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:8px 8px;border-radius:12px}
+.tm>summary::-webkit-details-marker{display:none}.tm>summary:hover{background:var(--hov)}
+.tm .mn{grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font:700 15px/1 'Barlow Condensed',sans-serif;color:#fff;background:linear-gradient(145deg,#2f75c0,#174d87);box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.tm.full .mn{background:linear-gradient(145deg,#33b26b,#1b7d45)}
+.tm .mt{font-weight:700;line-height:1.2;font-size:15px}
+.tm .mc{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;justify-self:end}
+.tm .mb{grid-column:2/4;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.tm .mb i{display:block;height:100%;background:#2f9d5d}
+.tch{margin:4px 0 2px 24px;padding:6px 0 2px 18px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);border-left:2px solid var(--line)}
+.tls{margin:0 0 0 24px;padding:0 0 4px;border-left:2px solid var(--line)}
+.tn{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:6px;width:calc(100% - 4px);min-height:36px;margin:0 0 0 0;padding:4px 8px 4px 0;border:0;border-radius:0 9px 9px 0;background:transparent;text-align:left;font-size:14.5px;line-height:1.25;color:var(--ink)}
+.tn::before{content:'';position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--tree);border:2px solid var(--line2)}
+.tn.d::before{background:#2f9d5d;border-color:#2f9d5d;box-shadow:inset 0 0 0 2px var(--bg)}
+.tn.cur::before{background:#ff7a3d;border-color:#ff7a3d;box-shadow:0 0 0 4px color-mix(in srgb,#ff7a3d 25%,transparent)}
+.tn .n{padding-left:13px;font-size:12px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}
+.tn:hover{background:var(--hov)}.tn.cur{background:var(--cur);font-weight:700;color:var(--skyi)}
+.tn.d .t::after{content:' ✓';color:#2f9d5d;font-weight:700}
+.tn.qz .t{font-style:italic;color:var(--mut)}
+#tree .nomatch{padding:10px;color:var(--mut);font-size:14px}
+@media(max-width:1180px){#app{grid-template-columns:minmax(0,1fr)}
+ #tree{position:fixed;z-index:40;left:0;top:0;bottom:0;width:min(88vw,340px);transform:translateX(-105%);transition:transform .25s ease;box-shadow:6px 0 30px rgba(0,0,0,.25);visibility:visible!important}
+ #app.open #tree{transform:none}#app.open #scrim{display:block;position:fixed;inset:0;z-index:35;background:rgba(5,15,28,.45)}}
+@media(max-width:900px){#app{display:block}#crumb span,#crumb i{display:none}#brand small{display:none}#pos{display:none}.nb{padding:0 12px}#brand b{font-size:22px}
+ header#top{position:sticky;top:0}}
+@media(max-width:520px){#brand{display:none}#crumb{font-size:14px;border-left:0}}
 </style>
-<header>
-  <div><h1>Labo PPL</h1><p>Formation animée pour préparer la PPL au Maroc, du premier jour à l'examen</p></div>
-  <nav id="grp" role="tablist" aria-label="Matières"></nav>
+<header id="top">
+  <button id="tgl" class="ib" aria-label="Afficher ou masquer le plan du cours" aria-controls="tree"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h16"/></svg></button>
+  <a id="brand" href="#formation" aria-label="Labo PPL, plan de la formation"><svg viewBox="0 0 64 64"><defs><linearGradient id="lg-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa067"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg-b)"/><path d="M32 9l4 13 19 10v5l-19-4-1 12 7 6v4l-10-3-10 3v-4l7-6-1-12-19 4v-5l19-10z" fill="#fff"/></svg><span><b>Labo PPL</b><small>Formation théorique · Maroc</small></span></a>
+  <nav id="crumb" aria-label="Où suis-je ?"></nav>
+  <div id="pn"><span id="pos"></span><button id="prev" class="ib" aria-label="Leçon précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" class="nb">Suivante ›</button></div>
 </header>
-<nav id="sub" role="tablist" aria-label="Simulateurs"></nav>
+<div id="app"><aside id="tree" aria-label="Plan du cours"></aside><div id="scrim"></div>
 
 <style>
 main{flex:1;min-height:0;position:relative}
 .sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,430px);height:100%}
 .stage{position:relative;overflow:hidden;background:var(--stage);min-height:0}
 .stage.drag{touch-action:none}
-.stage.skyb{background:linear-gradient(#5d97d3,#cfe2f1)}
+.stage.skyb{background:linear-gradient(#2f6db6 0%,#6fa3d9 38%,#b5d2ec 70%,#e4edf3 100%)}
 .full{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage svg,svg.xsv{font-family:Barlow,sans-serif;font-size:14px;fill:var(--ink)}
 svg.xsv{--stage:var(--bg);display:block;width:100%;height:auto;margin:4px 0 10px}
@@ -148,7 +220,37 @@ svg.xsv text{pointer-events:none}
 .tok{display:inline-block;margin:2px;padding:1px 6px;border-radius:6px;cursor:pointer}.tok.on{background:var(--hi);color:#fff}
 textarea.in{width:100%;min-height:70px;font:16px/1.4 monospace;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 </style>
-<main id="main" aria-live="off"></main>
+<style>
+/* ===== Apparence : panneaux, cartes, commandes ===== */
+.stage{background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--stage) 70%,#fff 30%) 0%,var(--stage) 60%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 60%,transparent)}
+.sim{grid-template-columns:minmax(0,1fr) minmax(320px,410px)}
+.side{padding:20px 22px 32px;background:var(--bg)}
+.side .kick{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.side .kick b{display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 7px;border-radius:11px;background:linear-gradient(145deg,#2f75c0,#174d87);color:#fff;letter-spacing:0;font-size:12.5px}
+.side h2{font-size:31px;letter-spacing:.005em}
+.lead{font-size:16px;line-height:1.5}
+.ctls{margin:14px 0 0;padding:6px 14px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.ctls:empty{display:none}
+.row{margin:8px 0 2px}.row span{font-size:15px}
+.row output{padding:1px 9px;border-radius:9px;background:color-mix(in srgb,var(--hi) 12%,transparent)}
+.row input[type=range]{accent-color:#ff7a3d;height:30px}
+.row select{border-radius:10px;background:var(--bg)}
+.chk input{accent-color:#ff7a3d}
+.btn{border-radius:10px;transition:background .15s,border-color .15s}.btn:hover{background:var(--hov)}
+.note{border-left:4px solid var(--skyi);border-radius:4px 12px 12px 4px}
+.note.ok{border-left-color:var(--ok)}.note.bad{border-left-color:var(--bad)}.note.warn{border-left-color:var(--warn)}
+.figs{gap:10px}.fig{padding:9px 12px 8px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.fig.key{background:color-mix(in srgb,var(--hi) 7%,var(--card));border-color:color-mix(in srgb,var(--hi) 35%,var(--line))}
+.fig b{font-size:26px}
+.side h3.h3{display:flex;align-items:center;gap:10px;font:700 13px/1 Barlow,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin:24px 0 8px}
+.side h3.h3::after{content:'';flex:1;height:1px;background:var(--line)}
+.fxs{display:grid;gap:8px}.fx{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.fx:first-child{border-top:1px solid var(--line)}
+.ret{list-style:none;padding:0}.ret li{position:relative;padding-left:26px}
+.ret li::before{content:'';position:absolute;left:2px;top:5px;width:15px;height:15px;border-radius:50%;background:#2f9d5d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.6 2.5L12 5.5'/%3E%3C/svg%3E") center/12px no-repeat}
+.foot{padding-top:12px;border-top:1px dashed var(--line)}
+@media(max-width:900px){.side{padding:18px 16px 28px}}
+</style>
+<main id="main" aria-live="off"></main></div>
 
 <script src="three.min.js"></script>
 <script>
@@ -290,39 +392,57 @@ function show(id){
   if(!s.c)s.c=build(s);
   cur=s;store._tab=s.id;store['_g'+s.grp]=s.id;save();
   try{history.replaceState(null,'','#'+s.id)}catch(e){}
-  $('#grp').innerHTML=GROUPS.map(([g,l])=>`<button role="tab" data-g="${g}" aria-selected="${g===s.grp}">${l}</button>`).join('');
-  $('#sub').innerHTML=SIMS.filter(x=>x.grp===s.grp).map(x=>`<button role="tab" data-s="${x.id}" aria-selected="${x===s}">${x.tab}</button>`).join('');
+  if(typeof navHook==='function')navHook(s);
   s.c.w=s.c.stage.clientWidth;s.c.h=s.c.stage.clientHeight;if(s.resize)s.resize(s.c);
   s.c.update();
 }
-$('#grp').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=b.dataset.g;show(store['_g'+g]||SIMS.find(x=>x.grp===g).id)});
-$('#sub').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)show(b.dataset.s)});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&(!cur||h!==cur.id)&&SIMS.some(x=>x.id===h))show(h)});
 let lastT=0;
 function loop(t){const dt=lastT?Math.min(.05,(t-lastT)/1000):0;lastT=t;if(cur&&cur.c&&cur.tick&&!document.hidden){try{cur.tick(cur.c,dt)}catch(e){console.error(e)}}requestAnimationFrame(loop)}
 
 /* ===== Éléments partagés ===== */
+function liveryTex(){const g=document.createElement('canvas');g.width=1024;g.height=512;const x=g.getContext('2d'),W=1024,H=512,X0=-5.2,X1=3.75,V=xm=>(xm-X0)/(X1-X0),Y=xm=>(1-V(xm))*H;
+  x.fillStyle='#f6f8fa';x.fillRect(0,0,W,H);const grd=x.createLinearGradient(0,0,0,H);
+  // bande de livrée sur chaque flanc (u≈0.02 côté droit, u≈0.48 côté gauche) : dans la texture, u est l'axe horizontal
+  for(const u of [.035,.465,.965]){x.fillStyle='#1f5fa8';x.fillRect(u*W-9,Y(3.2),18,Y(-5.1)-Y(3.2));x.fillStyle='#ff7a3d';x.fillRect(u*W+11,Y(2.9),5,Y(-4.8)-Y(2.9))}
+  const win=(u0,u1,x0,x1)=>{const gr=x.createLinearGradient(u0*W,0,u1*W,0);gr.addColorStop(0,'#1b3048');gr.addColorStop(.5,'#3d6e9c');gr.addColorStop(1,'#1b3048');x.fillStyle=gr;x.beginPath();x.roundRect?x.roundRect(u0*W,Y(x1),(u1-u0)*W,Y(x0)-Y(x1),10):x.rect(u0*W,Y(x1),(u1-u0)*W,Y(x0)-Y(x1));x.fill()};
+  for(const [a,b] of [[.82,.955],[.545,.68]]){win(a,b,.95,1.75);win(a,b,-.2,.85);win(a+.02,b-.01,-1.05,-.3)}
+  win(.66,.84,1.75,2.15);
+  x.fillStyle='#1d2a36';x.font='bold 46px Arial';x.save();x.translate(.04*W,Y(-3.4));x.rotate(-Math.PI/2);x.fillText('CN-ABC',-80,-6);x.restore();
+  x.save();x.translate(.46*W,Y(-2.0));x.rotate(Math.PI/2);x.fillText('CN-ABC',-80,-6);x.restore();
+  x.fillStyle='#c9d1d9';x.fillRect(0,Y(3.75),W,Y(3.35)-Y(3.75));return g}
 function plane3(T3){
-  const Wm=new T3.MeshStandardMaterial({color:0xf4f6f8,roughness:.45,metalness:.1}),Om=new T3.MeshStandardMaterial({color:0xff5a1f,roughness:.5}),
-    Gm=new T3.MeshStandardMaterial({color:0x1d2a36,roughness:.15,metalness:.3}),Km=new T3.MeshStandardMaterial({color:0x2a2f35,roughness:.8});
+  const Wm=new T3.MeshStandardMaterial({color:0xf4f6f8,roughness:.42,metalness:.05}),Om=new T3.MeshStandardMaterial({color:0xff7a3d,roughness:.45}),Bm=new T3.MeshStandardMaterial({color:0x1f5fa8,roughness:.4}),
+    Gm=new T3.MeshStandardMaterial({color:0x1d2a36,roughness:.12,metalness:.35}),Km=new T3.MeshStandardMaterial({color:0x2a2f35,roughness:.75}),Sm=new T3.MeshStandardMaterial({color:0xb9c2cb,roughness:.3,metalness:.6});
   const g=new T3.Group(),add=(geo,m,x,y,z)=>{const o=new T3.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o};
-  const cylX=(r1,r2,l)=>{const c=new T3.CylinderGeometry(r1,r2,l,24);c.rotateZ(-Math.PI/2);return c};
-  const rod=(a,b,r,m)=>{const A=new T3.Vector3(...a),B=new T3.Vector3(...b),d=B.clone().sub(A),o=new T3.Mesh(new T3.CylinderGeometry(r,r,d.length(),8),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T3.Vector3(0,1,0),d.normalize());g.add(o)};
-  const pr=new T3.Shape();pr.moveTo(-.4,-.58);pr.lineTo(2.05,-.58);pr.lineTo(2.05,.45);pr.lineTo(1.45,.7);pr.lineTo(-.4,.7);pr.lineTo(-.4,-.58);
-  const cab=new T3.ExtrudeGeometry(pr,{depth:1.15,bevelEnabled:false});cab.translate(0,0,-.575);add(cab,Wm,0,0,0);
-  add(new T3.BoxGeometry(1.4,.42,1.17),Gm,.7,.42,0);const ws=add(new T3.BoxGeometry(.65,.03,1),Gm,1.758,.593,0);ws.rotation.z=-.394;
-  add(new T3.BoxGeometry(2.45,.1,1.17),Om,.85,-.2,0);add(cylX(.46,.6,1.3),Wm,2.6,-.02,0);
-  const sp=new T3.ConeGeometry(.22,.5,20);sp.rotateZ(-Math.PI/2);add(sp,Km,3.5,-.02,0);
-  const prop=new T3.Group();prop.position.set(3.32,-.02,0);prop.add(new T3.Mesh(new T3.BoxGeometry(.05,2.1,.16),Km));g.add(prop);
-  add(cylX(.58,.13,4.4),Wm,-2.6,.1,0);add(new T3.BoxGeometry(1.5,.12,11),Wm,.55,.76,0);
-  for(const z of [1,-1]){rod([.7,-.45,.55*z],[.6,.7,3*z],.04,Km);rod([.25,-.55,.45*z],[.15,-1.25,1.25*z],.05,Km);const wh=new T3.CylinderGeometry(.27,.27,.16,20);wh.rotateX(Math.PI/2);add(wh,Km,.15,-1.3,1.3*z)}
-  rod([2.45,-.55,0],[2.5,-1.3,0],.045,Km);const nw=new T3.CylinderGeometry(.22,.22,.14,20);nw.rotateX(Math.PI/2);add(nw,Km,2.5,-1.33,0);
-  add(new T3.BoxGeometry(1,.07,3.8),Wm,-4.3,.2,0);
-  const fin=new T3.Shape();fin.moveTo(-4.85,.1);fin.lineTo(-3.5,.1);fin.lineTo(-4.35,1.5);fin.lineTo(-4.95,1.5);fin.lineTo(-4.85,.1);
-  const fg=new T3.ExtrudeGeometry(fin,{depth:.08,bevelEnabled:false});fg.translate(0,0,-.04);add(fg,Wm,0,0,0);
-  const ail=[];for(const z of [1,-1]){const pv=new T3.Group();pv.position.set(-.2,.76,4.1*z);const m=new T3.Mesh(new T3.BoxGeometry(.42,.09,2.4),Om);m.position.set(-.21,0,0);pv.add(m);g.add(pv);ail.push(pv)}
-  const elev=new T3.Group();elev.position.set(-4.8,.2,0);const em=new T3.Mesh(new T3.BoxGeometry(.42,.06,3.6),Om);em.position.set(-.21,0,0);elev.add(em);g.add(elev);
-  const rud=new T3.Group();rud.position.set(-4.92,.1,0);const rm=new T3.Mesh(new T3.BoxGeometry(.36,1.38,.07),Om);rm.position.set(-.18,.72,0);rud.add(rm);g.add(rud);
+  const rod=(a,b,r,m)=>{const A=new T3.Vector3(...a),B=new T3.Vector3(...b),d=B.clone().sub(A),o=new T3.Mesh(new T3.CylinderGeometry(r,r,d.length(),10),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T3.Vector3(0,1,0),d.normalize());g.add(o)};
+  // fuselage : surface de révolution, section ovale, queue relevée, livrée peinte en texture
+  const pts=[];const N=90,X0=-5.2,X1=3.75;for(let k=0;k<=N;k++){const xm=X0+(X1-X0)*k/N;let r;
+    if(xm>3.35)r=.42*Math.sqrt(Math.max(0,1-Math.pow((xm-3.35)/.4,2)));else if(xm>2.2)r=.42+(.6-.42)*(3.35-xm)/1.15;else if(xm>-.6)r=.6+.04*Math.sin((xm+.6)/2.8*Math.PI);else r=.62-(.62-.12)*Math.pow((-.6-xm)/4.6,.85);
+    pts.push(new T3.Vector2(Math.max(r,.001),xm))}
+  const lg=new T3.LatheGeometry(pts,40);lg.rotateZ(-Math.PI/2);const pa=lg.attributes.position;for(let k=0;k<pa.count;k++){const xm=pa.getX(k);let y=pa.getY(k)*1.12,z=pa.getZ(k)*.9;if(xm<-.6)y+=(-.6-xm)*.075;if(xm>-.6&&xm<2.2&&y>0)y*=1.18;pa.setXYZ(k,xm,y,z)}lg.computeVertexNormals();
+  const lt=new T3.CanvasTexture(liveryTex());const Fm=new T3.MeshStandardMaterial({map:lt,roughness:.4,metalness:.05});add(lg,Fm,0,0,0);
+  // pare-brise
+  const wsg=new T3.SphereGeometry(.62,24,12,0,Math.PI,0,Math.PI/2.6);wsg.rotateZ(-Math.PI/2);wsg.rotateY(Math.PI/2);wsg.scale(1.25,1.05,.98);const ws=add(wsg,Gm,1.55,.32,0);ws.rotation.z=-.55;
+  // aile haute : profil extrudé, extrémités arrondies
+  const af=new T3.Shape();af.moveTo(1.1,0);af.bezierCurveTo(1.1,.12,.75,.2,.3,.19);af.bezierCurveTo(-.2,.17,-.45,.06,-.5,.0);af.bezierCurveTo(-.2,-.02,.6,-.04,1.1,0);
+  const wg=new T3.ExtrudeGeometry(af,{depth:10.6,bevelEnabled:true,bevelThickness:.12,bevelSize:.05,bevelSegments:3,curveSegments:10});wg.translate(0,0,-5.3);add(wg,Wm,.55,.86,0);
+  for(const z of [1,-1]){const tip=new T3.Mesh(new T3.SphereGeometry(.16,10,8),Bm);tip.scale.set(4.6,.7,1);tip.position.set(.3,.94,5.45*z);g.add(tip);const nl=new T3.Mesh(new T3.SphereGeometry(.07,8,6),new T3.MeshBasicMaterial({color:z>0?0x2fbf5b:0xe53935}));nl.position.set(.75,.94,5.62*z);g.add(nl)}
+  // haubans, train, carénages
+  for(const z of [1,-1]){rod([.75,-.5,.5*z],[.65,.82,3*z],.045,Sm);rod([.25,-.55,.42*z],[.15,-1.12,1.25*z],.055,Km);const wh=new T3.CylinderGeometry(.27,.27,.16,22);wh.rotateX(Math.PI/2);add(wh,Km,.15,-1.3,1.3*z);const pant=new T3.Mesh(new T3.SphereGeometry(.3,18,12),Bm);pant.scale.set(1.9,.95,.75);pant.position.set(.2,-1.2,1.3*z);g.add(pant)}
+  rod([2.45,-.5,0],[2.5,-1.15,0],.05,Sm);const nw=new T3.CylinderGeometry(.22,.22,.14,20);nw.rotateX(Math.PI/2);add(nw,Km,2.5,-1.33,0);const np=new T3.Mesh(new T3.SphereGeometry(.25,16,10),Bm);np.scale.set(1.7,.9,.7);np.position.set(2.55,-1.25,0);g.add(np);
+  // cône et hélice
+  const sp=new T3.SphereGeometry(.24,20,12);sp.scale(1.8,1,1);add(sp,Sm,3.55,-.02,0);
+  const prop=new T3.Group();prop.position.set(3.62,-.02,0);for(const s of [1,-1]){const b=new T3.Mesh(new T3.BoxGeometry(.05,1.05,.15),Km);b.position.y=.55*s;b.rotation.y=.35*s;prop.add(b);const tp=new T3.Mesh(new T3.BoxGeometry(.055,.12,.155),new T3.MeshStandardMaterial({color:0xf2c200}));tp.position.y=1.02*s;tp.rotation.y=.35*s;prop.add(tp)}g.add(prop);
+  // empennage horizontal (profil) et dérive arrondie
+  const hs=new T3.Shape();hs.moveTo(.5,0);hs.bezierCurveTo(.5,.05,.3,.07,0,.07);hs.lineTo(-.42,.03);hs.lineTo(-.42,-.03);hs.lineTo(0,-.06);hs.bezierCurveTo(.3,-.06,.5,-.04,.5,0);
+  const hg=new T3.ExtrudeGeometry(hs,{depth:3.6,bevelEnabled:true,bevelThickness:.05,bevelSize:.02,bevelSegments:2});hg.translate(0,0,-1.8);add(hg,Wm,-4.35,.35,0);
+  const fin=new T3.Shape();fin.moveTo(-3.2,.3);fin.bezierCurveTo(-3.7,.45,-4.2,1.1,-4.45,1.62);fin.lineTo(-4.93,1.62);fin.lineTo(-4.93,.3);fin.lineTo(-3.2,.3);
+  const fg=new T3.ExtrudeGeometry(fin,{depth:.06,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelSegments:2});fg.translate(0,0,-.03);add(fg,Wm,0,0,0);
+  const fs=new T3.Mesh(new T3.BoxGeometry(.5,.25,.08),Bm);fs.position.set(-4.62,1.5,0);fs.rotation.z=.15;g.add(fs);
+  const ail=[];for(const z of [1,-1]){const pv=new T3.Group();pv.position.set(-.42,.88,4.1*z);const m=new T3.Mesh(new T3.BoxGeometry(.4,.07,2.3),Om);m.position.set(-.2,0,0);pv.add(m);g.add(pv);ail.push(pv)}
+  const elev=new T3.Group();elev.position.set(-4.78,.35,0);const em=new T3.Mesh(new T3.BoxGeometry(.4,.05,3.5),Om);em.position.set(-.2,0,0);elev.add(em);g.add(elev);
+  const rud=new T3.Group();rud.position.set(-4.95,.32,0);const rm=new T3.Mesh(new T3.BoxGeometry(.34,1.32,.07),Om);rm.position.set(-.17,.66,0);rud.add(rm);g.add(rud);
   return {g,prop,ail,elev,rud};
 }
 
@@ -342,10 +462,14 @@ function vsi(cx,cy,r,v){const a=x=>-90+clamp(x,-2000,2000)/2000*170;let o=dial(c
   for(let x=-2000;x<=2000;x+=100){const [x1,y1]=pol(cx,cy,r*.98,a(x)),[x2,y2]=pol(cx,cy,r*(x%500?.92:.84),a(x));o+=L(x1,y1,x2,y2,'stroke="#fff" stroke-width="1.5"');if(x%500===0){const [tx,ty]=pol(cx,cy,r*.68,a(x));o+=wtxt(tx,ty+5,Math.abs(x/100),r>70?13:11)}}
   return o+wtxt(cx+r*.1,cy-r*.3,'MONTÉE',10)+wtxt(cx+r*.1,cy+r*.38,'DESCENTE',10)+wtxt(cx+r*.28,cy+5,'×100 ft/min',10,'start')+needle(cx,cy,r*.88,a(v))}
 
-function field(){const g=document.createElement('canvas');g.width=g.height=512;const x=g.getContext('2d');let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
-  const pal=['#7ea35a','#93b360','#c8b56c','#a5a35d','#6e9350','#b7a46a','#89a967','#9fb878'];x.fillStyle='#6f8c4d';x.fillRect(0,0,512,512);
-  for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=pal[Math.floor(r()*pal.length)];x.fillRect(i*64+1,j*64+1,62,62)}
-  x.fillStyle='#4d6b37';for(let i=0;i<60;i++){x.beginPath();x.arc(r()*512,r()*512,2+r()*3,0,7);x.fill()}return g}
+function field(){const g=document.createElement('canvas');g.width=g.height=1024;const x=g.getContext('2d');let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const pal=['#7f9d5c','#8ea86a','#a7ad74','#96a465','#738f52','#b3a979','#8aa36b','#9db27c','#a49c6e','#7a9759'];x.fillStyle='#71894f';x.fillRect(0,0,1024,1024);
+  const cell=128;for(let i=0;i<8;i++)for(let j=0;j<8;j++){const sx=i*cell,sy=j*cell,split=r()<.5;const parts=split?[[sx,sy,cell,cell*(.35+r()*.3)],[sx,0,cell,0]]:[[sx,sy,cell*(.35+r()*.3),cell],[0,sy,0,cell]];
+    const a=parts[0];const rest=split?[sx,sy+a[3],cell,cell-a[3]]:[sx+a[2],sy,cell-a[2],cell];for(const q of [a,rest]){x.fillStyle=pal[Math.floor(r()*pal.length)];x.fillRect(q[0]+1.5,q[1]+1.5,q[2]-3,q[3]-3);
+      x.globalAlpha=.18;x.strokeStyle='#5d7442';x.lineWidth=1;for(let k=q[0]+4;k<q[0]+q[2]-3;k+=5){x.beginPath();x.moveTo(k,q[1]+3);x.lineTo(k,q[1]+q[3]-3);x.stroke()}x.globalAlpha=1}}
+  x.strokeStyle='#55703d';x.lineWidth=3;for(let i=0;i<=8;i++){x.beginPath();x.moveTo(i*cell,0);x.lineTo(i*cell,1024);x.stroke();x.beginPath();x.moveTo(0,i*cell);x.lineTo(1024,i*cell);x.stroke()}
+  for(let i=0;i<260;i++){x.fillStyle=r()<.5?'#4e6a37':'#5c7a41';x.beginPath();x.arc(r()*1024,r()*1024,2+r()*4,0,7);x.fill()}
+  const id=x.getImageData(0,0,1024,1024),d=id.data;for(let k=0;k<d.length;k+=4){const n=(r()-.5)*18;d[k]+=n;d[k+1]+=n;d[k+2]+=n}x.putImageData(id,0,0);return g}
 function runwayTex(){const g=document.createElement('canvas');g.width=2048;g.height=96;const x=g.getContext('2d');const px=2048/900;
   x.fillStyle='#3b4148';x.fillRect(0,0,2048,96);x.fillStyle='#f2f2f2';x.fillRect(0,4,2048,3);x.fillRect(0,89,2048,3);
   for(let i=0;i<8;i++){const y=10+i*(76/8)+(i>=4?6:0);x.fillRect(6*px,y,30*px,5)}
@@ -379,13 +503,113 @@ const playCtl=(label='Lecture / pause')=>({t:'b',b:[[label,c=>{c.st.play=!c.st.p
 const advance=(c,dt,dur,loop=true)=>{if(!c.st.play)return false;c.st.t=(c.st.t||0)+dt;if(c.st.t>dur){if(loop)c.st.t=0;else{c.st.t=dur;c.st.play=false}}return true};
 const svgOut=(c,o,sel='svg')=>{const s=c.q(sel);s.setAttribute('viewBox',`0 0 ${c.w} ${c.h}`);s.innerHTML=o};
 const esc=t=>String(t).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-const cloud=(x,y,w,h,fill='#fff',stroke='#9fb0c0')=>{w=Math.abs(w);h=Math.abs(h);const yb=y+h/2,yt=y-h/2,rr=Math.max(4,Math.min(w,h)*.32),cs=[];
-  const rows=Math.max(1,Math.round((h-2*rr)/(rr*1.05))+1);
-  for(let k=0;k<rows;k++){const cy=rows===1?yb-rr:yb-rr-(h-2*rr)*k/(rows-1),hw=Math.max(0,(w/2-rr)*(1-.3*k/Math.max(1,rows-1))),n=Math.max(1,Math.ceil(2*hw/(rr*1.1))+1);
-    for(let i=0;i<n;i++){const cx=n===1?x:x-hw+2*hw*i/(n-1),j=Math.sin(i*12.9898+k*78.233)*43758.5453,r=rr*(.88+.24*(j-Math.floor(j)));cs.push([cx,Math.min(cy,yb-r),r])}}
-  const base=`<rect x="${n1(x-w/2+rr)}" y="${n1(yb-rr)}" width="${n1(Math.max(0,w-2*rr))}" height="${n1(rr)}"/>`,cc=cs.map(([a,b,r])=>C(a,b,r)).join('');
-  return `<g fill="${fill}" stroke="${stroke}" stroke-width="3">${base}${cc}</g><g fill="${fill}" stroke="none">${base}${cc}</g>`};
-const sideplane=(x,y,a=0,s=1,col='var(--ink)')=>`<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(-a)}) scale(${s})"><path d="M-22 -1L10 -4L19 0L10 4L-22 3Z" fill="${col}"/><path d="M-5 -3L1 -12L6 -12L4 -3Z" fill="${col}"/><path d="M-22 -1L-26 -11L-20 -11L-16 -1Z" fill="${col}"/></g>`;
+const lumHex=f=>{const m=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(f||'');if(!m)return 1;let h=m[1];if(h.length===3)h=h.split('').map(x=>x+x).join('');const v=[0,2,4].map(k=>parseInt(h.substr(k,2),16)/255);return .3*v[0]+.59*v[1]+.11*v[2]};
+const cloud=(x,y,w,h,fill='#fff',stroke)=>{w=Math.abs(w);h=Math.abs(h);if(w<2||h<2)return'';const yb=y+h/2,L_=lumHex(fill),tone=L_>.86?0:L_>.6?1:2,R=(i)=>{const v=Math.sin((i+1)*12.9898+x*.0131+y*.0713)*43758.5453;return v-Math.floor(v)};
+  const p=h/w<.35?.28:h/w<.8?.45:.6,env=u=>Math.pow(Math.max(0,Math.sin(Math.PI*u)),p),pts=[];let per=0,prev=null;const M=80;
+  for(let i=0;i<=M;i++){const u=i/M,px=x-w/2+u*w,py=yb-h*env(u);if(prev)per+=Math.hypot(px-prev[0],py-prev[1]);pts.push([px,py,per]);prev=[px,py]}
+  const bump=clamp(Math.max(Math.min(w,h)*.42,Math.max(w,h)*.17),7,80),N=Math.max(4,Math.round(per/bump)),sel=[];
+  for(let k=0;k<=N;k++){const target=per*k/N;let a=pts.find(q=>q[2]>=target)||pts[pts.length-1];sel.push([a[0],a[1]])}
+  let d=`M${n1(sel[0][0])} ${n1(yb)}`;
+  for(let k=0;k<sel.length-1;k++){const [x0,y0]=sel[k],[x1,y1]=sel[k+1],ch=Math.hypot(x1-x0,y1-y0),r=ch*(.55+.18*R(k));d+=(k?'':`L${n1(x0)} ${n1(y0)}`)+`A${n1(r)} ${n1(r)} 0 0 1 ${n1(x1)} ${n1(y1)}`}
+  d+=`L${n1(sel[sel.length-1][0])} ${n1(yb)}C${n1(x+w*.2)} ${n1(yb+h*.035)} ${n1(x-w*.2)} ${n1(yb+h*.035)} ${n1(sel[0][0])} ${n1(yb)}Z`;
+  let hl='';for(let k=1;k<sel.length-1;k++){const [px,py]=sel[k];if(py>yb-h*.35)continue;const r=Math.min(bump*.55,h*.25);hl+=`<circle cx="${n1(px+(x-px)*.12)}" cy="${n1(py+r*.75)}" r="${n1(r)}"/>`}
+  return `<g filter="url(#f-cl)"><path d="${d}" fill="url(#g-cv${tone})" stroke="${['#b9c6d3','#8e9aa6','#3e4852'][tone]}" stroke-width="1" stroke-opacity=".7"/><g fill="#fff" opacity="${[.55,.3,.12][tone]}">${hl}</g></g>`};
+const sideplane=(x,y,a=0,s=1,col='var(--ink)')=>acSide(x,y,s*.46,{rot:a,col,reg:false});
+const planeIcon=(x,y,a=0,s=1,col='var(--ink)')=>acTop(x,y,s*.3,{rot:a,col});
+
+/* Paysage vu de dessus : parcelles, routes, rivière */
+const fieldsBg=(w,h,seed=1,op=1,x0=0,y0=0)=>`<svg x="${n1(x0)}" y="${n1(y0)}" width="${n1(w)}" height="${n1(h)}" overflow="hidden">${fieldsIn(w,h,seed,op)}</svg>`,fieldsIn=(w,h,seed,op)=>{const R=i=>{const v=Math.sin((i+1)*12.9898+seed*78.233)*43758.5453;return v-Math.floor(v)},pal=['#a9c67c','#9dbd6c','#b8cf86','#c9d79a','#93b464','#d9d3a0','#b4c98a'];let o=`<g opacity="${op}"><rect width="${w}" height="${h}" fill="#a7c27a"/><g transform="rotate(-11 ${n1(w/2)} ${n1(h/2)})">`;
+  const cw=Math.max(60,w/7),chh=Math.max(50,h/5);let k=0;for(let y=-h*.4;y<h*1.4;y+=chh)for(let x=-w*.4;x<w*1.4;x+=cw){k++;const jx=R(k)*cw*.25,jy=R(k+99)*chh*.2;o+=`<rect x="${n1(x+jx*.3)}" y="${n1(y+jy*.3)}" width="${n1(cw*(.9+R(k+7)*.12))}" height="${n1(chh*(.88+R(k+3)*.12))}" fill="${pal[Math.floor(R(k+5)*pal.length)]}" stroke="#87a35c" stroke-opacity=".45"/>`}
+  o+=`</g><path d="M${n1(-20)} ${n1(h*.72)}C${n1(w*.3)} ${n1(h*.6)} ${n1(w*.55)} ${n1(h*.95)} ${n1(w+20)} ${n1(h*.8)}" fill="none" stroke="#6aa7d8" stroke-width="7" stroke-linecap="round" opacity=".85"/><path d="M${n1(w*.15)} ${n1(-10)}L${n1(w*.32)} ${n1(h+10)}" stroke="#e9e4d4" stroke-width="5"/><path d="M${n1(-10)} ${n1(h*.3)}L${n1(w+10)} ${n1(h*.22)}" stroke="#e9e4d4" stroke-width="4"/></g>`;return o};
+
+/* ===== Illustrations d'avion réalistes (aile haute type avion école) : profil, dessus, face ===== */
+const AC_ST='stroke="#2b3743" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"';
+const AC_LN='fill="none" stroke="#2b3743" stroke-width=".7" opacity=".55" vector-effect="non-scaling-stroke"';
+const acPart=(o,id,d,fill,extra='')=>{const on=o.hl&&o.hl.includes(id);return `<path ${o.data?`data-p="${id}" style="cursor:pointer"`:''} d="${d}" fill="${on?'#ff7a3d':fill}" ${AC_ST} ${on?'stroke-width="2"':''} ${extra}/>`};
+const acAcc=o=>(!o.col||/^var\(/.test(o.col))?'#1f5fa8':o.col;
+
+/* Vue de profil, nez vers la droite. Unités : x de −55 (queue) à +53 (cône d'hélice), y vers le bas. */
+function acSide(x,y,s=1,o={}){const k=acAcc(o),P=(id,d,f,e)=>acPart(o,id,d,f,e);let g='';
+  const prop=o.prop||'disc';
+  if(prop==='disc')g+=`<ellipse cx="51.5" cy="1" rx="1.6" ry="27" fill="#46505a" opacity=".2"/>`;
+  // dérive et gouverne de direction
+  g+=P('derive','M-26 -8.5C-31 -10 -37 -15 -41 -26.5L-46.5 -27.2L-46 -5Z','url(#g-body)')+P('dir','M-46.5 -27.2L-51.2 -26.6C-51.8 -18 -51.4 -10 -50.2 -3.8L-46 -5Z','url(#g-body)');
+  g+=`<path d="M-41.4 -26.2L-47 -27L-48 -20Z" fill="${k}"/>`;
+  // stabilisateur et profondeur (vus par la tranche)
+  g+=P('stab','M-33 -3.6C-37 -5 -43 -5.2 -47.4 -4.6L-47.4 -1.6C-43 -1.4 -37 -1.6 -33 -2.4Z','url(#g-wingt)')+P('prof','M-47.4 -4.6L-55 -3.6L-55 -2.4L-47.4 -1.6Z','url(#g-wingt)');
+  // fuselage
+  g+=P('fuselage','M50 2C49.6 -1.4 47 -3.4 43 -4.6L33 -8.2L21.5 -17L-6 -17.4L-17 -10.4L-45.5 -5.6L-46.6 .8L-12 6.6C0 8.4 18 8.8 30 8C40 7.3 47 5.6 50 2Z','url(#g-body)');
+  g+=P('capot','M50 2C49.6 -1.4 47 -3.4 43 -4.6L33 -8.2L31.5 7.9C40 7.3 47 5.6 50 2Z','url(#g-body)');
+  // cabine (vitres)
+  g+=P('cabine','M31.6 -7.6L21.2 -16.2L18.6 -16.2L18.6 -8.4Z','url(#g-glass)')+P('cabine','M17 -16.2L5 -16.4L5 -9.4L17 -9Z','url(#g-glass)')+P('cabine','M3.4 -16.4L-5.6 -16.6L-14.4 -10.6L3.4 -9.6Z','url(#g-glass)');
+  // livrée et détails
+  g+=`<path d="M48.6 .6C38 1.8 14 2.2 -12 .9L-45.8 -3.2" fill="none" stroke="${k}" stroke-width="2.2" vector-effect="non-scaling-stroke"/><path d="M47.6 2.6C38 3.8 14 4.2 -12 3L-40 -.3" fill="none" stroke="${k}" stroke-width="1" opacity=".7" vector-effect="non-scaling-stroke"/>`;
+  g+=`<path d="M18.6 -8.4L18.2 5.6M4.2 -9.4L4 6.4M31.8 -7.6L31.4 7.6" ${AC_LN}/><path d="M38 7.4L41.6 9.4L44 9" fill="none" stroke="#59636d" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`;
+  if(o.reg!==false&&s>=1.2)g+=`<text x="-31" y="-2.6" font-size="4.6" font-weight="700" fill="#2b3743" font-family="Barlow Condensed,sans-serif" transform="skewX(-6)">CN-ABC</text>`;
+  g+=P('statique','M12 -2.2a1 1 0 1 0 .01 0','#2b3743');
+  // aile haute (profil d'emplanture), hauban, pitot
+  if(!o.nowing){  g+=P('aile','M22 -17.6C21.4 -21.4 15 -23.4 6 -23C-1 -22.7 -5 -21.4 -7 -19.6L-7 -17.4L22 -17.4Z','url(#g-wingt)');
+   g+=P('volet','M-1.4 -18.2L-7 -19.6L-7 -17.4L-1.4 -17.4Z','url(#g-wingt)');
+   g+=P('hauban','M3.6 5.6L5.4 5.8L12.4 -17.2L10.6 -17.4Z','url(#g-steel)');
+   g+=P('pitot','M15 -17.6L15.4 -15.8L20.6 -15.8L20.6 -16.6L15.6 -16.6L15.4 -17.6Z','#c9d1d9');}
+  // train
+  g+=`<path d="M-1.6 7.6L-5 14.8" stroke="#4a5560" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M40.4 7.4L40.4 13.6" stroke="#4a5560" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+  g+=P('train','M-5.4 13.4a4.6 4.6 0 1 0 .01 0','#22272d')+`<path d="M-11.4 15.6C-11 11.6 -7 10.6 -2.6 11.4C1 12 1.6 14.6 1 16.2C-2.6 16.8 -8 17 -11.4 15.6Z" fill="${k}" ${AC_ST}/>`;
+  g+=P('nez','M40.4 12.6a3.8 3.8 0 1 0 .01 0','#22272d')+`<path d="M35.6 15.2C35.8 12.2 38.4 11 41.6 11.4C44.6 11.8 45.4 14 44.8 15.6C41.8 16.2 38.2 16.3 35.6 15.2Z" fill="${k}" ${AC_ST}/>`;
+  // hélice et cône
+  if(prop==='blade')g+=P('helice','M50.6 1C49.6 -8 49.8 -20 51.2 -27C52.6 -20 52.6 -8 51.6 1C52.6 10 52.6 22 51.2 29C49.8 22 49.6 10 50.6 1Z','url(#g-steel)');
+  else g+=P('helice','M51 -26.6C50 -26.6 50 27 51 27C52 27 52 -26.6 51 -26.6Z','rgba(70,80,90,.28)','stroke-opacity=".25"');
+  g+=`<path d="M49.2 -2.6C52 -2.2 54.4 .2 54.6 1.4C54.4 2.6 52 4.8 49.2 5.2Z" fill="url(#g-steel)" ${AC_ST}/>`;
+  if(o.feux)g+=`<circle cx="-51" cy="-4.4" r="1.3" fill="#fff" stroke="#999" vector-effect="non-scaling-stroke"/>`;
+  return `<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(-(o.rot||0))}) scale(${s})" ${o.noshadow?'':'filter="url(#f-sh)"'}>${g}</g>`}
+
+/* Vue de dessus, nez vers le haut. Envergure ±55, nez à y = −51, queue à y = +46. */
+function acTop(x,y,s=1,o={}){const k=acAcc(o),P=(id,d,f,e)=>acPart(o,id,d,f,e);let g='';
+  g+=`<ellipse cx="0" cy="-51.5" rx="27" ry="1.8" fill="#46505a" opacity=".22"/>`;
+  // empennage horizontal
+  g+=P('stab','M-19.4 34.6C-19.8 36.6 -19.6 39 -19 40L19 40C19.6 39 19.8 36.6 19.4 34.6L3 32.6L-3 32.6Z','url(#g-wingt)');
+  g+=P('prof','M-19 40L-1.4 40L-1.4 44.6L-17.6 44.6C-18.6 43.4 -19 41.6 -19 40ZM19 40L1.4 40L1.4 44.6L17.6 44.6C18.6 43.4 19 41.6 19 40Z','url(#g-wingt)');
+  g+=P('trim','M5 44.6L10 44.6L10 46.4L5 46.4Z','#c9d1d9');
+  // fuselage
+  g+=P('fuselage','M0 -49C4 -48.6 6.4 -45 6.6 -40L7.4 -26L7 -6C6 6 3.6 24 2.2 44L-2.2 44C-3.6 24 -6 6 -7 -6L-7.4 -26L-6.6 -40C-6.4 -45 -4 -48.6 0 -49Z','url(#g-bodyt)');
+  g+=P('capot','M0 -49C4 -48.6 6.4 -45 6.6 -40L6.9 -33L-6.9 -33L-6.6 -40C-6.4 -45 -4 -48.6 0 -49Z','url(#g-bodyt)');
+  g+=`<path d="M0 -44L0 -34M-3.2 -42L-3.6 -35M3.2 -42L3.6 -35" ${AC_LN}/>`;
+  g+=P('cabine','M-6.2 -30C-4 -31.6 4 -31.6 6.2 -30L6.6 -16L-6.6 -16Z','url(#g-glass)')+P('cabine','M-5.4 3L5.4 3L4.8 9.6L-4.8 9.6Z','url(#g-glass)');
+  g+=`<path d="M0 10L0 44" stroke="${k}" stroke-width="2.4" vector-effect="non-scaling-stroke"/>`;
+  g+=P('derive','M-1.1 28L1.1 28L1.4 41L-1.4 41Z',k)+P('dir','M-1.4 41L1.4 41L1 47L-1 47Z',k);
+  // aile
+  const wing='M-38 -16C-46 -15.6 -52 -14.6 -54.6 -12.6C-56.2 -10.4 -56 -4.6 -54.4 -2L-38 1.6L38 1.6L54.4 -2C56 -4.6 56.2 -10.4 54.6 -12.6C52 -14.6 46 -15.6 38 -16Z';
+  g+=P('aile',wing,'url(#g-wingt)');
+  g+=P('aileron','M-31 1.6L-51 -2.6L-51.6 -6.8L-31 -2.6ZM31 1.6L51 -2.6L51.6 -6.8L31 -2.6Z','url(#g-wingt)');
+  g+=P('volet','M-7 1.6L-30 1.6L-30 -2.6L-7 -2.6ZM7 1.6L30 1.6L30 -2.6L7 -2.6Z','url(#g-wingt)');
+  g+=P('reserv','M-12 -13.6L-26 -13.6L-26 -5L-12 -5ZM12 -13.6L26 -13.6L26 -5L12 -5Z','rgba(255,255,255,.01)','stroke-dasharray="3 2" stroke-opacity=".6"');
+  g+=`<circle cx="-19" cy="-9.4" r="1.2" fill="#9aa6b2" stroke="#2b3743" stroke-width=".6" vector-effect="non-scaling-stroke"/><circle cx="19" cy="-9.4" r="1.2" fill="#9aa6b2" stroke="#2b3743" stroke-width=".6" vector-effect="non-scaling-stroke"/>`;
+  g+=`<path d="M-54.6 -12.6C-56.2 -10.4 -56 -4.6 -54.4 -2L-51.6 -2.4L-51.6 -13.4Z" fill="${k}" opacity=".9"/><path d="M54.6 -12.6C56.2 -10.4 56 -4.6 54.4 -2L51.6 -2.4L51.6 -13.4Z" fill="${k}" opacity=".9"/>`;
+  g+=P('feux','M-56.4 -9.6a1.6 1.6 0 1 0 .01 0','#e53935')+P('feux','M56.4 -9.6a1.6 1.6 0 1 0 .01 0','#2fbf5b')+P('feux','M0 47.4a1.3 1.3 0 1 0 .01 0','#ffffff');
+  g+=P('pitot','M-33.2 -16L-33.2 -21L-32.2 -21L-32.2 -16Z','#c9d1d9');
+  // hélice
+  g+=o.prop==='blade'?P('helice','M0 -50.6C-8 -51.8 -20 -51.6 -26 -50.4C-20 -49.4 -8 -49.4 0 -50.6C8 -49.4 20 -49.4 26 -50.4C20 -51.6 8 -51.8 0 -50.6Z','url(#g-steel)'):P('helice','M-26.6 -51C-26.6 -52.2 26.6 -52.2 26.6 -51C26.6 -49.8 -26.6 -49.8 -26.6 -51Z','rgba(70,80,90,.3)','stroke-opacity=".25"');
+  g+=`<path d="M-3 -49C-2.6 -52 2.6 -52 3 -49Z" fill="url(#g-steel)" ${AC_ST}/>`;
+  return `<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(o.rot||0)}) scale(${s})" ${o.noshadow?'':'filter="url(#f-sh)"'}>${g}</g>`}
+
+/* Vue de face. Centre du fuselage à (0,0), aile haute à y ≈ −20, roues à y ≈ +18. o.dih : dièdre en degrés, o.bank : inclinaison. */
+function acFront(x,y,s=1,o={}){const k=acAcc(o),P=(id,d,f,e)=>acPart(o,id,d,f,e),t=Math.tan((o.dih==null?2:o.dih)*DEG);let g='';
+  const tipY=-20-49*t;
+  g+=P('stab','M-19.6 -3.6L19.6 -3.6L19.6 -1.8L-19.6 -1.8Z','url(#g-wingt)');
+  g+=P('derive','M-1.2 -20L1.2 -20L.9 -35L-.9 -35Z',k);
+  g+=P('hauban',`M-6.6 3L-5.6 4L-31.6 ${n1(-19.6-25.4*t)}L-32.8 ${n1(-20.4-25.4*t)}ZM6.6 3L5.6 4L31.6 ${n1(-19.6-25.4*t)}L32.8 ${n1(-20.4-25.4*t)}Z`,'url(#g-steel)');
+  if(!o.nogear){  g+=`<path d="M-6 6L-15.6 14.6M6 6L15.6 14.6M0 8L0 14" stroke="#4a5560" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+   g+=P('train','M-17.6 13.6C-17.6 11.4 -13.6 11.4 -13.6 13.6L-13.6 19.6C-13.6 21.8 -17.6 21.8 -17.6 19.6ZM17.6 13.6C17.6 11.4 13.6 11.4 13.6 13.6L13.6 19.6C13.6 21.8 17.6 21.8 17.6 19.6Z','#22272d');
+   g+=P('nez','M-1.6 13.6C-1.6 11.8 1.6 11.8 1.6 13.6L1.6 18.8C1.6 20.6 -1.6 20.6 -1.6 18.8Z','#22272d');}
+  g+=P('fuselage','M0 -20.6C5.6 -20.6 7.6 -18 7.8 -12L7.4 2C7 6.6 4 8.4 0 8.4C-4 8.4 -7 6.6 -7.4 2L-7.8 -12C-7.6 -18 -5.6 -20.6 0 -20.6Z','url(#g-bodyt)');
+  g+=P('cabine','M-6.4 -18.6C-3 -20 3 -20 6.4 -18.6L6.8 -11C3 -10 -3 -10 -6.8 -11Z','url(#g-glass)');
+  g+=P('capot','M-5.6 -9C-3 -10.4 3 -10.4 5.6 -9L5.4 4.8C3 6.6 -3 6.6 -5.4 4.8Z','url(#g-bodyt)');
+  g+=`<path d="M-4 1.6L-1.6 1.6M1.6 1.6L4 1.6" stroke="#2b3743" stroke-width="2.4" vector-effect="non-scaling-stroke"/>`;
+  g+=P('aile',`M-6 -22.4L-55 ${n1(tipY-2.4)}L-55.6 ${n1(tipY+.2)}L-6 -19.4ZM6 -22.4L55 ${n1(tipY-2.4)}L55.6 ${n1(tipY+.2)}L6 -19.4Z`,'url(#g-wingt)');
+  g+=`<circle cx="-55.8" cy="${n1(tipY-1)}" r="1.4" fill="#e53935"/><circle cx="55.8" cy="${n1(tipY-1)}" r="1.4" fill="#2fbf5b"/>`;
+  g+=o.prop==='blade'?P('helice','M0 -1.6C-1.6 -10 -1.4 -20 0 -27C1.4 -20 1.6 -10 0 -1.6C1.6 7 1.4 17 0 24C-1.4 17 -1.6 7 0 -1.6Z','url(#g-steel)'):P('helice','M0 -28.6A27 27 0 1 0 .01 -28.6Z','rgba(70,80,90,.14)','stroke-opacity=".2"');
+  g+=`<circle cx="0" cy="-1.6" r="2.8" fill="url(#g-steel)" ${AC_ST}/>`;
+  return `<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(o.bank||0)}) scale(${s})" ${o.noshadow?'':'filter="url(#f-sh)"'}>${g}</g>`}
 
 /* ===== Débuter ===== */
 { /* --- L'avion et ses éléments --- */
@@ -409,42 +633,25 @@ const PARTS={
   statique:['Prise statique','Un petit orifice sur le flanc : il capte la pression de l\'air ambiant pour l\'altimètre, le variomètre et le badin.'],
   reserv:['Réservoirs','Dans les ailes : sur un avion à aile haute, l\'essence descend vers le moteur par gravité.'],
   feux:['Feux de navigation','Rouge à gauche, vert à droite, blanc à l\'arrière : ils permettent de savoir dans quel sens vole un autre avion.']};
-const TOPV=['fuselage','cabine','aile','aileron','volet','stab','prof','trim','helice','capot','pitot','reserv','feux'],SIDEV=['fuselage','cabine','aile','aileron','hauban','derive','dir','stab','prof','helice','capot','pitot','statique','train','nez'];
+const TOPV=['fuselage','cabine','aile','aileron','volet','stab','prof','trim','derive','dir','helice','capot','pitot','reserv','feux'],SIDEV=['fuselage','cabine','aile','volet','hauban','derive','dir','stab','prof','helice','capot','pitot','statique','train','nez','feux'];
+const ANC_T={fuselage:[0,22],cabine:[0,-24],aile:[42,-8],aileron:[-43,-1.5],volet:[19,-.5],stab:[-13,36.5],prof:[12,42.5],trim:[7.5,45.6],derive:[0,32],dir:[0,45],helice:[-20,-51],capot:[0,-42],pitot:[-32.7,-20],reserv:[19,-9.6],feux:[56.4,-9.6]};
+const ANC_S={fuselage:[-26,-4.5],cabine:[11,-13],aile:[6,-21.6],volet:[-4.4,-18.4],hauban:[8.2,-6],derive:[-37,-15],dir:[-49.5,-14],stab:[-40,-3],prof:[-52,-3],helice:[51,-20],capot:[42,-1],pitot:[18.6,-16.2],statique:[12,-2.2],train:[-5.4,18],nez:[40.4,16.4],feux:[-51,-4.4]};
 function draw(c){
-  const w=c.w,h=c.h;if(!w||!h)return;const S=c.S,sel=S.p,all=S.all;
-  const top=S.v==='dessus',s=top?Math.min(w/9.6,(h-40)/11.8):Math.min(w/9.6,(h-40)/4.4),tx=w*.5+.6*s,ty=h*.5+8,T2=(x,y)=>[tx+x*s,ty+y*s],sx=w*.5+.6*s,sy=h*.5+.2*s,S2=(x,z)=>[sx+x*s,sy-z*s];
-  const col=p=>p===sel?'var(--hi)':'var(--bg)',stk=p=>p===sel?'var(--hi)':'var(--ink)';
-  const poly=(p,pts,f,extra='')=>`<path data-p="${p}" d="${PL(pts.map(q=>f(...q)))}Z" fill="${col(p)}" fill-opacity="${p===sel?.85:1}" stroke="${stk(p)}" stroke-width="1.6" ${extra} style="cursor:pointer"/>`;
-  const rect=(p,x1,y1,x2,y2,f,extra)=>poly(p,[[x1,y1],[x2,y1],[x2,y2],[x1,y2]],f,extra);
+  const w=c.w,h=c.h;if(!w||!h)return;const S=c.S,sel=S.p,all=S.all,top=S.v==='dessus';
+  const mx=all?Math.min(200,w*.28):Math.min(160,w*.22),s=top?Math.min((w-2*mx)/116,(h-50)/104):Math.min((w-2*mx)/114,(h-60)/58),cx=w/2,cy=top?h/2+4:h/2-2;
   let o=T(16,24,top?'Vue de dessus':'Vue de côté','class="tk" font-weight="600"');
-  if(top){
-  o+=rect('aile',-.2,-5.5,1.3,5.5,T2);
-  for(const sg of [1,-1]){o+=rect('aileron',-.45,3.1*sg,-.2,5.3*sg,T2)+rect('volet',-.48,.62*sg,-.2,3.0*sg,T2)}
-  o+=rect('reserv',.35,.9,1.1,2.6,T2,'stroke-dasharray="4 3"')+rect('reserv',.35,-2.6,1.1,-.9,T2,'stroke-dasharray="4 3"');
-  o+=poly('fuselage',[[3.2,0],[3.05,.38],[2.0,.55],[1.6,.58],[-.4,.58],[-4.6,.15],[-4.95,.1],[-4.95,-.1],[-4.6,-.15],[-.4,-.58],[1.6,-.58],[2.0,-.55],[3.05,-.38]],T2);
-  o+=poly('capot',[[3.3,0],[3.12,.36],[2.0,.55],[2.0,-.55],[3.12,-.36]],T2)+poly('cabine',[[1.9,.5],[1.9,-.5],[0,-.55],[0,.55]],T2);
-  o+=rect('stab',-4.82,-1.9,-3.85,1.9,T2)+rect('prof',-5.22,-1.85,-4.82,1.85,T2)+rect('trim',-5.22,.35,-5.04,.95,T2);
-  o+=rect('helice',3.33,-1.05,3.43,1.05,T2)+rect('pitot',1.3,-2.62,1.75,-2.52,T2);
-  {const [a,b]=T2(.55,-5.55),[a2,b2]=T2(.55,5.55),[a3,b3]=T2(-5.02,0);o+=`<g data-p="feux" style="cursor:pointer">${C(a,b,6,'fill="#e0483e" stroke="var(--ink)"')}${C(a2,b2,6,'fill="#2fae5a" stroke="var(--ink)"')}${C(a3,b3,5,'fill="#fff" stroke="var(--ink)"')}</g>`}
-  }else{
-  o+=poly('fuselage',[[3.2,0],[3.1,.32],[2.0,.48],[1.45,.86],[-.2,.86],[-2.4,.45],[-4.9,.22],[-5.0,.3],[-5.05,0],[-4.9,-.06],[-2.0,-.34],[-.6,-.6],[1.6,-.56],[3.1,-.18]],S2);
-  o+=poly('capot',[[3.25,0],[3.12,.3],[2.0,.48],[2.0,-.5],[3.1,-.2]],S2)+poly('cabine',[[1.9,.44],[1.42,.8],[-.1,.8],[-.1,.2],[1.9,.2]],S2);
-  o+=rect('aile',-.2,.86,1.3,.98,S2)+rect('aileron',-.45,.86,-.2,.96,S2);
-  o+=poly('hauban',[[.6,-.42],[.72,-.42],[.55,.86],[.43,.86]],S2);
-  o+=poly('derive',[[-4.85,.3],[-3.6,.3],[-4.4,1.6],[-4.9,1.6]],S2)+poly('dir',[[-4.9,.25],[-4.9,1.6],[-5.25,1.55],[-5.3,.25]],S2);
-  o+=rect('stab',-4.8,.2,-3.85,.28,S2)+rect('prof',-5.2,.2,-4.8,.27,S2);
-  o+=rect('helice',3.3,-1.0,3.42,1.0,S2)+rect('pitot',1.3,.72,1.72,.76,S2);
-  {const [a,b]=S2(-.9,.05);o+=C(a,b,4,`data-p="statique" fill="${col('statique')}" stroke="${stk('statique')}" stroke-width="2" style="cursor:pointer"`)}
-  for(const [p,x,r] of [['train',.3,.3],['nez',2.6,.24]]){const [a,b]=S2(x,-1.05),[a2,b2]=S2(x*.95,-.45);o+=`<g data-p="${p}" style="cursor:pointer">${L(a,b,a2,b2,`stroke="${stk(p)}" stroke-width="4"`)}${C(a,b,r*s,`fill="${p===sel?'var(--hi)':'var(--ink)'}"`)}</g>`}
-  }
-  const anchors={fuselage:[top?T2(-2.6,0):S2(-2.6,.3),0],aile:[top?T2(.6,4.3):S2(.9,.95),1],aileron:[top?T2(-.3,-4.4):S2(-.35,.95),1],stab:[top?T2(-4.3,1.4):S2(-4.3,.24),1],prof:[top?T2(-5,-1.5):S2(-5,.24),1],helice:[top?T2(3.38,.8):S2(3.36,.8),0],capot:[top?T2(2.6,0):S2(2.6,.1),0],cabine:[top?T2(1,0):S2(.9,.5),1],pitot:[top?T2(1.7,-2.57):S2(1.5,.74),1],volet:[T2(-.35,-1.9),1],trim:[T2(-5.1,.65),1],derive:[S2(-4.3,1.2),0],dir:[S2(-5.1,1.1),0],train:[S2(.3,-1.05),0],nez:[S2(2.6,-1.05),0],hauban:[S2(.6,.2),0],statique:[S2(-.9,.05),0],reserv:[T2(.7,1.75),1],feux:[T2(.55,5.55),1]};
-  const keys=(all?Object.keys(PARTS):[sel]).filter(k=>(top?TOPV:SIDEV).includes(k));
-  for(const k of keys){const a=anchors[k];if(!a)continue;const [x,y]=a[0],dx=x>w*.62?-1:1,ly=y+(y<h*.5?-1:1)*(all?14:30);
-    o+=L(x,y,x+dx*24,ly,'stroke="var(--mut)"')+T(x+dx*28,ly+4,PARTS[k][0],`text-anchor="${dx<0?'end':'start'}" class="halo" font-weight="${k===sel?700:500}" ${k===sel?'fill="var(--hi)"':''} font-size="${all&&k!==sel?13:15}"`)}
+  if(!top){const gy=cy+20.8*s;o+=`<rect width="${w}" height="${n1(gy)}" fill="url(#g-skyl)" opacity=".55"/><rect x="0" y="${n1(gy)}" width="${w}" height="${n1(Math.min(h-gy,4*s))}" fill="url(#g-runway)"/><rect x="0" y="${n1(gy+4*s)}" width="${w}" height="${n1(Math.max(0,h-gy-4*s))}" fill="url(#g-grass)"/><ellipse cx="${n1(cx-2*s)}" cy="${n1(gy+2)}" rx="${n1(46*s)}" ry="${n1(2.4*s)}" fill="#000" opacity=".22"/>`}
+  else o+=`<ellipse cx="${n1(cx+4*s)}" cy="${n1(cy+8*s)}" rx="${n1(54*s)}" ry="${n1(10*s)}" fill="#000" opacity=".07"/>`;
+  o+=top?acTop(cx,cy,s,{hl:[sel],data:1,col:'#1f5fa8'}):acSide(cx,cy,s,{hl:[sel],data:1,col:'#1f5fa8',feux:1});
+  const anc=top?ANC_T:ANC_S,keys=(all?Object.keys(PARTS):[sel]).filter(k=>(top?TOPV:SIDEV).includes(k)&&anc[k]);
+  const items=keys.map(k=>{const [ux,uy]=anc[k];return {k,x:cx+ux*s,y:cy+uy*s,side:ux<0||(ux===0&&uy>0)?-1:1}});
+  for(const sd of [-1,1]){const L_=items.filter(i=>i.side===sd).sort((a,b)=>a.y-b.y);let last=-1e9;for(const it of L_){it.ly=Math.max(it.y,last+(all?21:28));last=it.ly}const over=last-(h-14);if(over>0)for(const it of L_)it.ly-=over;}
+  for(const it of items){const lx=it.side<0?cx-58*s-10:cx+58*s+10,on=it.k===sel,nm=PARTS[it.k][0];
+    o+=`<path d="M${n1(it.x)} ${n1(it.y)}L${n1(lx-it.side*-0)} ${n1(it.ly)}" stroke="${on?'#ff5a1f':'var(--mut)'}" stroke-width="${on?2:1.2}" fill="none"/>`+C(it.x,it.y,on?4:3,`fill="${on?'#ff5a1f':'var(--ink)'}" stroke="#fff" stroke-width="1.5"`)+T(lx+it.side*6,it.ly+4,nm,`text-anchor="${it.side<0?'end':'start'}" class="halo" font-weight="${on?700:500}" ${on?'fill="var(--hi)"':''} font-size="${all&&!on?13.5:15.5}"`)}
   svgOut(c,o);
 }
 reg({id:'avion',grp:'deb',tab:'L\'avion',title:'L\'avion et ses éléments',
-  lead:'Un avion école à aile haute, vu de dessus et de côté. Clique sur une pièce, ou choisis-la dans la liste, pour savoir à quoi elle sert.',
+  lead:'Un avion école à aile haute, vu de dessus et de côté. Clique sur une pièce de l\'avion, ou choisis-la dans la liste, pour savoir à quoi elle sert.',
   ctl:[{k:'p',t:'s',l:'Élément',v:'aileron',o:Object.entries(PARTS).map(([k,v])=>[k,v[0]]),on:c=>{if(!(c.S.v==='dessus'?TOPV:SIDEV).includes(c.S.p))c.S.v=c.S.v==='dessus'?'cote':'dessus'}},{k:'v',t:'s',l:'Vue',v:'dessus',o:[['dessus','De dessus'],['cote','De côté']],on:c=>{const l=c.S.v==='dessus'?TOPV:SIDEV;if(!l.includes(c.S.p))c.S.p=l[0]}},{k:'all',t:'c',l:'Afficher tous les noms',v:false}],
   stage:'<svg class="full"></svg>',
   ret:['Trois gouvernes mobiles pilotent l\'avion : ailerons (roulis), profondeur (tangage), direction (lacet).','Les plans fixes, stabilisateur et dérive, rendent l\'avion stable, comme l\'empennage d\'une flèche.','Les volets servent au décollage et à l\'atterrissage : plus de portance, mais aussi plus de traînée.','Feux de navigation : rouge à gauche, vert à droite, blanc à l\'arrière.'],
@@ -568,12 +775,12 @@ reg({id:'vmc',grp:'regl',tab:'Suis-je en VMC ?',title:'Conditions météorologiq
     svg.addEventListener('pointerdown',e=>{d=1;svg.setPointerCapture(e.pointerId);mv(e)});svg.addEventListener('pointermove',e=>{if(d)mv(e)});svg.addEventListener('pointerup',()=>d=0)},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const v=vmc(S),ymax=Math.max(9000,S.base+S.ep+2500,S.alt+1500),X=x=>40+(x+5600)/9600*(w-60),Y=a=>h-30-a/ymax*(h-50);
     c.st.X=X;c.st.Xi=px=>(px-40)/(w-60)*9600-5600;c.st.Yi=py=>(h-30-py)/(h-50)*ymax;
-    let o=`<rect x="0" y="${n1(Y(S.ter))}" width="${w}" height="${n1(h-Y(S.ter))}" fill="#9db37a"/>`;
+    let o=`<rect width="${w}" height="${n1(Y(S.ter))}" fill="url(#g-sky)" opacity=".75"/><rect x="0" y="${n1(Y(S.ter))}" width="${w}" height="${n1(h-Y(S.ter))}" fill="url(#g-grass)"/>`;
     if(S.cls!=='G'||!v.below||S.alt>v.Sv)o+=`<rect x="${n1(X(-1500))}" y="${n1(Y(v.top+1000))}" width="${n1(X(4000+1500)-X(-1500))}" height="${n1(Y(S.base-1000)-Y(v.top+1000))}" fill="#d62f2f" fill-opacity=".08" stroke="#d62f2f" stroke-dasharray="6 4" stroke-width="1.5"/>`+T(X(-1450),Y(v.top+1000)-6,'1 500 m / 1 000 ft','class="halo" fill="#c62828" font-weight="600"');
     if(S.cls==='G')o+=L(0,Y(v.Sv),w,Y(v.Sv),'stroke="#7c3aed" stroke-dasharray="8 5"')+T(w-8,Y(v.Sv)-6,`surface S : ${fr(v.Sv)} ft`,'text-anchor="end" class="halo" fill="#7c3aed" font-weight="600"');
     if(ymax>10000)o+=L(0,Y(10000),w,Y(10000),'stroke="var(--mut)" stroke-dasharray="3 5"')+T(8,Y(10000)-6,'FL100','class="tk halo"');
-    const ch=Y(S.base)-Y(v.top);for(let i=0;i<4;i++)o+=cloud(X(500+i*900),Y(S.base)-ch*(.35+.2*(i%2)),1300/9600*(w-60)*1.4,Math.max(18,ch*.7),'#fff','#9fb0c0');
-    o+=`<rect x="${n1(X(0))}" y="${n1(Y(v.top))}" width="${n1(X(4000)-X(0))}" height="${n1(ch)}" fill="#fff" fill-opacity=".85" stroke="#9fb0c0"/>`+T(X(2000),Y(S.base)+18,`base ${fr(S.base)} ft`,'text-anchor="middle" class="tk halo"');
+    const ch=Y(S.base)-Y(v.top);o+=cloud((X(0)+X(4000))/2,Y(v.top)+ch/2,X(4000)-X(0),ch,'#fff');
+    o+=`<rect x="${n1(X(0))}" y="${n1(Y(v.top))}" width="${n1(X(4000)-X(0))}" height="${n1(ch)}" fill="none" stroke="#6b8db0" stroke-dasharray="3 4" opacity=".6"/>`+T(X(2000),Y(S.base)+18,`base ${fr(S.base)} ft`,'text-anchor="middle" class="tk halo"');
     o+=sideplane(X(-S.dx),Y(S.alt),0,1.3,v.ok?'#0b6e3a':'#c62828')+T(X(-S.dx),Y(S.alt)-18,`${fr(S.alt)} ft · ${fr(S.dx)} m`,'text-anchor="middle" class="halo" font-weight="700"');
     o+=T(12,24,'Glisse l\'avion','class="tk"');svgOut(c,o);
     c.note(`${v.ok?'VMC : le vol à vue est possible.':'Hors VMC : le vol à vue est interdit ici.'}<br>${v.r.join(' · ')}.`,v.ok?'ok':'bad');
@@ -597,7 +804,7 @@ reg({id:'espaces',grp:'regl',tab:'Espaces aériens',title:'Espaces aériens : o�
   init(c){const svg=c.q('svg');let d=0;const mv=e=>{if(!c.st.Xi)return;const r=svg.getBoundingClientRect();c.S.x=clamp(Math.round(c.st.Xi(e.clientX-r.left)),-34,34);c.S.z=clamp(Math.round(c.st.Yi(e.clientY-r.top)/100)*100,500,12000);c.update()};
     svg.addEventListener('pointerdown',e=>{d=1;svg.setPointerCapture(e.pointerId);mv(e)});svg.addEventListener('pointermove',e=>{if(d)mv(e)});svg.addEventListener('pointerup',()=>d=0)},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const X=x=>w/2+x/36*(w/2-14),Y=z=>h-34-z/13000*(h-60);c.st.Xi=px=>(px-w/2)/(w/2-14)*36;c.st.Yi=py=>(h-34-py)/(h-60)*13000;
-    let o=`<rect x="0" y="${n1(Y(0))}" width="${w}" height="34" fill="#9db37a"/>`;const col={C:'#2563eb',D:'#0b9a87'};
+    let o=`<rect width="${w}" height="${n1(Y(0))}" fill="url(#g-sky)" opacity=".55"/><rect x="0" y="${n1(Y(0))}" width="${w}" height="34" fill="url(#g-grass)"/>`;const col={C:'#2563eb',D:'#0b9a87'};
     for(const v of VOL)for(const sgn of [1,-1]){const a=X(sgn*v.x1),b=X(sgn*v.x2);o+=`<rect x="${n1(Math.min(a,b))}" y="${n1(Y(v.z2))}" width="${n1(Math.abs(b-a))}" height="${n1(Y(v.z1)-Y(v.z2))}" fill="${col[v.cls]}" fill-opacity=".14" stroke="${col[v.cls]}" stroke-width="1.5"/>`}
     for(const v of VOL)o+=T(X((v.x1+v.x2)/2),Y(v.z2)+18,`${v.n} · classe ${v.cls}`,'text-anchor="middle" class="halo" font-weight="700"')+T(X((v.x1+v.x2)/2),Y(v.z2)+34,v.z1?`${fr(v.z1)} ft → ${fr(v.z2)} ft`:`sol → ${fr(v.z2)} ft`,'text-anchor="middle" class="tk halo"');
     o+=`<rect x="${n1(X(-26))}" y="${n1(Y(4000))}" width="${n1(X(-20)-X(-26))}" height="${n1(Y(0)-Y(4000))}" fill="#e08a00" fill-opacity=".2" stroke="#e08a00" stroke-dasharray="5 4"/>`+T(X(-23),Y(4000)-6,'Zone R','text-anchor="middle" class="halo" fill="#b86e00" font-weight="700"');
@@ -641,16 +848,16 @@ reg({id:'hauteurs',grp:'regl',tab:'Hauteurs minimales',title:'Hauteurs minimales
   stage:'<svg class="full"></svg>',
   ret:['Au-dessus des villes et des rassemblements : 1 000 ft au-dessus de l\'obstacle le plus haut situé à moins de 600 m de l\'avion.','Ailleurs : 500 ft au-dessus du sol ou de l\'eau, et 150 m de toute personne, véhicule, navire ou obstacle.','Au-dessus de la mer : pas plus loin de la côte que 15 fois l\'altitude, ou la distance qui permet de rejoindre la terre en cas de panne.','Exceptions : décollage, atterrissage et manœuvres qui s\'y rattachent. Le survol de la ville de Rabat est interdit.'],
   foot:GVFR,
-  up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;let o='',ok,txt,req;const gy=h-40,Y=z=>gy-z/4500*(gy-30);
+  up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;let o=`<rect width="${w}" height="${h-40}" fill="url(#g-sky)" opacity=".45"/>`,ok,txt,req;const gy=h-40,Y=z=>gy-z/4500*(gy-30);
     if(S.m==='mer'){const X=k=>60+k/32*(w-90),lim=15*S.hz*FT/1000,gl=9*S.hz*FT/1000;ok=S.dc<=lim;req=lim;
-      o+=`<rect x="0" y="${n1(gy)}" width="${n1(X(0))}" height="40" fill="#9db37a"/><rect x="${n1(X(0))}" y="${n1(gy)}" width="${w}" height="40" fill="#5d97d3"/>`;
+      o+=`<rect x="0" y="${n1(gy)}" width="${n1(X(0))}" height="40" fill="url(#g-grass)"/><rect x="${n1(X(0))}" y="${n1(gy)}" width="${w}" height="40" fill="url(#g-sea)"/>`;
       o+=`<rect x="${n1(X(0))}" y="${n1(gy-6)}" width="${n1(Math.min(X(lim),w)-X(0))}" height="6" fill="var(--ok)"/>`+T(Math.min(X(lim),w-10),gy-12,`limite : ${fr(lim,1)} km`,'text-anchor="end" class="halo" fill="var(--ok)" font-weight="700"');
       o+=L(X(S.dc),Y(S.hz),X(Math.max(0,S.dc-gl)),gy,'stroke="var(--mut)" stroke-dasharray="5 5"')+T(X(S.dc)+10,Y(S.hz)+22,`plané : ${fr(gl,1)} km`,'class="tk halo"');
       o+=sideplane(X(S.dc),Y(S.hz),0,1.3,ok?'#0b6e3a':'#c62828')+T(X(S.dc),Y(S.hz)-16,`${fr(S.hz)} ft · ${fr(S.dc,1)} km`,'text-anchor="middle" class="halo" font-weight="700"')+T(X(0)-8,gy+24,'côte','text-anchor="end" class="tk"');
       txt=ok?`À ${fr(S.hz)} ft, tu peux t'éloigner jusqu'à ${fr(lim,1)} km de la côte.`:`Trop loin de la côte : à ${fr(S.hz)} ft, la limite est ${fr(lim,1)} km. Monte ou rapproche-toi.`}
     else{const ax=w*.5,sc=(w-80)/2400,Xm=m=>ax+m*sc;req=S.m==='ville'?S.ob+1000:500;ok=S.hz>=req;
-      o+=`<rect x="0" y="${n1(gy)}" width="${w}" height="40" fill="#9db37a"/>`;
-      if(S.m==='ville'){for(let i=-10;i<=10;i++){const hh=60+((i*37)%5+5)%5*35,x=Xm(i*110);o+=`<rect x="${n1(x-18)}" y="${n1(Y(hh))}" width="36" height="${n1(gy-Y(hh))}" fill="#c9cfd6" stroke="#8a96a3"/>`}
+      o+=`<rect x="0" y="${n1(gy)}" width="${w}" height="40" fill="url(#g-grass)"/>`;
+      if(S.m==='ville'){for(let i=-10;i<=10;i++){const hh=60+((i*37)%5+5)%5*35,x=Xm(i*110);const fc=['#ece4d2','#dcd6c8','#cdd6de','#f1ebe0','#d8c9b0'][((i%5)+5)%5];o+=`<rect x="${n1(x-18)}" y="${n1(Y(hh))}" width="36" height="${n1(gy-Y(hh))}" fill="${fc}" stroke="#7d848b"/><rect x="${n1(x-18)}" y="${n1(Y(hh))}" width="8" height="${n1(gy-Y(hh))}" fill="#000" opacity=".08"/>`;for(let yy=Y(hh)+5;yy<gy-7;yy+=8)for(let xx=x-13;xx<x+14;xx+=8)o+=`<rect x="${n1(xx)}" y="${n1(yy)}" width="4" height="4" fill="#5b7a99" opacity=".7"/>`}
         o+=L(Xm(380),gy,Xm(380),Y(S.ob),'stroke="var(--ink)" stroke-width="3"')+C(Xm(380),Y(S.ob),4,'fill="#e0483e"')+T(Xm(380)+8,Y(S.ob)+4,`obstacle ${fr(S.ob)} ft`,'class="tk halo"');
         o+=`<rect x="${n1(Xm(-600))}" y="${n1(Y(4300))}" width="${n1(Xm(600)-Xm(-600))}" height="${n1(gy-Y(4300))}" fill="#2563eb" fill-opacity=".06" stroke="#2563eb" stroke-dasharray="5 5"/>`+T(Xm(0),Y(4300)+18,'rayon de 600 m autour de l\'avion','text-anchor="middle" class="tk halo"')}
       else{o+=`<rect x="${n1(Xm(-300))}" y="${n1(Y(25))}" width="40" height="${n1(gy-Y(25))}" fill="#c9cfd6" stroke="#8a96a3"/>`+C(Xm(200),gy-8,8,'fill="#2a7fd6"')+T(Xm(200),gy+26,'véhicule','text-anchor="middle" class="tk"')+T(Xm(-280),gy+26,'maison','text-anchor="middle" class="tk"')}
@@ -674,7 +881,7 @@ reg({id:'zones',grp:'regl',tab:'Zones P, R, D',title:'Zones interdites, régleme
   foot:GVFR,
   init(c){c.st.t=0;c.st.play=!RM},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const Zc=Z[S.z],bad=S.z==='P'||(S.z==='R'&&!S.aut)||(S.z==='D'&&S.act),t=c.st.t||0,cx=w*.58,cy=h*.5,rx=Math.min(w*.18,170),ry=rx*.32,zh=h*.42;
-    let o=`<ellipse cx="${n1(cx)}" cy="${n1(cy+zh/2)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="${Zc[1]}" fill-opacity=".2" stroke="${Zc[1]}"/><rect x="${n1(cx-rx)}" y="${n1(cy-zh/2)}" width="${n1(2*rx)}" height="${n1(zh)}" fill="${Zc[1]}" fill-opacity=".14"/>`+L(cx-rx,cy-zh/2,cx-rx,cy+zh/2,`stroke="${Zc[1]}" stroke-width="2"`)+L(cx+rx,cy-zh/2,cx+rx,cy+zh/2,`stroke="${Zc[1]}" stroke-width="2"`)+`<ellipse cx="${n1(cx)}" cy="${n1(cy-zh/2)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="${Zc[1]}" fill-opacity=".28" stroke="${Zc[1]}" stroke-width="2"/>`;
+    let o=`<rect width="${w}" height="${n1(cy+zh/2)}" fill="url(#g-sky)" opacity=".5"/><rect y="${n1(cy+zh/2)}" width="${w}" height="${n1(h)}" fill="url(#g-grass)" opacity=".85"/>`+`<ellipse cx="${n1(cx)}" cy="${n1(cy+zh/2)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="${Zc[1]}" fill-opacity=".2" stroke="${Zc[1]}"/><rect x="${n1(cx-rx)}" y="${n1(cy-zh/2)}" width="${n1(2*rx)}" height="${n1(zh)}" fill="${Zc[1]}" fill-opacity=".14"/>`+L(cx-rx,cy-zh/2,cx-rx,cy+zh/2,`stroke="${Zc[1]}" stroke-width="2"`)+L(cx+rx,cy-zh/2,cx+rx,cy+zh/2,`stroke="${Zc[1]}" stroke-width="2"`)+`<ellipse cx="${n1(cx)}" cy="${n1(cy-zh/2)}" rx="${n1(rx)}" ry="${n1(ry)}" fill="${Zc[1]}" fill-opacity=".28" stroke="${Zc[1]}" stroke-width="2"/>`;
     o+=T(cx,cy-zh/2-ry-10,Zc[0],`text-anchor="middle" font-weight="700" fill="${Zc[1]}" class="halo"`);
     const x0=30,xa=x0+(w-60)*Math.min(1,t/8),inZ=xa>cx-rx&&xa<cx+rx,stop=bad&&xa>cx-rx-60,px=bad?Math.min(xa,cx-rx-50+(t>6?-(t-6)*40:0)):xa;
     if(bad&&xa>cx-rx-140)for(let i=0;i<3;i++){const k=(t*1.6+i*.33)%1,bx=cx-rx-90+i*30,by=cy+zh/2-k*zh*.9;o+=L(bx,cy+zh/2,bx,by,'stroke="#999" stroke-dasharray="2 4"');if(k>.75)for(let j=0;j<8;j++){const a=j*45*DEG;o+=L(bx,by,bx+Math.cos(a)*12,by+Math.sin(a)*12,`stroke="${j%2?'#2fae5a':'#e0483e'}" stroke-width="2.5"`)}}
@@ -717,7 +924,7 @@ reg({id:'degradation',grp:'regl',tab:'Météo qui se dégrade',title:'Météo qu
   ret:['Le meilleur réflexe VFR : faire demi-tour tôt, vers les conditions connues, avant d\'entrer dans les nuages.','VFR spécial : nécessaire pour entrer ou évoluer dans la circulation d\'un aérodrome contrôlé, en CTR, quand la visibilité au sol est inférieure à 5 km ou le plafond inférieur à 1 500 ft.','Sans autorisation du contrôle, décollage et atterrissage sont interdits avec un plafond inférieur à 1 500 ft ou une visibilité inférieure à 5 km.','En VFR spécial en espace contrôlé, la visibilité doit au moins égaler la distance parcourue en 30 secondes.'],
   foot:GVFR,
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const low=S.vis<5||S.pl<1500,gy=h*.62,Y=z=>gy-z/4500*(gy-30),fog=clamp(1-S.vis/10,0,.85);
-    let o=`<defs><linearGradient id="dg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa9c0"/><stop offset="1" stop-color="#d9e3ec"/></linearGradient></defs><rect width="${w}" height="${n1(gy)}" fill="url(#dg1)"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="#8ea86c"/>`;
+    let o=`<defs><linearGradient id="dg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa9c0"/><stop offset="1" stop-color="#d9e3ec"/></linearGradient></defs><rect width="${w}" height="${n1(gy)}" fill="url(#dg1)"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="url(#g-grass)"/>`;
     for(let i=0;i<7;i++)o+=cloud(i*w/6,Y(S.pl)-12,w/4,26,'#eef2f6','#aab6c2');
     o+=`<rect x="0" y="${n1(Y(S.pl)-8)}" width="${w}" height="${n1(Y(S.pl)+8>0?16:0)}" fill="#eef2f6"/>`+`<rect width="${w}" height="${n1(gy)}" fill="#dfe6ec" opacity="${n1(fog)}"/>`;
     o+=L(0,Y(1500),w,Y(1500),'stroke="#c62828" stroke-dasharray="6 5"')+T(w-8,Y(1500)-6,'1 500 ft','text-anchor="end" class="halo" fill="#c62828" font-weight="600"');
@@ -755,7 +962,7 @@ reg({id:'signaux',grp:'regl',tab:'Signaux',title:'Signaux lumineux, au sol et de
   init(c){c.st.t=0;c.q('svg').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){c.st.ans=+b.dataset.a;c.update()}})},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;let o='';
     if(S.m==='tour'){const s=LS.find(x=>x[0]===S.sg),on=s[3]===0||(s[3]===1?Math.floor((c.st.t||0)*2.5)%2===0:((c.st.t||0)%2)<1),tx=w*.25,ty=h*.6,ax=w*.72,ay=S.sit==='vol'?h*.28:h*.72;
-      o+=`<rect x="0" y="${n1(h*.78)}" width="${w}" height="${n1(h*.22)}" fill="#8ea86c"/><rect x="${n1(tx-14)}" y="${n1(ty-40)}" width="28" height="${n1(h*.78-ty+40)}" fill="#c9cfd6" stroke="#8a96a3"/><rect x="${n1(tx-34)}" y="${n1(ty-74)}" width="68" height="36" rx="4" fill="#2c3e50"/>`;
+      o+=`<rect width="${w}" height="${n1(h*.78)}" fill="url(#g-sky)" opacity=".6"/><rect x="0" y="${n1(h*.78)}" width="${w}" height="${n1(h*.22)}" fill="url(#g-grass)"/><rect x="0" y="${n1(h*.78)}" width="${w}" height="10" fill="url(#g-runway)"/><g filter="url(#f-sh2)"><path d="M${n1(tx-16)} ${n1(h*.78)}L${n1(tx-12)} ${n1(ty-36)}L${n1(tx+12)} ${n1(ty-36)}L${n1(tx+16)} ${n1(h*.78)}Z" fill="url(#g-steel)" stroke="#6f7a85"/><path d="M${n1(tx-26)} ${n1(ty-36)}L${n1(tx+26)} ${n1(ty-36)}L${n1(tx+22)} ${n1(ty-30)}L${n1(tx-22)} ${n1(ty-30)}Z" fill="#59636d"/><path d="M${n1(tx-30)} ${n1(ty-38)}L${n1(tx-38)} ${n1(ty-72)}L${n1(tx+38)} ${n1(ty-72)}L${n1(tx+30)} ${n1(ty-38)}Z" fill="url(#g-glass)" stroke="#2b3743"/>${[-24,-8,8,24].map(d=>`<path d="M${n1(tx+d)} ${n1(ty-38)}L${n1(tx+d*1.25)} ${n1(ty-72)}" stroke="#2b3743" stroke-width="2"/>`).join('')}<path d="M${n1(tx-42)} ${n1(ty-72)}L${n1(tx+42)} ${n1(ty-72)}L${n1(tx+36)} ${n1(ty-82)}L${n1(tx-36)} ${n1(ty-82)}Z" fill="#3a4148"/><path d="M${n1(tx+10)} ${n1(ty-82)}V${n1(ty-104)}" stroke="#59636d" stroke-width="2"/><circle cx="${n1(tx+10)}" cy="${n1(ty-105)}" r="3" fill="#d62f2f"/></g>`;
       if(on)o+=`<path d="M${n1(tx+30)} ${n1(ty-58)}L${n1(ax-30)} ${n1(ay-26)}L${n1(ax-30)} ${n1(ay+26)}Z" fill="${s[2]}" opacity=".35"/>`+C(tx+30,ty-58,9,`fill="${s[2]}" stroke="#333"`);
       if(s[3]===2&&on){const k=((c.st.t||0)%2);o+=C(tx+40+k*80,ty-90-k*60,6,'fill="#e0483e"')}
       o+=sideplane(ax,ay,0,1.6,'var(--ink)')+T(ax,ay+34,S.sit==='vol'?'toi, en vol':'toi, au sol','text-anchor="middle" class="tk halo"');
@@ -814,7 +1021,7 @@ reg({id:'priorites',grp:'regl',tab:'Priorités de passage',title:'Règles de pri
   ret:['Priorité à droite quand deux routes se croisent à peu près à la même altitude.','Face à face : chacun s\'écarte vers sa droite. On dépasse par la droite.','L\'avion en atterrissage est prioritaire ; un avion en urgence passe avant tous les autres.','Avoir la priorité n\'autorise pas à foncer : on surveille le ciel et on évite toujours la collision.'],
   foot:'D\'après les règles de l\'air de l\'OACI (Annexe 2), reprises par la réglementation marocaine.',
   init(c){c.st.t=0;c.st.play=!RM},
-  up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const t=Math.min(c.st.t||0,7),k=t/7,cx=w/2,cy=h/2,R=Math.min(w,h)*.42;let o='';
+  up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const t=Math.min(c.st.t||0,7),k=t/7,cx=w/2,cy=h/2,R=Math.min(w,h)*.42;let o=fieldsBg(w,h,3,.55);
     const pl=(x,y,a,col,lab)=>planeIcon(x,y,a,1.5,col)+T(x,y+32,lab,'text-anchor="middle" class="halo tk" font-weight="600"');
     if(S.s==='face'){const d=R*(1-k*1.6),off=k>.3?(k-.3)*R*.5:0;o+=pl(cx-d,cy-off,90+(k>.3?20:0),'#2563eb','A')+pl(cx+d,cy+off,270+(k>.3?20:0),'#ff5a1f','B')}
     else if(S.s==='conv'){const a=pol(cx,cy,R*(1-k),270),b=pol(cx,cy,R*(1-k*.75),180);const dv=k>.4?(k-.4)*60:0;o+=pl(a[0],a[1]+(k>.4?(k-.4)*R*.2:0),90+dv,'#2563eb','A cède le passage')+pl(b[0],b[1],0,'#ff5a1f','B prioritaire (à droite de A)')}
@@ -843,7 +1050,7 @@ reg({id:'jour',grp:'regl',tab:'Jour et nuit',title:'Jour aéronautique (HJ) et n
   ret:['HJ (jour) : de 30 minutes avant le lever à 30 minutes après le coucher du soleil ; HN (nuit) : le reste du temps.','En aviation, toutes les heures sont en UTC ; le guide indique que l\'heure légale du Maroc est UTC + 1.','Le vol de nuit demande une qualification et des équipements spécifiques : un élève PPL vole de jour.','Plus on va vers le sud et l\'ouest, plus le soleil se lève et se couche tard en heure UTC.'],
   foot:GVFR+' Heures calculées par une formule astronomique (précision de l\'ordre de la minute).',
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const ci=CITY[+S.ci],s=sun(ci[1],ci[2],S.d),X=t=>30+t/24*(w-60),by=h*.72,top=h*.15,hjA=s.sr-.5,hjB=s.ss+.5;
-    let o=`<rect x="${n1(X(0))}" y="${n1(top)}" width="${n1(X(24)-X(0))}" height="${n1(by-top)}" fill="#1b2a4a"/><rect x="${n1(X(hjA))}" y="${n1(top)}" width="${n1(X(hjB)-X(hjA))}" height="${n1(by-top)}" fill="#f6c15a" opacity=".35"/><rect x="${n1(X(s.sr))}" y="${n1(top)}" width="${n1(X(s.ss)-X(s.sr))}" height="${n1(by-top)}" fill="#8ec5f0"/>`;
+    let o=`<rect x="${n1(X(0))}" y="${n1(top)}" width="${n1(X(24)-X(0))}" height="${n1(by-top)}" fill="#1b2a4a"/><rect x="${n1(X(hjA))}" y="${n1(top)}" width="${n1(X(hjB)-X(hjA))}" height="${n1(by-top)}" fill="#f6c15a" opacity=".35"/><rect x="${n1(X(s.sr))}" y="${n1(top)}" width="${n1(X(s.ss)-X(s.sr))}" height="${n1(by-top)}" fill="url(#g-sky)"/>`;
     const elev=Math.asin(Math.sin(ci[1]*DEG)*Math.sin(s.d)+Math.cos(ci[1]*DEG)*Math.cos(s.d))/DEG,pts=[];for(let t=s.sr;t<=s.ss;t+=.1){const f=(t-s.sr)/(s.ss-s.sr);pts.push([X(t),by-Math.sin(f*Math.PI)*(by-top)*.85*(elev/90+.2)])}
     o+=`<path d="${PL(pts)}" fill="none" stroke="#ffcc00" stroke-width="3"/>`;const nf=.5;o+=C(X(s.noon),by-Math.sin(nf*Math.PI)*(by-top)*.85*(elev/90+.2),14,'fill="#ffcc00"');
     for(let t=0;t<=24;t+=3)o+=L(X(t),by,X(t),by+6,'class="ax"')+T(X(t),by+22,String(t).padStart(2,'0')+' h','text-anchor="middle" class="tk"');
@@ -1105,8 +1312,13 @@ reg({id:'gyro',grp:'inst',o:50,tab:'Gyroscope',title:'Le gyroscope : rigidité e
   ret:['Rigidité : l\'horizon artificiel et le conservateur de cap gardent une référence fixe pendant que l\'avion tourne autour.','Précession : une force sur le rotor agit 90° plus loin dans le sens de rotation ; c\'est ce qui fait réagir la bille-aiguille, et aussi l\'effet gyroscopique de l\'hélice.','Le conservateur de cap dérive (frottements, rotation de la Terre) : on le recale sur le compas au moins toutes les 15 minutes, en vol rectiligne stabilisé.','Les gyroscopes sont entraînés par dépression (pompe à vide) ou électriquement : surveille l\'indicateur de dépression.'],
   init(c){c.st.t=0;c.st.play=!RM},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const t=c.st.t||0,cx=w*.5,cy=h*.5,R=Math.min(w,h)*.24;let o='';
-    const rotor=(x,y,R,tilt,spin)=>{let s=`<g transform="rotate(${n1(tilt)} ${n1(x)} ${n1(y)})"><ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${n1(R)}" ry="${n1(R*.32)}" fill="#c9cfd6" stroke="#4a5560" stroke-width="3"/>`+L(x,y-R*1.1,x,y+R*1.1,'stroke="#ff5a1f" stroke-width="4"');
-      for(let i=0;i<6;i++){const a=spin+i*60;s+=C(x+R*.85*Math.cos(a*DEG),y+R*.27*Math.sin(a*DEG),4,'fill="#2a333c"')}return s+'</g>'};
+    const rotor=(x,y,R,tilt,spin)=>{const th=R*.18,ry=R*.32;let s=`<g transform="rotate(${n1(tilt)} ${n1(x)} ${n1(y)})">`;
+      s+=`<ellipse cx="${n1(x)}" cy="${n1(y+th/2)}" rx="${n1(R*.22)}" ry="${n1(R*1.28)}" fill="none" stroke="url(#g-gold)" stroke-width="${n1(R*.08)}"/>`;
+      s+=`<path d="M${n1(x)} ${n1(y-R*1.3)}V${n1(y+R*1.3+th)}" stroke="url(#g-steel)" stroke-width="${n1(R*.07)}" stroke-linecap="round"/>`;
+      s+=`<g filter="url(#f-sh)"><path d="M${n1(x-R)} ${n1(y)}L${n1(x-R)} ${n1(y+th)}A${n1(R)} ${n1(ry)} 0 0 0 ${n1(x+R)} ${n1(y+th)}L${n1(x+R)} ${n1(y)}Z" fill="url(#g-steel)" stroke="#2b3743" stroke-width="1.2"/><ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${n1(R)}" ry="${n1(ry)}" fill="url(#g-disc)" stroke="#2b3743" stroke-width="1.2"/></g>`;
+      for(let i=0;i<8;i++){const a=spin+i*45,ca=Math.cos(a*DEG),sa=Math.sin(a*DEG);s+=`<path d="M${n1(x+R*.35*ca)} ${n1(y+ry*.35*sa)}L${n1(x+R*.9*ca)} ${n1(y+ry*.9*sa)}" stroke="#7d8894" stroke-width="2" opacity=".55"/>`}
+      s+=`<ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${n1(R*.16)}" ry="${n1(ry*.16)}" fill="url(#g-steel)" stroke="#2b3743"/>`+L(x,y-R*1.15,x,y-ry*.2,'stroke="#ff5a1f" stroke-width="4" stroke-linecap="round"');
+      return s+'</g>'};
     if(S.m==='rig'){o+=`<g transform="rotate(${n1(S.bk)} ${n1(cx)} ${n1(cy)})"><rect x="${n1(cx-R*1.5)}" y="${n1(cy-R*1.3)}" width="${n1(R*3)}" height="${n1(R*2.6)}" rx="14" fill="none" stroke="var(--skyi)" stroke-width="3" stroke-dasharray="8 6"/>${planeIcon(cx,cy+R*1.6,0,1.4,'var(--skyi)')}</g>`+rotor(cx,cy,R,0,t*900);
       o+=T(cx,24,'L\'avion s\'incline, l\'axe du gyroscope reste vertical','text-anchor="middle" font-weight="700" class="halo"');svgOut(c,o);c.note(`Avion incliné de ${Math.abs(S.bk)}° : le gyroscope de l'horizon artificiel garde son axe vertical, l'instrument mesure l'écart.`,'')}
     else if(S.m==='pre'){const k=Math.min(1,(t%6)/4),tilt=k*25;o+=rotor(cx,cy,R,tilt,t*900)+arr(cx+R*1.6,cy-R*1.3,cx+R*.3,cy-R*1.1,'#d62f2f',4,14)+T(cx+R*1.6,cy-R*1.3-10,'force appliquée en haut','text-anchor="middle" class="halo" fill="#c62828" font-weight="700"');
@@ -1119,7 +1331,7 @@ reg({id:'gyro',grp:'inst',o:50,tab:'Gyroscope',title:'Le gyroscope : rigidité e
 }
 
 /* ===== Hélice et géométrie de l'avion ===== */
-const foil=(x,y,ch,ang,fill='#8a97a3',st='var(--ink)')=>`<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(ang)})"><path d="M${n1(-ch/2)} 0C${n1(-ch/2)} ${n1(-ch*.08)} ${n1(-ch*.28)} ${n1(-ch*.11)} ${n1(-ch*.08)} ${n1(-ch*.1)}C${n1(ch*.15)} ${n1(-ch*.08)} ${n1(ch*.4)} ${n1(-ch*.02)} ${n1(ch/2)} 0C${n1(ch*.3)} ${n1(ch*.02)} ${n1(-ch*.2)} ${n1(ch*.035)} ${n1(-ch*.4)} ${n1(ch*.03)}C${n1(-ch*.48)} ${n1(ch*.025)} ${n1(-ch/2)} ${n1(ch*.01)} ${n1(-ch/2)} 0Z" fill="${fill}" stroke="${st}" stroke-width="1.5"/></g>`;
+const foil=(x,y,ch,ang,fill='url(#g-foil)',st='#2b3743')=>`<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(ang)})"><path d="M${n1(-ch/2)} 0C${n1(-ch/2)} ${n1(-ch*.08)} ${n1(-ch*.28)} ${n1(-ch*.11)} ${n1(-ch*.08)} ${n1(-ch*.1)}C${n1(ch*.15)} ${n1(-ch*.08)} ${n1(ch*.4)} ${n1(-ch*.02)} ${n1(ch/2)} 0C${n1(ch*.3)} ${n1(ch*.02)} ${n1(-ch*.2)} ${n1(ch*.035)} ${n1(-ch*.4)} ${n1(ch*.03)}C${n1(-ch*.48)} ${n1(ch*.025)} ${n1(-ch/2)} ${n1(ch*.01)} ${n1(-ch/2)} 0Z" fill="${fill}" stroke="${st}" stroke-width="1.5"/></g>`;
 const gaugeS=(cx,cy,r,v,mn,mx,step,lab,unit,zones=[])=>{const a=x=>-120+clamp((x-mn)/(mx-mn),0,1)*240;let o=dial(cx,cy,r);for(const [z1,z2,col] of zones)o+=arc(cx,cy,r*.9,a(z1),a(z2),`stroke="${col}" stroke-width="${n1(r*.08)}"`);
   for(let x=mn;x<=mx+1e-6;x+=step){const [x1,y1]=pol(cx,cy,r*.98,a(x)),[x2,y2]=pol(cx,cy,r*.84,a(x));o+=L(x1,y1,x2,y2,'stroke="#fff" stroke-width="2"');const t=lab(x);if(t!==''&&r>=44){const [tx,ty]=pol(cx,cy,r*.64,a(x));o+=wtxt(tx,ty+5,t,Math.max(10,r*.15),'middle',600)}}
   return o+wtxt(cx,cy+r*.45,unit,Math.max(9,r*.12))+needle(cx,cy,r*.84,a(v))};
@@ -1141,7 +1353,7 @@ reg({id:'helice',grp:'aero',o:30,tab:'Hélice',title:'L\'hélice : une aile qui 
     const wide=w>=640,cx=wide?w*.4:w*.55,cy=wide?h*.55:h*.36,sc=Math.min(wide?w*.3:w*.38,h*.33)/Math.max(U,1)*1.0;
     if(S.m!=='vril'){ // section de pale et triangle des vitesses
       const ch=Math.min(wide?w*.22:w*.32,170);o+=L(cx-ch*1.6,cy,cx+ch*1.6,cy,'stroke="var(--mut)" stroke-dasharray="6 5"')+T(cx+ch*1.6,cy+18,'plan de rotation','text-anchor="end" class="tk halo"');
-      o+=foil(cx,cy,ch,cal,'#8a97a3');const [lx,ly]=[cx-ch/2*Math.cos(cal*DEG),cy-ch/2*Math.sin(cal*DEG)];o+=L(cx+ch*.8*Math.cos(cal*DEG),cy+ch*.8*Math.sin(cal*DEG),cx-ch*.8*Math.cos(cal*DEG),cy-ch*.8*Math.sin(cal*DEG),'stroke="var(--ink)" stroke-dasharray="3 3" opacity=".7"');
+      o+=foil(cx,cy,ch,cal);const [lx,ly]=[cx-ch/2*Math.cos(cal*DEG),cy-ch/2*Math.sin(cal*DEG)];o+=L(cx+ch*.8*Math.cos(cal*DEG),cy+ch*.8*Math.sin(cal*DEG),cx-ch*.8*Math.cos(cal*DEG),cy-ch*.8*Math.sin(cal*DEG),'stroke="var(--ink)" stroke-dasharray="3 3" opacity=".7"');
       const ux=U*sc,vy=Vm*sc;o+=arr(lx-ux,ly-vy,lx,ly,'#ff5a1f',3.5,12)+arr(lx-ux,ly,lx,ly,'#7c3aed',2.5,9)+arr(lx,ly-vy,lx,ly,'#1f6fd1',2.5,9);
       o+=T(lx-ux/2,ly+18,'rotation (U)','text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed" class="halo"')+(vy>12?T(lx+8,ly-vy/2,'avancement (V)','font-size="12.5" font-weight="700" fill="#1d4ed8" class="halo"'):'')+T(lx-ux*.55,ly-vy*.55-12,'vent relatif','text-anchor="middle" font-size="12.5" font-weight="700" fill="#ff5a1f" class="halo"');
       o+=arr(cx,cy-ch*.35,cx,cy-ch*.35-Math.max(20,60*clamp(al/8,0,1.6)),'#3fae6a',3,10)+T(cx+8,cy-ch*.35-30,'traction','font-size="12.5" font-weight="700" fill="#2f8f55" class="halo"');
@@ -1152,7 +1364,7 @@ reg({id:'helice',grp:'aero',o:30,tab:'Hélice',title:'L\'hélice : une aile qui 
       for(const f of [.25,.45,.65,.85,1]){const r=.95*f,Ur=2*Math.PI*r*rpm/60,ph=Math.atan2(Vm||1e-3,Ur)/DEG,b=ph+4,x=x0+(x1-x0)*f;o+=L(x,yb-20,x,h*.42,'class="gl"')+foil(x,h*.3,Math.min(80,(x1-x0)*.13),-b+180,'#8a97a3')+L(x-40,h*.3,x+40,h*.3,'stroke="var(--mut)" stroke-dasharray="4 4"')+T(x,h*.3+44,`${fr(b)}°`,'text-anchor="middle" font-weight="700" class="halo"')+arr(x,h*.52,x-Math.min(60,Ur*.25),h*.52,'#7c3aed',2.5,8)+T(x,h*.52+20,`${fr(Ur)} m/s`,'text-anchor="middle" font-size="12" class="tk halo"')}
       o+=T(w/2,h*.12,'Calage de chaque section pour garder environ 4° d\'incidence','text-anchor="middle" font-weight="700" class="halo"')}
     // hélice vue de face, compte-tours et manomètre
-    if(wide||S.m==='types'){const fx=wide?w*.82:w*.5,fy=wide?h*.22:h*.72,fr0=Math.min(wide?w*.13:w*.2,h*.17),ang=RM?20:(t*rpm/60*360*.02)%360;if(S.m!=='vril'||wide){o+=C(fx,fy,fr0,'fill="none" stroke="var(--line)" stroke-dasharray="3 5"');for(const k of [0,180])o+=`<g transform="rotate(${n1(ang+k)} ${n1(fx)} ${n1(fy)})"><path d="M${n1(fx-5)} ${n1(fy)}Q${n1(fx-9)} ${n1(fy-fr0*.6)} ${n1(fx-3)} ${n1(fy-fr0)}L${n1(fx+3)} ${n1(fy-fr0)}Q${n1(fx+8)} ${n1(fy-fr0*.5)} ${n1(fx+5)} ${n1(fy)}Z" fill="#2c333a"/><rect x="${n1(fx-4)}" y="${n1(fy-fr0)}" width="8" height="${n1(fr0*.1)}" fill="#e8b400"/></g>`;o+=C(fx,fy,fr0*.16,'fill="#b9c2cb" stroke="#59636d"')}
+    if(wide||S.m==='types'){const fx=wide?w*.82:w*.5,fy=wide?h*.22:h*.72,fr0=Math.min(wide?w*.13:w*.2,h*.17),ang=RM?20:(t*rpm/60*360*.02)%360;if(S.m!=='vril'||wide){o+=`<circle cx="${n1(fx)}" cy="${n1(fy)}" r="${n1(fr0)}" fill="#46505a" fill-opacity=".06" stroke="var(--line)" stroke-dasharray="3 5"/>`;for(const k of [0,180])o+=`<g transform="rotate(${n1(ang+k)} ${n1(fx)} ${n1(fy)})"><path d="M${n1(fx-5)} ${n1(fy)}C${n1(fx-10)} ${n1(fy-fr0*.35)} ${n1(fx-9)} ${n1(fy-fr0*.8)} ${n1(fx-4)} ${n1(fy-fr0)}Q${n1(fx)} ${n1(fy-fr0*1.04)} ${n1(fx+4)} ${n1(fy-fr0)}C${n1(fx+9)} ${n1(fy-fr0*.6)} ${n1(fx+8)} ${n1(fy-fr0*.3)} ${n1(fx+5)} ${n1(fy)}Z" fill="url(#g-steel)" stroke="#2b3743" stroke-width="1"/><path d="M${n1(fx-4)} ${n1(fy-fr0)}Q${n1(fx)} ${n1(fy-fr0*1.04)} ${n1(fx+4)} ${n1(fy-fr0)}L${n1(fx+5)} ${n1(fy-fr0*.9)}L${n1(fx-5.4)} ${n1(fy-fr0*.9)}Z" fill="#f2c200"/><path d="M${n1(fx+1)} ${n1(fy-fr0*.12)}L${n1(fx+.4)} ${n1(fy-fr0*.88)}" stroke="#fff" stroke-width="1.4" opacity=".5"/></g>`;o+=`<circle cx="${n1(fx)}" cy="${n1(fy)}" r="${n1(fr0*.17)}" fill="url(#g-steel)" stroke="#2b3743" filter="url(#f-sh)"/>`}
       if(S.m==='types'){const gr=Math.min(wide?w*.08:w*.13,h*.13),gy=wide?h*.68:h*.9;o+=tachG(wide?w*.73:w*.25,gy,gr,rpm)+T(wide?w*.73:w*.25,gy+gr+18,'compte-tours','text-anchor="middle" class="tk halo"');if(S.ty==='vc')o+=gaugeS(wide?w*.9:w*.75,gy,gr,pa,10,30,2,x=>x%10===0?x:'','inHg')+T(wide?w*.9:w*.75,gy+gr+18,'pression d\'admission','text-anchor="middle" class="tk halo"')}}
     svgOut(c,o);
     if(S.m==='types'){c.note(S.ty==='fixe'?`Calage fixe : en mettant des gaz ou en accélérant en descente, le régime monte (${fr(rpm)} tr/min). Attention à ne pas dépasser le trait rouge.`:`Le régulateur ajuste le calage (${fr(cal)}°) pour tenir ${fr(rpm)} tr/min. La manette des gaz règle la pression d'admission : ${fr(pa,1)} inHg.`,S.ty==='fixe'&&rpm>2700?'bad':'');c.figs([['Régime',fr(rpm),'tr/min',1],['Calage',fr(cal),'°'],...(S.ty==='vc'?[['Pression d\'admission',fr(pa,1),'inHg']]:[])])}
@@ -1171,28 +1383,37 @@ reg({id:'geometrie',grp:'aero',o:5,tab:'Géométrie de l\'avion',title:'Géomét
   ret:['Bord d\'attaque : avant de l\'aile ; bord de fuite : arrière. Corde : segment qui les relie. Emplanture : jonction aile-fuselage ; saumon : extrémité de l\'aile.','Envergure (E) : d\'un bout d\'aile à l\'autre. Surface alaire (S) : surface de l\'aile, partie fuselage comprise. Allongement : λ = E² / S (planeurs : très grand ; avions école : 6 à 8).','Dièdre : angle des ailes avec l\'horizontale vu de face ; un dièdre positif améliore la stabilité en roulis.','Flèche : angle du bord d\'attaque avec la perpendiculaire à l\'axe de l\'avion, vu de dessus.','Angle de calage : entre la corde de l\'aile et l\'axe longitudinal. Voie : écart entre les roues principales ; empattement : distance entre le train principal et la roue avant.'],
   foot:'Silhouette d\'avion école fictive.',
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;let o='';const items=[];const big=S.lab&&w>=520;
-    if(S.v==='dessus'){const sc=Math.min((w-80)/(S.E+1),(h-120)/9),cx=w/2,cy=h*.45,hs=S.E/2*sc,ch=S.cd*sc,sw=Math.tan(S.fl*DEG),tip=Math.min(ch*.8,ch),y0=cy-ch*.4,dl=hs*sw;
+    if(S.v==='dessus'){const sc=Math.min((w-80)/(S.E+1),(h-120)/9),cx=w/2,cy=h*.45,hs=S.E/2*sc,ch=S.cd*sc,sw=Math.tan(S.fl*DEG),tip=Math.min(ch*.8,ch),y0=cy-ch*.4,dl=hs*sw,ST='stroke="#2b3743" stroke-width="1.2" stroke-linejoin="round"';
       const wing=[[cx-ch*.25,y0],[cx-hs,y0+dl],[cx-hs,y0+dl+tip],[cx-ch*.25,y0+ch],[cx+ch*.25,y0+ch],[cx+hs,y0+dl+tip],[cx+hs,y0+dl],[cx+ch*.25,y0]];
-      o+=`<path d="M${n1(cx)} ${n1(cy-3.6*sc)}C${n1(cx+.55*sc)} ${n1(cy-3.2*sc)} ${n1(cx+.6*sc)} ${n1(cy-1.5*sc)} ${n1(cx+.55*sc)} ${n1(cy+1.5*sc)}L${n1(cx+.2*sc)} ${n1(cy+4.6*sc)}L${n1(cx-.2*sc)} ${n1(cy+4.6*sc)}L${n1(cx-.55*sc)} ${n1(cy+1.5*sc)}C${n1(cx-.6*sc)} ${n1(cy-1.5*sc)} ${n1(cx-.55*sc)} ${n1(cy-3.2*sc)} ${n1(cx)} ${n1(cy-3.6*sc)}Z" fill="#d7dde3" stroke="#59636d"/>`;
-      o+=`<path d="${PL(wing)}Z" fill="#b9c4ce" fill-opacity=".9" stroke="#3a4148" stroke-width="2"/><path d="M${n1(cx-1.6*sc)} ${n1(cy+3.8*sc)}H${n1(cx+1.6*sc)}V${n1(cy+4.5*sc)}H${n1(cx-1.6*sc)}Z" fill="#b9c4ce" stroke="#3a4148"/>`;
+      const te=(u)=>[cx+u*hs,y0+Math.abs(u)*dl+tip+(ch-tip)*(1-Math.abs(u))],le=u=>[cx+u*hs,y0+Math.abs(u)*dl];
+      let g=`<ellipse cx="${n1(cx)}" cy="${n1(cy-3.75*sc)}" rx="${n1(.95*sc)}" ry="${n1(.05*sc)}" fill="#46505a" opacity=".25"/>`;
+      g+=`<path d="M${n1(cx-1.7*sc)} ${n1(cy+3.75*sc)}C${n1(cx-1.75*sc)} ${n1(cy+4*sc)} ${n1(cx-1.7*sc)} ${n1(cy+4.45*sc)} ${n1(cx-1.6*sc)} ${n1(cy+4.55*sc)}H${n1(cx+1.6*sc)}C${n1(cx+1.7*sc)} ${n1(cy+4.45*sc)} ${n1(cx+1.75*sc)} ${n1(cy+4*sc)} ${n1(cx+1.7*sc)} ${n1(cy+3.75*sc)}L${n1(cx+.2*sc)} ${n1(cy+3.6*sc)}H${n1(cx-.2*sc)}Z" fill="url(#g-wingt)" ${ST}/>`;
+      g+=`<path d="M${n1(cx)} ${n1(cy-3.6*sc)}C${n1(cx+.55*sc)} ${n1(cy-3.2*sc)} ${n1(cx+.6*sc)} ${n1(cy-1.5*sc)} ${n1(cx+.55*sc)} ${n1(cy+1.5*sc)}L${n1(cx+.2*sc)} ${n1(cy+4.6*sc)}L${n1(cx-.2*sc)} ${n1(cy+4.6*sc)}L${n1(cx-.55*sc)} ${n1(cy+1.5*sc)}C${n1(cx-.6*sc)} ${n1(cy-1.5*sc)} ${n1(cx-.55*sc)} ${n1(cy-3.2*sc)} ${n1(cx)} ${n1(cy-3.6*sc)}Z" fill="url(#g-bodyt)" ${ST}/>`;
+      g+=`<path d="M${n1(cx-.5*sc)} ${n1(cy-1.7*sc)}C${n1(cx-.3*sc)} ${n1(cy-1.95*sc)} ${n1(cx+.3*sc)} ${n1(cy-1.95*sc)} ${n1(cx+.5*sc)} ${n1(cy-1.7*sc)}L${n1(cx+.55*sc)} ${n1(cy-.6*sc)}H${n1(cx-.55*sc)}Z" fill="url(#g-glass)"/><path d="M${n1(cx-.42*sc)} ${n1(cy-2.9*sc)}H${n1(cx+.42*sc)}" stroke="#2b3743" stroke-width="1" opacity=".5"/>`;
+      g+=`<path d="${PL(wing)}Z" fill="url(#g-wingt)" ${ST} stroke-width="1.6"/>`;
+      for(const sgn of [-1,1]){const a1=te(sgn*.55),a2=te(sgn*.95),f1=te(sgn*.1),f2=te(sgn*.53),dd=ch*.22;g+=`<path d="M${n1(a1[0])} ${n1(a1[1])}L${n1(a2[0])} ${n1(a2[1])}L${n1(a2[0])} ${n1(a2[1]-dd*.8)}L${n1(a1[0])} ${n1(a1[1]-dd)}Z" fill="#dfe6ec" ${ST}/><path d="M${n1(f1[0])} ${n1(f1[1])}L${n1(f2[0])} ${n1(f2[1])}L${n1(f2[0])} ${n1(f2[1]-dd)}L${n1(f1[0])} ${n1(f1[1]-dd)}Z" fill="#e8edf1" ${ST}/>`;
+        const [tx,ty]=le(sgn);g+=`<path d="M${n1(tx)} ${n1(ty)}L${n1(tx-sgn*.35*sc)} ${n1(ty+Math.abs(.35*sc*sw))}L${n1(tx-sgn*.35*sc)} ${n1(ty+tip+Math.abs(.35*sc*sw))}L${n1(tx)} ${n1(ty+tip)}Z" fill="#1f5fa8" opacity=".85"/>`+C(tx+sgn*3,ty+tip*.4,3.2,`fill="${sgn<0?'#e53935':'#2fbf5b'}" stroke="#2b3743"`)}
+      g+=`<path d="M${n1(cx-.07*sc)} ${n1(cy+3*sc)}L${n1(cx+.07*sc)} ${n1(cy+3*sc)}L${n1(cx+.08*sc)} ${n1(cy+4.7*sc)}L${n1(cx-.08*sc)} ${n1(cy+4.7*sc)}Z" fill="#1f5fa8"/>`;
+      o+=`<g filter="url(#f-sh2)">${g}</g>`;
       o+=L(cx-hs,y0+dl-22,cx+hs,y0+dl-22,'stroke="#1f6fd1" stroke-width="1.5"')+L(cx-hs,y0+dl-28,cx-hs,y0+dl-16,'stroke="#1f6fd1"')+L(cx+hs,y0+dl-28,cx+hs,y0+dl-16,'stroke="#1f6fd1"')+T(cx,y0+dl-28,`envergure ${fr(S.E,1)} m`,'text-anchor="middle" font-weight="700" fill="#1d4ed8" class="halo"');
       const cxm=cx+hs*.62,cy1=y0+dl*.62;o+=L(cxm,cy1,cxm,cy1+(tip+(ch-tip)*.38),'stroke="#c2410c" stroke-width="2.5"')+T(cxm+8,cy1+ch*.5,`corde ${fr(S.cd,2)} m`,'font-weight="700" fill="#c2410c" class="halo"');
       if(Math.abs(S.fl)>=1)o+=L(cx+ch*.25,y0,cx+hs,y0,'stroke="var(--mut)" stroke-dasharray="4 4"')+T(cx+hs*.55,y0-6,`flèche ${S.fl}°`,'text-anchor="middle" font-weight="700" class="halo"');
-      items.push(['bord d\'attaque',cx-hs*.55,y0+dl*.55,-1,y0-30],['bord de fuite',cx-hs*.5,y0+dl*.5+tip+(ch-tip)*.5,-1,y0+ch+40],['emplanture',cx-ch*.3,y0+ch*.5,-1,cy+ch*1.6],['saumon',cx+hs,y0+dl+tip/2,1,y0+dl+tip+46],['empennage',cx+1.2*sc,cy+4.1*sc,1,cy+4.1*sc]);
+      items.push(['bord d\'attaque',cx-hs*.55,y0+dl*.55,-1,y0-30],['bord de fuite',cx-hs*.3,te(-.3)[1],-1,y0+ch+40],['emplanture',cx-ch*.3,y0+ch*.5,-1,cy+ch*1.6],['saumon',cx+hs,y0+dl+tip/2,1,y0+dl+tip+46],['empennage',cx+1.2*sc,cy+4.1*sc,1,cy+4.1*sc]);
       const Sa=S.E*S.cd,lam=S.E*S.E/Sa;c.figs([['Surface alaire',fr(Sa,1),'m²'],['Allongement',fr(lam,1),'',1]]);c.fx([['Allongement','λ = E² / S (aile rectangulaire : E / corde)',`${fr(S.E,1)}² / ${fr(Sa,1)} = ${fr(lam,1)}`]]);
       c.note(lam>9?'Grand allongement : aile fine et longue, peu de traînée induite (comme un planeur).':lam<6?'Faible allongement : aile courte et large, plus de traînée induite mais structure robuste.':'Allongement typique d\'un avion école.',lam>9||lam<6?'':'ok')}
-    else if(S.v==='face'){const sc=Math.min((w-60)/11.5,(h-80)/5),cx=w/2,cy=h*.5,hs=5.2*sc,a=S.di*DEG,[lx,ly]=[cx-hs*Math.cos(a),cy-hs*Math.sin(a)],[rx,ry]=[cx+hs*Math.cos(a),cy-hs*Math.sin(a)];
-      o+=L(cx-hs-20,cy,cx+hs+20,cy,'stroke="var(--mut)" stroke-dasharray="6 5"')+`<path d="M${n1(lx)} ${n1(ly-4)}L${n1(cx)} ${n1(cy-6)}L${n1(rx)} ${n1(ry-4)}L${n1(rx)} ${n1(ry+4)}L${n1(cx)} ${n1(cy+6)}L${n1(lx)} ${n1(ly+4)}Z" fill="#b9c4ce" stroke="#3a4148" stroke-width="2"/>`+C(cx,cy+6,.7*sc,'fill="#d7dde3" stroke="#59636d"')+C(cx,cy+6,.15*sc,'fill="#2c333a"');
-      o+=L(cx-.9*sc,cy+.7*sc+6,cx-1.2*sc,cy+1.6*sc,'stroke="#59636d" stroke-width="4"')+L(cx+.9*sc,cy+.7*sc+6,cx+1.2*sc,cy+1.6*sc,'stroke="#59636d" stroke-width="4"')+C(cx-1.2*sc,cy+1.7*sc,.25*sc,'fill="#2c333a"')+C(cx+1.2*sc,cy+1.7*sc,.25*sc,'fill="#2c333a"')+C(cx,cy+1.7*sc,.22*sc,'fill="#2c333a"');
-      if(Math.abs(S.di)>=1)o+=arc(rx-(rx-cx)*.6,cy,(rx-cx)*.4,90-(S.di),90,'stroke="#c2410c" stroke-width="2.5"')+T(cx+hs*.55,cy+22,`dièdre ${S.di}°`,'text-anchor="middle" font-weight="700" fill="#c2410c" class="halo"');
-      o+=L(cx-1.2*sc,cy+2.3*sc,cx+1.2*sc,cy+2.3*sc,'stroke="#1f6fd1" stroke-width="1.5"')+T(cx,cy+2.3*sc+18,'voie','text-anchor="middle" font-weight="700" fill="#1d4ed8" class="halo"');
+    else if(S.v==='face'){const s=Math.min((w-60)/118,(h-90)/62),cx=w/2,cy=h*.52,t=Math.tan(S.di*DEG);
+      o+=`<rect width="${w}" height="${n1(cy+22*s)}" fill="url(#g-skyl)" opacity=".6"/><rect y="${n1(cy+22*s)}" width="${w}" height="${n1(5*s)}" fill="url(#g-runway)"/><rect y="${n1(cy+27*s)}" width="${w}" height="${n1(h)}" fill="url(#g-grass)"/>`+L(cx-62*s,cy-20.9*s,cx+62*s,cy-20.9*s,'stroke="var(--mut)" stroke-dasharray="6 5"');
+      o+=acFront(cx,cy,s,{dih:S.di});
+      if(Math.abs(S.di)>=1){const rx=cx+6*s,ry=cy-20.9*s,R=30*s;o+=arc(rx,ry,R,90-S.di,90,'stroke="#c2410c" stroke-width="2.5"')+T(rx+R+8,ry-R*Math.sin(S.di*DEG)/2+4,`dièdre ${S.di}°`,'font-weight="700" fill="#c2410c" class="halo"')}
+      o+=L(cx-15.6*s,cy+26*s,cx+15.6*s,cy+26*s,'stroke="#1f6fd1" stroke-width="1.8"')+L(cx-15.6*s,cy+23*s,cx-15.6*s,cy+29*s,'stroke="#1f6fd1"')+L(cx+15.6*s,cy+23*s,cx+15.6*s,cy+29*s,'stroke="#1f6fd1"')+T(cx,cy+26*s+18,'voie','text-anchor="middle" font-weight="700" fill="#9fc4ff" stroke="#0b2545" stroke-width="3" paint-order="stroke"');
       c.figs([['Dièdre',sg(S.di),'°',1]]);c.fx([]);c.note(S.di>0?'Dièdre positif : quand une aile s\'abaisse, l\'avion glisse vers elle et cette aile reçoit plus d\'incidence, ce qui la fait remonter. Effet stabilisant en roulis.':S.di<0?'Dièdre négatif : effet déstabilisant en roulis, réservé à des avions particuliers (ailes hautes très stables par exemple).':'Pas de dièdre : stabilité en roulis faible.',S.di>0?'ok':'warn')}
-    else{const sc=Math.min((w-60)/9,(h-100)/4.5),cx=w*.5,cy=h*.5,a=-S.ca*DEG;o+=L(cx-4.4*sc,cy,cx+4.4*sc,cy,'stroke="var(--mut)" stroke-dasharray="6 5"')+T(cx+4.4*sc,cy-8,'axe longitudinal','text-anchor="end" class="tk halo"');
-      o+=`<path d="M${n1(cx-3.8*sc)} ${n1(cy)}C${n1(cx-3.5*sc)} ${n1(cy-.6*sc)} ${n1(cx-1.6*sc)} ${n1(cy-.9*sc)} ${n1(cx-.6*sc)} ${n1(cy-.85*sc)}L${n1(cx+3.6*sc)} ${n1(cy-.35*sc)}L${n1(cx+4.1*sc)} ${n1(cy-1.4*sc)}L${n1(cx+4.4*sc)} ${n1(cy-1.4*sc)}L${n1(cx+4.2*sc)} ${n1(cy+.1*sc)}C${n1(cx+1*sc)} ${n1(cy+.5*sc)} ${n1(cx-2*sc)} ${n1(cy+.6*sc)} ${n1(cx-3.8*sc)} ${n1(cy)}Z" fill="#d7dde3" stroke="#59636d"/>`;
-      o+=foil(cx-1.2*sc,cy-.15*sc,1.7*sc,S.ca*-1,'#b9c4ce');o+=L(cx-1.2*sc-1.2*sc*Math.cos(a),cy-.15*sc-1.2*sc*Math.sin(a),cx-1.2*sc+1.2*sc*Math.cos(a),cy-.15*sc+1.2*sc*Math.sin(a),'stroke="#c2410c" stroke-width="2" stroke-dasharray="5 3"')+T(cx-1.2*sc,cy-1.2*sc,`calage ${fr(S.ca,1)}°`,'text-anchor="middle" font-weight="700" fill="#c2410c" class="halo"');
-      const ym=cy+1.3*sc;o+=L(cx-3*sc,cy+.4*sc,cx-3*sc,ym-.2*sc,'stroke="#59636d" stroke-width="4"')+C(cx-3*sc,ym,.22*sc,'fill="#2c333a"')+L(cx-.6*sc,cy+.5*sc,cx-.4*sc,ym-.25*sc,'stroke="#59636d" stroke-width="5"')+C(cx-.4*sc,ym,.3*sc,'fill="#2c333a"')+L(cx-3*sc,ym+.55*sc,cx-.4*sc,ym+.55*sc,'stroke="#1f6fd1" stroke-width="1.5"')+T(cx-1.7*sc,ym+.55*sc+18,'empattement','text-anchor="middle" font-weight="700" fill="#1d4ed8" class="halo"');
+    else{const s=Math.min((w-60)/116,(h-110)/56),cx=w*.5,cy=h*.46,a=-S.ca*DEG;
+      o+=`<rect width="${w}" height="${n1(cy+20.8*s)}" fill="url(#g-skyl)" opacity=".6"/><rect y="${n1(cy+20.8*s)}" width="${w}" height="${n1(5*s)}" fill="url(#g-runway)"/><rect y="${n1(cy+25.8*s)}" width="${w}" height="${n1(h)}" fill="url(#g-grass)"/>`+L(cx-58*s,cy-1*s,cx+58*s,cy-1*s,'stroke="var(--mut)" stroke-dasharray="6 5"')+T(cx-58*s,cy-1*s-8,'axe longitudinal','class="tk halo"');
+      o+=acSide(cx,cy,s,{nowing:1});
+      const fx=cx+7*s,fy=cy-20*s,fc=34*s;o+=`<g filter="url(#f-sh)" transform="translate(${n1(2*fx)} 0) scale(-1 1)">${foil(fx,fy,fc,S.ca,'url(#g-foil)','#2b3743')}</g>`+L(fx-fc*.62*Math.cos(a),fy-fc*.62*Math.sin(a),fx+fc*.62*Math.cos(a),fy+fc*.62*Math.sin(a),'stroke="#c2410c" stroke-width="2" stroke-dasharray="5 3"')+L(fx-fc*.62,fy,fx+fc*.62,fy,'stroke="var(--mut)" stroke-dasharray="3 4"')+T(fx,fy-fc*.32,`calage ${fr(S.ca,1)}°`,'text-anchor="middle" font-weight="700" fill="#c2410c" class="halo"');
+      const ym=cy+25*s;o+=L(cx-5.4*s,ym,cx+40.4*s,ym,'stroke="#9fc4ff" stroke-width="1.8"')+L(cx-5.4*s,ym-4,cx-5.4*s,ym+4,'stroke="#9fc4ff"')+L(cx+40.4*s,ym-4,cx+40.4*s,ym+4,'stroke="#9fc4ff"')+T(cx+17.5*s,ym+18,'empattement','text-anchor="middle" font-weight="700" fill="#9fc4ff" stroke="#0b2545" stroke-width="3" paint-order="stroke"');
       c.figs([['Calage',fr(S.ca,1),'°',1]]);c.fx([]);c.note('L\'aile est montée avec un petit angle par rapport à l\'axe de l\'avion : en croisière, le fuselage reste à peu près dans le vent relatif pendant que l\'aile garde l\'incidence utile.','')}
-    svgOut(c,o+(big?items.map(([t,ax,ay,side,ly])=>{const tx=side<0?Math.max(12,ax-150):Math.min(w-12,ax+60);return `<path d="M${n1(ax)} ${n1(ay)}L${n1(tx)} ${n1(ly)}" stroke="var(--mut)" fill="none"/>`+C(ax,ay,3,'fill="var(--ink)"')+T(tx+(side<0?-4:4),ly+4,t,`text-anchor="${side<0?'end':'start'}" font-size="12.5" font-weight="600" class="halo"`)}).join(''):''))}
+    svgOut(c,o+(big?items.map(([t,ax,ay,side,ly])=>{const tx=side<0?Math.max(118,ax-150):Math.min(w-96,ax+60);return `<path d="M${n1(ax)} ${n1(ay)}L${n1(tx)} ${n1(ly)}" stroke="var(--mut)" fill="none"/>`+C(ax,ay,3,'fill="var(--ink)"')+T(tx+(side<0?-4:4),ly+4,t,`text-anchor="${side<0?'end':'start'}" font-size="12.5" font-weight="600" class="halo"`)}).join(''):''))}
 });
 }
 
@@ -1732,13 +1953,7 @@ function draw(c){
   const w=c.w,h=c.h;if(!w||!h)return;const S=c.S,k=calc(S.cg,S.V),s=Math.min(w/10.5,h/5.4),X0=w*.5+1.4*s,Y0=h*.42,P=(x,y)=>[X0-x*s,Y0-y*s],th=c.st.th||0;
   const fus=[[-2.35,0],[-2.25,.32],[-1.3,.48],[-.2,.86],[1.6,.86],[2.5,.45],[5.0,.22],[5.45,.3],[5.5,0],[5.3,-.06],[2.0,-.34],[.6,-.6],[-1.6,-.56],[-2.3,-.16]];
   const [cx,cy]=P(k.xc,0);let g=`<g transform="rotate(${n1(-th)} ${n1(cx)} ${n1(cy)})">`;
-  g+=`<path d="${PL(fus.map(p=>P(...p)))}Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
-  g+=`<path d="${PL([[0,.86],[1.5,.86],[1.5,.98],[0,.98]].map(p=>P(...p)))}Z" fill="#9fb4c8" stroke="var(--ink)"/>`;
-  g+=`<path d="${PL([[4.6,.22],[5.45,.22],[5.45,.3],[4.6,.3]].map(p=>P(...p)))}Z" fill="#9fb4c8" stroke="var(--ink)"/>`;
-  g+=`<path d="${PL([[4.75,.3],[5.3,1.45],[5.75,1.45],[5.6,.3]].map(p=>P(...p)))}Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>`;
-  g+=`<path d="${PL([[-1.2,.42],[-.25,.78],[.9,.78],[.9,.2],[-1.2,.2]].map(p=>P(...p)))}Z" fill="#2c3e50" opacity=".55"/>`;
-  for(const xx of [-1.6,.8]){const [a,b]=P(xx,-1.0),[a2,b2]=P(xx*.8,-.5);g+=L(a,b,a2,b2,'stroke="var(--ink)" stroke-width="3"')+C(a,b,.22*s,'fill="var(--ink)"')}
-  const [pa,pb]=P(-2.38,0);g+=`<rect x="${n1(pa-2)}" y="${n1(pb-.9*s)}" width="4" height="${n1(1.8*s)}" rx="2" fill="var(--ink)"/>`;
+  {const sg_=7.85*s/108;g+=acSide(X0+2.35*s-53*sg_,Y0+.6*s-8*sg_,sg_,{col:'#1f5fa8'})}
   const FS=1.5*s,[ax,ay]=P(k.xa,.98),[tx,ty]=P(k.xt,.3),lt=k.Lt/W0*FS*5;
   g+=arr(ax,ay,ax,ay-k.Lw/W0*FS,'#2563eb',4,14)+T(ax+8,ay-k.Lw/W0*FS+12,`Portance aile ${fr(k.Lw/10)} daN`,'class="halo" fill="#2563eb" font-weight="600"');
   g+=arr(tx,ty,tx,ty-lt,'#0b9a87',4,12)+T(tx+12,ty-lt+(lt<0?16:-4),`Empennage ${fr(k.Lt/10)} daN (×5)`,'class="halo" fill="#0b9a87" font-weight="600"');
@@ -1884,7 +2099,7 @@ reg({id:'forces',o:1,grp:'vol',tab:'Forces en vol',title:'Forces en vol et facte
   ret:['En vol rectiligne stabilisé, les forces s\'équilibrent : Rz = P et T = Rx (palier), Rz = P·cos γ (montée ou descente).','En virage en palier, n = 1/cos φ : 30° → 1,15 ; 45° → 1,41 ; 60° → 2. La vitesse de décrochage augmente comme √n.','Rayon R = V² / (g·tan φ) et taux ω = g·tan φ / V : à inclinaison égale, plus vite donne un virage plus large et plus lent.','Va = Vs·√n max : sous Va, l\'avion décroche avant de dépasser le facteur de charge limite.'],
   foot:'Avion fictif proche d\'un avion école de 160 ch (S = 16,2 m², Cz max 1,6, Cx = 0,036 + 0,06·Cz²), atmosphère standard au niveau de la mer.',
   init(c){const cv=c.q('canvas'),t=mk3(cv);if(!t){c.q('.nogl').hidden=false;return}c.t=t;const {T3,scene,ren}=t;
-    scene.fog=new T3.Fog(0xd5e5f1,300,2200);scene.add(new T3.HemisphereLight(0xe8f3ff,0x6e7f55,.75));const sun=new T3.DirectionalLight(0xffffff,.75);sun.position.set(-40,80,30);scene.add(sun);
+    scene.fog=new T3.Fog(0xdbe7f0,300,2200);scene.add(new T3.HemisphereLight(0xe8f3ff,0x6e7f55,.75));const sun=new T3.DirectionalLight(0xffffff,.75);sun.position.set(-40,80,30);scene.add(sun);
     const tex=new T3.CanvasTexture(field());tex.wrapS=tex.wrapT=T3.RepeatWrapping;tex.repeat.set(20,20);tex.anisotropy=ren.capabilities.getMaxAnisotropy();
     const gg=new T3.PlaneGeometry(8000,8000);gg.rotateX(-Math.PI/2);c.gnd=new T3.Mesh(gg,new T3.MeshLambertMaterial({map:tex,color:0xcfd6c4}));c.gnd.position.y=-220;c.gp=new T3.Group();c.gp.add(c.gnd);scene.add(c.gp);
     c.wf=new T3.Object3D();c.wf.rotation.order='YZX';c.P=plane3(T3);c.wf.add(c.P.g);scene.add(c.wf);
@@ -1953,7 +2168,7 @@ reg({id:'effetsol',grp:'vol',tab:'Effet de sol',title:'Effet de sol',
   ret:['L\'effet de sol se fait sentir jusqu\'à une hauteur d\'environ une envergure, et fortement à moins d\'une demi-envergure.','À l\'arrondi, l\'avion « flotte » s\'il arrive trop vite : il faut être à la bonne vitesse en courte finale.','Au décollage, l\'avion peut quitter le sol sous sa vitesse normale grâce à l\'effet de sol, puis retomber en sortant de cette zone : piège des pistes courtes et des avions lourds.','Un avion à aile basse y est plus sensible qu\'un avion à aile haute, plus loin du sol.'],
   foot:'Réduction de la traînée induite estimée par la formule de McCormick, valeurs indicatives.',
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const f=phi(S.h,S.b),gy=h*.8,sc=Math.min((w-80)/(S.b*1.4),(gy-40)/14),cx=w/2,wy=gy-S.h*sc;
-    let o=`<rect x="0" y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="#8ea86c"/>`+L(cx-S.b/2*sc,wy,cx+S.b/2*sc,wy,'stroke="var(--ink)" stroke-width="6" stroke-linecap="round"')+C(cx,wy+12,14,'fill="var(--ink)"')+L(cx,wy+12,cx,gy,'stroke="var(--mut)" stroke-dasharray="4 4"')+T(cx+8,(wy+gy)/2,`${fr(S.h,1)} m`,'font-weight="700" class="halo"');
+    const sa=S.b*sc/111.6;let o=`<rect width="${w}" height="${n1(gy)}" fill="url(#g-skyl)" opacity=".7"/><rect x="0" y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="url(#g-grass)"/><rect x="0" y="${n1(gy)}" width="${w}" height="${n1(Math.min(18,h-gy))}" fill="url(#g-runway)"/><clipPath id="cp-es"><rect width="${w}" height="${n1(gy)}"/></clipPath><g clip-path="url(#cp-es)">${acFront(cx,wy+20.9*sa,sa,{nogear:1,dih:3})}</g>`+L(cx,wy+12,cx,gy,'stroke="var(--mut)" stroke-dasharray="4 4"')+T(cx+8,(wy+gy)/2,`${fr(S.h,1)} m`,'font-weight="700" class="halo"');
     const vr=(1-f)*Math.min(46,S.b*sc*.12)+6;for(const s of [-1,1]){const x=cx+s*S.b/2*sc,y=Math.min(wy+vr*.6,gy-vr*.4);for(let i=0;i<3;i++)o+=`<ellipse cx="${n1(x)}" cy="${n1(y)}" rx="${n1(vr*(1-i*.28))}" ry="${n1(vr*(1-i*.28)*.8)}" fill="none" stroke="#2a7fd6" stroke-width="2" opacity="${1-i*.25}"/>`}
     for(let i=-3;i<=3;i++){const x=cx+i*S.b/8*sc;o+=arr(x,wy+10,x,wy+10+(1-f)*60+8,'#2a7fd6',2,8)}
     o+=T(cx,30,`Traînée induite réduite de ${fr(f*100)} %`,'text-anchor="middle" font-weight="700" font-size="20" class="halo"');svgOut(c,o);
@@ -1971,7 +2186,7 @@ reg({id:'sillage',grp:'vol',tab:'Turbulence de sillage',title:'Turbulence de sil
   ret:['Les tourbillons naissent quand l\'avion porte : dès la rotation au décollage, jusqu\'au toucher à l\'atterrissage.','Ils descendent d\'environ 300 à 500 ft par minute et se stabilisent quelques centaines de pieds sous la trajectoire ; ils sont plus forts derrière un avion lourd, lent et lisse.','Restez au-dessus de la trajectoire du gros porteur, atterrissez après son point de toucher, décollez avant son point de rotation.','Un vent de travers faible (quelques nœuds) peut maintenir un tourbillon sur la piste : c\'est le cas le plus traître.','Catégories OACI de turbulence de sillage (masse maximale au décollage) : L léger ≤ 7 t, M moyen de 7 à 136 t, H lourd ≥ 136 t. Derrière un avion plus lourd, l\'espacement est de 2 à 3 minutes selon les cas : le contrôle l\'annonce, et on peut demander plus.'],
   foot:'Espacements radar OACI en approche, à titre d\'information : lourd devant léger 6 NM, moyen devant léger 5 NM ; au départ, 2 minutes derrière un lourd.',
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const desc=Math.min(S.tm*400,800),drift=S.xw*KT*60*S.tm,yH=h*.22,sc=(h*.5)/1200,yv=yH+desc*sc,tw=Math.min(w*.4,300);
-    let o=T(16,24,'Vue de côté','class="tk" font-weight="600"')+sideplane(w*.75,yH,0,3,'#4a5560')+L(16,yH,w*.68,yH,'stroke="#4a5560" stroke-dasharray="8 6"')+T(20,yH-8,'trajectoire du gros porteur','class="tk halo"');
+    let o=`<rect width="${w}" height="${h}" fill="url(#g-sky)" opacity=".55"/>`+T(16,24,'Vue de côté','class="tk" font-weight="600"')+sideplane(w*.75,yH,0,3,'#4a5560')+L(16,yH,w*.68,yH,'stroke="#4a5560" stroke-dasharray="8 6"')+T(20,yH-8,'trajectoire du gros porteur','class="tk halo"');
     for(const dx of [0,26]){const x=w*.3+dx;for(let i=0;i<3;i++)o+=`<ellipse cx="${n1(x)}" cy="${n1(yv)}" rx="${n1(16-i*4)}" ry="${n1(12-i*3)}" fill="none" stroke="#7c3aed" stroke-width="2"/>`}
     o+=arr(w*.3+13,yH+10,w*.3+13,yv-18,'#7c3aed',2,8)+T(w*.3+40,yv+4,`tourbillons ${fr(desc)} ft plus bas`,'class="halo" fill="#7c3aed" font-weight="600"');
     const myY=S.pos==='dessus'?yH-60:S.pos==='meme'?yH:yH+400*sc;o+=sideplane(w*.3,myY,0,1.3,'#ff5a1f')+T(w*.3,myY-14,'toi','text-anchor="middle" class="halo" font-weight="700"');
@@ -1991,9 +2206,10 @@ reg({id:'trim',grp:'vol',tab:'Compensateur (trim)',title:'Le compensateur de pro
   stage:'<svg class="full"></svg>',
   ret:['Ordre à retenir : afficher l\'assiette et la puissance, attendre que la vitesse se stabilise, puis compenser pour annuler l\'effort.','Le compensateur ne pilote pas l\'avion : il supprime l\'effort au manche à une vitesse donnée.','Un avion bien compensé tient sa vitesse tout seul : le pilote peut regarder dehors et naviguer.','Le compensateur est braqué en sens inverse de la profondeur : volet vers le bas, il pousse la gouverne vers le haut.'],
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const de=clamp((100-S.V)*.25,-10,12),dt=-S.tr*.12,need=(100-S.V)*2.2,force=clamp((need-S.tr)*.12,-30,30),cx=w*.24,cy=h*.42,L0=Math.min(w*.28,240);
-    let o=`<path d="M${n1(cx-L0*.5)} ${n1(cy-8)}L${n1(cx+L0*.5)} ${n1(cy-4)}L${n1(cx+L0*.5)} ${n1(cy+4)}L${n1(cx-L0*.5)} ${n1(cy+8)}Z" fill="#c9cfd6" stroke="var(--ink)" stroke-width="2"/>`+T(cx-L0*.5,cy-18,'stabilisateur','class="tk halo"');
-    const ex=cx+L0*.5,eL=L0*.35,ea=de*DEG,etx=ex+eL*Math.cos(ea),ety=cy-eL*Math.sin(ea);o+=L(ex,cy,etx,ety,'stroke="#ff5a1f" stroke-width="7" stroke-linecap="round"')+T(ex+eL*.5,cy-24,'profondeur','text-anchor="middle" class="halo" fill="#c2410c" font-weight="600"');
-    const tL=eL*.35,ta=ea+dt*DEG;o+=L(etx,ety,etx+tL*Math.cos(ta),ety-tL*Math.sin(ta),'stroke="#2563eb" stroke-width="5" stroke-linecap="round"')+T(etx+tL,ety+(dt>0?-14:24),'compensateur','class="halo" fill="#2563eb" font-weight="600"');
+    const t0=L0*.07,seg=(x,y,len,ang,th,fill)=>`<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(-ang/DEG)})"><path d="M0 ${n1(-th)}C${n1(len*.4)} ${n1(-th*.85)} ${n1(len*.8)} ${n1(-th*.3)} ${n1(len)} 0C${n1(len*.8)} ${n1(th*.3)} ${n1(len*.4)} ${n1(th*.85)} 0 ${n1(th)}Z" fill="${fill}" stroke="#2b3743" stroke-width="1.2"/></g>`;
+    let o=`<rect width="${w}" height="${h}" fill="url(#g-skyl)" opacity=".5"/><g filter="url(#f-sh)"><path d="M${n1(cx-L0*.5)} ${n1(cy)}C${n1(cx-L0*.5)} ${n1(cy-t0*1.4)} ${n1(cx-L0*.3)} ${n1(cy-t0*1.6)} ${n1(cx)} ${n1(cy-t0*1.25)}L${n1(cx+L0*.5)} ${n1(cy-t0)}L${n1(cx+L0*.5)} ${n1(cy+t0)}L${n1(cx)} ${n1(cy+t0*1.25)}C${n1(cx-L0*.3)} ${n1(cy+t0*1.6)} ${n1(cx-L0*.5)} ${n1(cy+t0*1.4)} ${n1(cx-L0*.5)} ${n1(cy)}Z" fill="url(#g-foil)" stroke="#2b3743" stroke-width="1.2"/></g>`+T(cx-L0*.5,cy-18,'stabilisateur','class="tk halo"');
+    const ex=cx+L0*.5,eL=L0*.35,ea=de*DEG,etx=ex+eL*Math.cos(ea),ety=cy-eL*Math.sin(ea);o+=`<g filter="url(#f-sh)">${seg(ex,cy,eL,ea,t0,'#ff7a3d')}</g>`+T(ex+eL*.5,cy-24,'profondeur','text-anchor="middle" class="halo" fill="#c2410c" font-weight="600"');
+    const tL=eL*.35,ta=ea+dt*DEG;o+=seg(etx-Math.cos(ea)*tL*.15,ety+Math.sin(ea)*tL*.15,tL,ta,t0*.45,'#2f7be0')+T(etx+tL,ety+(dt>0?-14:24),'compensateur','class="halo" fill="#2563eb" font-weight="600"');
     for(let i=0;i<4;i++)o+=arr(40,cy-30+i*20,cx-L0*.55,cy-30+i*20,'var(--mut)',1.5,7);
     const gx=w*.78,gy=h*.42,gr=Math.min(w*.16,h*.24,100);o+=dial(gx,gy,gr)+needle(gx,gy,gr*.85,force*4)+wtxt(gx,gy+gr*.45,'effort au manche',11)+wtxt(gx-gr*.6,gy-gr*.2,'pousser',11)+wtxt(gx+gr*.6,gy-gr*.2,'tirer',11);
     o+=T(gx,gy+gr+26,Math.abs(force)<1.5?'aucun effort : avion compensé':`effort à ${force>0?'tirer':'pousser'} : ${fr(Math.abs(force))} daN`,'text-anchor="middle" font-weight="700" class="halo"');svgOut(c,o);
@@ -2031,7 +2247,7 @@ reg({id:'portance',grp:'vol',o:15,tab:'D\'où vient la portance',title:'D\'où v
         const lu=Math.min(60,su*ch*.12),ll=Math.min(40,(pl+(S.sym&&al<0?-al*.06:0))*ch*.12);if(lu>2)ar+=`<path d="M${n1(x)} ${n1(yu)}L${n1(x)} ${n1(yu-lu)}" stroke="#e0483e" stroke-width="3" marker-end="url(#pa)"/>`;if(ll>2)ar+=`<path d="M${n1(x)} ${n1(yl+ll)}L${n1(x)} ${n1(yl+3)}" stroke="#1f6fd1" stroke-width="3" marker-end="url(#pb)"/>`}
       const cp=-ch/2+ch*(.25+.15/Math.max(.4,Math.abs(cl)+.3)*.5),stg=-ch/2+2,stgy=ch*.012*clamp(al,-4,16);
       o+=`<defs><marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e0483e"/></marker><marker id="pb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f6fd1"/></marker></defs>`;
-      o+=`<g transform="translate(${n1(cx)} ${n1(cy)}) rotate(${n1(rot)})"><path d="${sh}" fill="#8a97a3" stroke="var(--ink)" stroke-width="1.5"/>${ar}<circle cx="${n1(stg)}" cy="${n1(stgy)}" r="6" fill="#ffcc00" stroke="#8a6d00"/><circle cx="${n1(cp)}" cy="0" r="5" fill="#ff5a1f"/></g>`;
+      o+=`<g transform="translate(${n1(cx)} ${n1(cy)}) rotate(${n1(rot)})"><path d="${sh}" fill="url(#g-foil)" stroke="#2b3743" stroke-width="1.5" filter="url(#f-sh)"/>${ar}<circle cx="${n1(stg)}" cy="${n1(stgy)}" r="6" fill="#ffcc00" stroke="#8a6d00"/><circle cx="${n1(cp)}" cy="0" r="5" fill="#ff5a1f"/></g>`;
       const [cpx,cpy]=[cx+cp*Math.cos(rot*DEG),cy+cp*Math.sin(rot*DEG)],Lz=clamp(cl,-.6,1.8)*ch*.35,Dx=(.025+.0012*al*al)*ch*.35*1.6;o+=arr(cpx,cpy,cpx,cpy-Lz,'#2f8f55',3.5,12)+arr(cpx,cpy,cpx+Dx,cpy,'#c2410c',3,10)+arr(cpx,cpy,cpx+Dx,cpy-Lz,'var(--ink)',2,9);
       o+=T(cpx+8,cpy-Lz-6,'portance','font-weight="700" fill="#2f8f55" class="halo"')+T(cpx+Dx+8,cpy+16,'traînée','font-weight="700" fill="#c2410c" class="halo"')+T(cx-ch/2-8,cy+ch*.18,'point d\'arrêt','text-anchor="end" font-size="12.5" class="tk halo"')+T(cpx,cpy+30,'centre de poussée','text-anchor="middle" font-size="12.5" class="tk halo"')+arr(w*.04,h*.14,w*.16,h*.14,'var(--mut)',2.5,9)+T(w*.04,h*.14-8,'vent relatif','class="tk halo"');
       svgOut(c,o);c.note(S.sym&&Math.abs(al)<.6?'Profil symétrique à incidence nulle : l\'extrados et l\'intrados subissent les mêmes dépressions, la portance est nulle mais la traînée existe.':`Incidence ${fr(al,1)}° : l'air accélère sur l'extrados (flèches rouges : dépression) et ralentit sous l'intrados (flèches bleues : légère surpression).`,'');
@@ -2076,13 +2292,12 @@ reg({id:'virage',grp:'vol',o:12,tab:'Le virage',title:'Le virage : lacet inverse
   init(c){c.st.t=0},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;let o='';const t=c.st.t||0;
     if(S.m==='lacet'){const cx=w*.5,cy=h*.5,sc=Math.min(w/14,h/9),yaw=(1-S.pal/100)*7-S.pal/100*3,yawA=yaw*Math.min(1,(t%6)/2);
-      o+=`<g transform="translate(${n1(cx)} ${n1(cy)}) rotate(${n1(yawA)})">`+`<path d="M0 ${-3.4*sc}C${.5*sc} ${-3*sc} ${.55*sc} ${-1.5*sc} ${.5*sc} ${1.5*sc}L${.18*sc} ${4.4*sc}L${-.18*sc} ${4.4*sc}L${-.5*sc} ${1.5*sc}C${-.55*sc} ${-1.5*sc} ${-.5*sc} ${-3*sc} 0 ${-3.4*sc}Z" fill="#d7dde3" stroke="#59636d"/><path d="M${-5*sc} ${-1.2*sc}H${5*sc}V${.4*sc}H${-5*sc}Z" fill="#b9c4ce" stroke="#3a4148" stroke-width="2"/>`
-        +`<rect x="${-4.6*sc}" y="${.4*sc}" width="${1.6*sc}" height="${.25*sc}" fill="#1f6fd1"/><rect x="${3*sc}" y="${.4*sc}" width="${1.6*sc}" height="${.45*sc}" fill="#e0483e"/>`+`<path d="M${-1.4*sc} ${3.7*sc}H${1.4*sc}V${4.3*sc}H${-1.4*sc}Z" fill="#b9c4ce" stroke="#3a4148"/><rect x="${-.06*sc}" y="${3.9*sc}" width="${.12*sc}" height="${.8*sc}" transform="rotate(${n1(-S.pal/100*25)} 0 ${3.9*sc})" fill="#ff5a1f"/>`+'</g>';
+      o+=`<ellipse cx="${n1(cx)}" cy="${n1(cy+.6*sc)}" rx="${n1(5.4*sc)}" ry="${n1(1.2*sc)}" fill="#000" opacity=".06"/>`+acTop(cx,cy,sc*5/55,{rot:yawA,hl:['aileron'].concat(S.pal>20?['dir']:[])});
       o+=arr(cx+3.8*sc,cy-.3*sc,cx+3.8*sc,cy-.3*sc-2.2*sc,'#2f8f55',3,10)+arr(cx-3.8*sc,cy-.3*sc,cx-3.8*sc,cy-.3*sc-1.2*sc,'#2f8f55',3,10)+arr(cx+3.8*sc,cy+.9*sc,cx+3.8*sc,cy+.9*sc+1.4*sc,'#c2410c',3,10)+arr(cx-3.8*sc,cy+.9*sc,cx-3.8*sc,cy+.9*sc+.6*sc,'#c2410c',3,10);
       o+=T(cx+3.8*sc,cy-2.8*sc,'plus de portance','text-anchor="middle" font-size="12.5" font-weight="700" fill="#2f8f55" class="halo"')+T(cx+3.8*sc,cy+2.8*sc,'plus de traînée','text-anchor="middle" font-size="12.5" font-weight="700" fill="#c2410c" class="halo"')+T(cx,h*.08,'Virage à gauche demandé (manche à gauche), avion vu de dessus','text-anchor="middle" font-weight="700" class="halo"');
       if(Math.abs(yaw)>.5)o+=arc(cx,cy,3.9*sc,-10,-10+yaw*2.5,'stroke="#ff5a1f" stroke-width="3"')+T(cx,cy-4*sc,yaw>0?'le nez part à droite !':'le nez suit le virage','text-anchor="middle" font-weight="700" fill="#c2410c" class="halo"');
       svgOut(c,o);c.note(S.pal<40?'Sans palonnier, le nez part à l\'opposé du virage pendant la mise en inclinaison : c\'est le lacet inverse.':S.pal>80?'Assez de palonnier : le nez accompagne la mise en virage, la bille reste au centre.':'Un peu de palonnier réduit le lacet inverse ; il en faut un peu plus.',S.pal>80?'ok':S.pal<40?'warn':'');c.figs([['Écart de lacet',fr(Math.abs(yaw),1),'°']]);c.fx([['Pourquoi ?','l\'aileron baissé augmente portance et traînée de l\'aile montante','la différence de traînée crée un couple de lacet opposé au virage']])}
-    else if(S.m==='sym'){const cx=w*.5,cy=h*.42,sc=Math.min(w/12,h/8),phi=25*DEG,b=clamp(-S.rud/100*1.2,-1.2,1.2);o+=`<g transform="translate(${n1(cx)} ${n1(cy)}) rotate(${n1(-25)})"><path d="M${-5*sc} ${-.12*sc}H${5*sc}V${.12*sc}H${-5*sc}Z" fill="#3a4148"/><circle r="${.75*sc}" fill="#d7dde3" stroke="#59636d"/><path d="M${-1.4*sc} ${-1.2*sc}H${1.4*sc}" stroke="#3a4148" stroke-width="5"/><rect x="${-.07*sc}" y="${-2*sc}" width="${.14*sc}" height="${1.2*sc}" fill="#3a4148"/></g>`;
+    else if(S.m==='sym'){const cx=w*.5,cy=h*.42,sc=Math.min(w/12,h/8),phi=25*DEG,b=clamp(-S.rud/100*1.2,-1.2,1.2);o+=`<rect width="${w}" height="${h}" fill="url(#g-skyl)" opacity=".55"/>`+acFront(cx,cy+.15*sc,sc*5/55,{bank:-25,dih:3});
       const Fg=1,ext=-S.rud/100;o+=arr(cx,cy,cx-Math.sin(phi)*2.6*sc,cy-Math.cos(phi)*2.6*sc,'#2f8f55',3.5,12)+arr(cx,cy,cx,cy+2.2*sc,'var(--ink)',3,10)+arr(cx,cy,cx+(1.03+ext*.5)*sc,cy,'#c2410c',3,10)+T(cx-Math.sin(phi)*2.6*sc-6,cy-Math.cos(phi)*2.6*sc,'portance','text-anchor="end" font-weight="700" fill="#2f8f55" class="halo"')+T(cx+8,cy+2.2*sc,'poids','font-weight="700" class="halo"')+T(cx+(1.1+ext*.5)*sc,cy-8,'force centrifuge','font-weight="700" fill="#c2410c" class="halo"');
       const by=h*.82,bw=Math.min(w*.5,300);o+=`<path d="M${n1(cx-bw/2)} ${n1(by-14)}Q${n1(cx)} ${n1(by+26)} ${n1(cx+bw/2)} ${n1(by-14)}" fill="none" stroke="var(--ink)" stroke-width="22" stroke-linecap="round" opacity=".15"/>`+L(cx-14,by-6,cx-14,by+26,'stroke="var(--ink)" stroke-width="2"')+L(cx+14,by-6,cx+14,by+26,'stroke="var(--ink)" stroke-width="2"');
       const bx=cx+b*bw*.35;o+=C(bx,by+6+Math.abs(b)*-10,11,'fill="#2c333a" stroke="#fff" stroke-width="2"')+T(cx,by+50,'la bille (virage à gauche)','text-anchor="middle" class="tk halo"');
@@ -2117,7 +2332,7 @@ reg({id:'centrage',grp:'perf',tab:'Masse et centrage',title:'Devis de masse et c
   up(c){
     const S=c.S,r=calc(S),w=c.w,h=c.h;if(!w||!h)return;
     const hs=Math.max(110,h*.28),ax0=40,ax1=w-30,AX=v=>ax0+(v+.4)/3.4*(ax1-ax0),yb=hs*.58;
-    let o=`<path d="${PL([[-.4,yb+22],[-.4,yb-26],[.25,yb-30],[.6,yb-52],[2.4,yb-52],[3.0,yb-30],[3.0,yb+22]].map(p=>[AX(p[0]),p[1]]))}" fill="none" stroke="var(--mut)" stroke-width="2"/>`;
+    const FP=p=>[AX(p[0]),p[1]];let o=`<g filter="url(#f-sh2)"><path d="${PL([[-.4,yb+22],[-.4,yb-26],[.25,yb-30],[.6,yb-52],[2.4,yb-52],[3.0,yb-30],[3.0,yb+22]].map(FP))}" fill="url(#g-body)" fill-opacity=".75" stroke="#2b3743" stroke-width="1.5"/></g><path d="${PL([[.32,yb-31],[.62,yb-49],[.95,yb-49],[.95,yb-31]].map(FP))}Z" fill="url(#g-glass)" opacity=".8"/><path d="${PL([[1.05,yb-49],[1.75,yb-49],[1.75,yb-33],[1.05,yb-33]].map(FP))}Z" fill="url(#g-glass)" opacity=".8"/><path d="${PL([[1.85,yb-49],[2.35,yb-49],[2.7,yb-33],[1.85,yb-33]].map(FP))}Z" fill="url(#g-glass)" opacity=".8"/><path d="${PL([[-.4,yb+4],[3,yb+4]].map(FP))}" stroke="#2b3743" stroke-width="1" opacity=".4"/>`;
     o+=L(AX(-.4),yb+34,AX(3),yb+34,'class="ax"');for(let v=0;v<=3;v+=.5)o+=L(AX(v),yb+34,AX(v),yb+39,'class="ax"')+T(AX(v),yb+54,fr(v,1)+' m','text-anchor="middle" class="tk"');
     o+=`<rect x="${n1(AX(fwd(r.m)))}" y="${n1(yb+30)}" width="${n1(AX(AFT)-AX(fwd(r.m)))}" height="8" fill="var(--ok)" opacity=".45"/>`;
     const st=[['Avant',S.av,ARM.av],['Arrière',S.ar,ARM.ar],['Bagages',S.bg,ARM.bg],['Carbu.',r.fuK,ARM.fu]];
@@ -2169,7 +2384,7 @@ reg({id:'distances',grp:'perf',tab:'Décollage et atterrissage',title:'Distances
     const S=c.S,r=calc(S),w=c.w,h=c.h;if(!w||!h)return;
     const span=Math.max(S.piste,r.fin)*1.1,x0=28,k=(w-56)/span,gy=h*.66,h15=Math.min(120,h*.3),X=d=>x0+d*k;
     let o=`<defs><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0e0"/><stop offset="1" stop-color="#dcebf6"/></linearGradient><pattern id="dhat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="#ff5a1f" opacity=".45"/></pattern></defs>`;
-    o+=`<rect width="${w}" height="${n1(gy)}" fill="url(#dsky)"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="${S.sol==='dur'?'#8fae6a':'#7fa35a'}"/>`;
+    o+=`<rect width="${w}" height="${n1(gy)}" fill="url(#g-sky)" opacity=".85"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="url(#g-grass)"/>`;
     o+=`<rect x="${n1(X(0))}" y="${n1(gy-4)}" width="${n1(S.piste*k)}" height="10" fill="${S.sol==='dur'?'#4a5560':'#5f8a45'}" stroke="#2d3740"/>`;
     if(r.fin>S.piste)o+=`<rect x="${n1(X(S.piste))}" y="${n1(gy-4)}" width="${n1((r.fin-S.piste)*k)}" height="10" fill="#d62f2f" opacity=".55"/>`;
     o+=L(X(0),gy-h15,X(span),gy-h15,'stroke="#fff" stroke-dasharray="6 6" stroke-width="1.5"')+T(10,gy-h15-8,'hauteur 15 m (exagérée)','fill="#1d2f40" font-size="13"');
@@ -2276,7 +2491,7 @@ reg({id:'pistes',grp:'perf',o:5,tab:'La piste et ses distances',title:'La piste 
   foot:'Schéma de principe, échelle horizontale déformée pour la lisibilité. Les distances réelles d\'un aérodrome marocain se lisent sur sa carte (AIP Maroc, AD 2).',
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const num=Math.round(S.q/10)%36||36,opp=((num+18-1)%36)+1,p2=n=>String(n).padStart(2,'0');
     const tot=S.L+Math.max(S.sw,S.cw),x0=w*.05,k=(w*.9)/tot,X=d=>x0+d*k,cy=h*.3,rw=Math.min(h*.16,70);let o='';
-    o+=`<rect width="${w}" height="${n1(h*.62)}" fill="#86a865"/>`;
+    o+=`<rect width="${w}" height="${n1(h*.62)}" fill="url(#g-grass)"/>`;
     if(S.cw)o+=`<rect x="${n1(X(S.L))}" y="${n1(cy-rw*1.3)}" width="${n1(S.cw*k)}" height="${n1(rw*2.6)}" fill="#9cbb7a" stroke="#fff" stroke-dasharray="6 5"/>`+T(X(S.L+S.cw/2),cy-rw*1.3-8,'CWY','text-anchor="middle" font-weight="700" fill="#fff"');
     if(S.sw){o+=`<rect x="${n1(X(S.L))}" y="${n1(cy-rw/2)}" width="${n1(S.sw*k)}" height="${n1(rw)}" fill="#8b8f94"/>`;for(let d=10;d<S.sw;d+=30)o+=`<path d="M${n1(X(S.L+d+18))} ${n1(cy-rw*.4)}L${n1(X(S.L+d))} ${n1(cy)}L${n1(X(S.L+d+18))} ${n1(cy+rw*.4)}" fill="none" stroke="#ffcc00" stroke-width="3"/>`;o+=T(X(S.L+S.sw/2),cy+rw/2+16,'SWY','text-anchor="middle" font-weight="700" fill="#fff"')}
     o+=`<rect x="${n1(X(0))}" y="${n1(cy-rw/2)}" width="${n1(S.L*k)}" height="${n1(rw)}" fill="#3d4247"/>`;
@@ -2338,7 +2553,7 @@ reg({id:'hypoxie',grp:'fh',tab:'Hypoxie',title:'Hypoxie : le manque d\'oxygène 
   stage:'<svg class="full"></svg>',
   ret:['L\'hypoxie est insidieuse : euphorie, excès de confiance, erreurs de jugement arrivent avant la gêne.','La vision de nuit se dégrade dès quelques milliers de pieds ; le tabac, la fatigue et l\'alcool aggravent l\'hypoxie.','Le guide VFR marocain impose à l\'équipage de disposer d\'oxygène au-dessus du FL125.','Au moindre doute : redescendre. Le temps de conscience utile se réduit très vite au-dessus du FL200.'],
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const s=spo(S.z),p=pISA(S.z),po2=.2095*p,k=clamp((98-s)/38,0,1);
-    let o=`<defs><radialGradient id="hx"><stop offset="${n1(1-k*.55)}" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${n1(.2+k*.75)}"/></radialGradient></defs><rect width="${w}" height="${n1(h*.62)}" fill="#7fb0e0"/><rect y="${n1(h*.62)}" width="${w}" height="${n1(h*.38)}" fill="#8ea86c"/>`;
+    let o=`<defs><radialGradient id="hx"><stop offset="${n1(1-k*.55)}" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${n1(.2+k*.75)}"/></radialGradient></defs><rect width="${w}" height="${n1(h*.62)}" fill="#7fb0e0"/><rect y="${n1(h*.62)}" width="${w}" height="${n1(h*.38)}" fill="url(#g-grass)"/>`;
     o+=cloud(w*.3,h*.3,180,40)+cloud(w*.72,h*.22,140,34)+`<rect width="${w}" height="${h}" fill="#808080" opacity="${n1(k*.5)}"/><rect width="${w}" height="${h}" fill="url(#hx)"/>`;
     const sy=[['Aucun symptôme',0],['Vision de nuit dégradée',5000],['Fatigue, maux de tête, euphorie',10000],['Erreurs de jugement, lenteur',12500],['Cyanose, confusion, vision en tunnel',15000],['Perte de conscience imminente',20000]];
     sy.forEach(([t,z0],i)=>{const on=S.z>=z0;o+=T(20,30+i*24,(on?'● ':'○ ')+t,`font-weight="${on?700:400}" fill="${on?'#fff':'rgba(255,255,255,.5)'}" font-size="15"`)});
@@ -2379,7 +2594,7 @@ reg({id:'illusions',grp:'fh',tab:'Illusions visuelles',title:'Illusions visuelle
   stage:'<svg class="full"></svg>',
   ret:['Piste en montée ou étroite : on se croit trop haut, on descend trop bas.','Piste en descente ou large : on se croit trop bas, on arrive trop haut.','Parade : PAPI ou VASI quand il y en a, et contrôle de la hauteur par rapport à la distance (environ 300 ft par NM).','De nuit, sur une approche sans éclairage au sol (« trou noir »), on a tendance à descendre trop bas.'],
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const d=S.d*1852,hh=d*Math.tan(3*DEG),cw=w/2,f=Math.min(cw,h)*9,K=CASES[S.c];let o='';
-    for(const [i,k] of [[0,CASES.norm],[1,K]]){const cx=cw*i+cw/2,cy=h*.3,p=rw(cx,cy,f,k[1],k[2],d,hh);o+=`<rect x="${n1(cw*i)}" y="0" width="${n1(cw)}" height="${n1(cy)}" fill="#8ec5f0"/><rect x="${n1(cw*i)}" y="${n1(cy)}" width="${n1(cw)}" height="${n1(h-cy)}" fill="#8ea86c"/><path d="${PL(p)}Z" fill="#4a5560" stroke="#fff" stroke-width="1.5"/>`+T(cx,h-20,k[0],'text-anchor="middle" font-weight="700" fill="#14240c"')}
+    for(const [i,k] of [[0,CASES.norm],[1,K]]){const cx=cw*i+cw/2,cy=h*.3,p=rw(cx,cy,f,k[1],k[2],d,hh);o+=`<rect x="${n1(cw*i)}" y="0" width="${n1(cw)}" height="${n1(cy)}" fill="url(#g-sky)"/><rect x="${n1(cw*i)}" y="${n1(cy)}" width="${n1(cw)}" height="${n1(h-cy)}" fill="url(#g-grass)"/><path d="${PL(p)}Z" fill="url(#g-runway)" stroke="#f3f3f3" stroke-width="1.5"/>`+(()=>{const lp=(A,B,t)=>[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t],m0=lp(p[0],p[1],.5),m1=lp(p[3],p[2],.5);let r=`<path d="M${n1(m0[0])} ${n1(m0[1])}L${n1(m1[0])} ${n1(m1[1])}" stroke="#fff" stroke-width="1.4" stroke-dasharray="10 8"/>`;for(let i=0;i<8;i++){if(i===3||i===4)continue;const a0=lp(p[0],p[1],(i+.5)/8),a1=lp(lp(p[0],p[3],.06),lp(p[1],p[2],.06),(i+.5)/8);r+=`<path d="M${n1(a0[0])} ${n1(a0[1])}L${n1(a1[0])} ${n1(a1[1])}" stroke="#fff" stroke-width="2.2"/>`}return r})()+T(cx,h-20,k[0],'text-anchor="middle" font-weight="700" fill="#14240c"')}
     o+=L(cw,0,cw,h,'stroke="var(--bg)" stroke-width="4"');svgOut(c,o);c.note(`<b>${K[0]}</b> · ${K[3]}`,'warn');c.figs([['Hauteur réelle',fr(hh/FT),'ft'],['Sur le plan de 3°','oui','']]);c.fx([['Repère de hauteur','≈ 300 ft par NM du seuil',`à ${fr(S.d,1)} NM : ${fr(S.d*300)} ft`]])}
 });
 }
@@ -2392,8 +2607,8 @@ reg({id:'collision',grp:'fh',tab:'Voir et éviter',title:'Voir et éviter : la r
   ret:['Un point qui reste immobile sur le pare-brise et grossit : route de collision. Il faut manœuvrer tout de suite.','Il faut environ 12,5 secondes pour voir un avion, comprendre, décider et que l\'avion réagisse.','Balayage efficace : secteurs d\'environ 10°, en s\'arrêtant une seconde sur chacun ; l\'œil ne détecte pas un objet pendant qu\'il bouge.','Montants, ailes, soleil et nez haut en montée masquent des secteurs : bouge la tête, fais des virages de dégagement.'],
   init(c){c.st.play=!RM},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const tc=S.d/S.vr*3600,cx=w/2,cy=h*.42,sz=clamp(22/S.d,4,200);
-    let o=`<rect width="${w}" height="${n1(h*.55)}" fill="#8ec5f0"/><rect y="${n1(h*.55)}" width="${w}" height="${n1(h*.45)}" fill="#8ea86c"/><path d="M0 0L${n1(w*.12)} ${h}M${w} 0L${n1(w*.88)} ${h}" stroke="#2a3138" stroke-width="${n1(w*.06)}"/><rect x="0" y="${n1(h*.82)}" width="${w}" height="${n1(h*.18)}" fill="#2a3138"/>`;
-    o+=`<g transform="translate(${n1(cx+w*.12)} ${n1(cy)}) scale(${n1(sz/20)})"><rect x="-20" y="-2" width="40" height="4" fill="#333"/><rect x="-3" y="-6" width="6" height="12" fill="#333"/></g>`;
+    let o=`<rect width="${w}" height="${n1(h*.55)}" fill="url(#g-sky)"/><rect y="${n1(h*.55)}" width="${w}" height="${n1(h*.45)}" fill="url(#g-grass)"/>${fieldsBg(w,h*.45,5,.9,0,h*.55)}<path d="M0 0L${n1(w*.12)} ${h}M${w} 0L${n1(w*.88)} ${h}" stroke="#2a3138" stroke-width="${n1(w*.06)}"/><rect x="0" y="${n1(h*.82)}" width="${w}" height="${n1(h*.18)}" fill="#2a3138"/><rect x="0" y="${n1(h*.82)}" width="${w}" height="6" fill="#3d464f"/>`;
+    o+=acFront(cx+w*.12,cy,2*sz/112,{noshadow:sz<20});
     o+=T(cx,h*.9,`Temps avant collision : ${fr(tc)} s`,`text-anchor="middle" font-weight="700" font-size="20" fill="${tc<12.5?'#ff7070':'#fff'}"`);svgOut(c,o);
     c.note(tc<12.5?`Moins de 12,5 s : il est probablement trop tard pour voir, décider et réagir.`:`Il reste ${fr(tc)} s : le temps de voir et d'éviter, à condition de regarder dehors.`,tc<12.5?'bad':'warn');
     c.figs([['Distance',fr(S.d,1),'NM'],['Rapprochement',S.vr,'kt'],['Temps',fr(tc),'s',1]]);c.fx([['Temps avant collision','t = distance / vitesse de rapprochement',`${fr(S.d,1)} NM / ${S.vr} kt × 3 600 = ${fr(tc)} s`]])},
@@ -2440,7 +2655,7 @@ reg({id:'vision',grp:'fh',o:20,tab:'La vision',title:'La vision du pilote : l\'�
       const ax=wide?w*.56:w*.12,aw=wide?w*.4:w*.8,ay=wide?h*.08:h*.56,ah=wide?h*.72:h*.32,G=frame(ax,ay,aw,ah,[0,40],[0,1],[0,10,20,30,40],[],'minutes dans le noir','sensibilité');const ad=t=>t<8?.25*(1-Math.exp(-t/2)):.25+.75*(1-Math.exp(-(t-8)/8));const pa=[];for(let t=0;t<=40;t+=.5)pa.push([G.X(t),G.Y(ad(t))]);
       o2+=G.o+`<path d="${PL(pa)}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+C(G.X(S.tn),G.Y(ad(S.tn)),7,'fill="#ff5a1f"')+T(G.X(4),G.Y(.32),'cônes','font-size="12.5" class="tk halo"')+T(G.X(22),G.Y(.75),'bâtonnets','font-size="12.5" class="tk halo"');
       svgOut(c,o2);const goodEx=S.ex>=8&&S.ex<=25;c.note((S.ex<3?'En regardant droit sur l\'objet, la nuit, on le vise avec la fovéa qui n\'a presque pas de bâtonnets : il peut disparaître.':goodEx?'Bonne technique : en regardant 10 à 20° à côté, l\'image tombe là où les bâtonnets sont les plus nombreux.':'Très en périphérie : on détecte un mouvement ou une lumière, mais sans détails.')+` Après ${S.tn} min dans le noir, l'œil a récupéré ${fr(ad(S.tn)*100)} % de sa sensibilité nocturne.`,goodEx?'ok':'');c.figs([['Adaptation au noir',fr(ad(S.tn)*100),'%',1]]);c.fx([])}
-    else{const cx=w*.5,cy=h*.5,bank=S.al?S.sl:0;o+=`<g transform="rotate(${n1(bank)} ${n1(cx)} ${n1(cy)})"><rect x="${n1(-w)}" y="${n1(-h)}" width="${n1(w*3)}" height="${n1(h+cy+h*.12)}" fill="#7fb0e0"/><rect x="${n1(-w)}" y="${n1(cy+h*.12)}" width="${n1(w*3)}" height="${n1(h*2)}" fill="#7d9a5e"/></g>`;
+    else{const cx=w*.5,cy=h*.5,bank=S.al?S.sl:0;o+=`<g transform="rotate(${n1(bank)} ${n1(cx)} ${n1(cy)})"><rect x="${n1(-w)}" y="${n1(-h)}" width="${n1(w*3)}" height="${n1(h+cy+h*.12)}" fill="#7fb0e0"/><rect x="${n1(-w)}" y="${n1(cy+h*.12)}" width="${n1(w*3)}" height="${n1(h*2)}" fill="url(#g-grass)"/></g>`;
       o+=`<g transform="rotate(${n1(bank-S.sl)} ${n1(cx)} ${n1(cy)})">${cloud(cx-w*.35,cy+h*.05,w*.3,h*.12,'#fff')}${cloud(cx+w*.1,cy+h*.04,w*.4,h*.13,'#fff')}<path d="M${n1(-w)} ${n1(cy+h*.06)}H${n1(w*2)}V${n1(h*2)}H${n1(-w)}Z" fill="#f2f5f8"/></g>`;
       o+=`<path d="M0 ${n1(h*.72)}Q${n1(w*.5)} ${n1(h*.62)} ${n1(w)} ${n1(h*.72)}V${n1(h)}H0Z" fill="#2c333a"/>`+ai(w*.5,h*.84,Math.min(h*.12,60),0,bank)+L(w*.08,cy+h*.06,w*.92,cy+h*.06,'stroke="#ff5a1f" stroke-width="2" stroke-dasharray="8 6"');
       o+=T(w*.08,cy+h*.06-8,'sommet des nuages pris pour l\'horizon','font-size="12.5" font-weight="700" fill="#ff5a1f" class="halo"');
@@ -2502,7 +2717,7 @@ reg({id:'altimetrie',grp:'meteo',tab:'Calages altimétriques',title:'QNH, QFE, n
     const tint=dT<-3?'rgba(60,130,230,.10)':dT>3?'rgba(255,120,40,.10)':'none';
     let o=`<rect width="${w}" height="${h}" fill="${tint}"/>`;
     const tr=[[0,0],[w*.17,0],[w*.24,S.zt],[w*.44,S.zt],[w*.56,S.ob*.5],[w*.72,S.ob],[w*.86,S.ob*.45],[w,S.zt*.6]];
-    o+=`<path d="M0 ${n1(h)}L${tr.map(p=>n1(p[0])+' '+n1(Y(p[1]))).join('L')}L${w} ${n1(h)}Z" fill="#9db37a" stroke="#5d7a42" stroke-width="2"/><rect x="0" y="${n1(Y(0))}" width="${n1(w*.19)}" height="${n1(h-Y(0))}" fill="#5d97d3" opacity=".8"/>`;
+    o+=`<path d="M0 ${n1(h)}L${tr.map(p=>n1(p[0])+' '+n1(Y(p[1]))).join('L')}L${w} ${n1(h)}Z" fill="url(#g-grass)" stroke="#5d7a42" stroke-width="2"/><rect x="0" y="${n1(Y(0))}" width="${n1(w*.19)}" height="${n1(h-Y(0))}" fill="#5d97d3" opacity=".8"/>`;
     o+=`<rect x="${n1(w*.27)}" y="${n1(Y(S.zt)-4)}" width="${n1(w*.14)}" height="4" fill="#4a5560"/>`+T(w*.34,Y(S.zt)+20,`terrain ${fr(S.zt)} ft`,'text-anchor="middle" class="halo tk"');
     const line=(a,col,t,dash)=>L(0,Y(a),w,Y(a),`stroke="${col}" stroke-width="1.5" ${dash?'stroke-dasharray="7 5"':''}`)+T(8,Y(a)-6,t,`class="halo" fill="${col}" font-size="13" font-weight="600"`);
     o+=line(0,'#2a6fb0','niveau de la mer',0)+line(a13,'#7c3aed','surface 1013 hPa',1);
@@ -2556,10 +2771,10 @@ reg({id:'thermo',grp:'meteo',tab:'Convection et foehn',title:'Particule d\'air q
       if(r.top>0)o+=L(56,F.Y(r.top),cw-14,F.Y(r.top),'stroke="#ff5a1f" stroke-dasharray="2 4"')+T(cw-18,F.Y(r.top)-6,`sommet ${fr(r.top)} m`,'text-anchor="end" class="halo" fill="#c2410c" font-weight="700"');
       o+='</g>'+T(F.X(r.env(9000))+6,F.Y(9000),'atmosphère','class="halo" font-weight="600"')+T(F.X(-48),F.Y(11500),'orange : particule · pointillé vert : point de rosée','class="tk halo"');
       const kx=cw+(w-cw)/2,cl=r.real!=null&&r.top>r.real,dep=cl?r.top-r.real:0,ty=!r.top?'Pas d\'ascendance':!cl?'Thermiques sans nuage':dep<1500?'Cumulus de beau temps':(r.top<6000?'Cumulus bourgeonnant':'Cumulonimbus : orage');
-      o+=L(cw,F.Y(0),w,F.Y(0),'stroke="#5d7a42" stroke-width="3"');
+      o+=`<rect x="${n1(cw)}" y="18" width="${n1(w-cw)}" height="${n1(F.Y(0)-18)}" fill="url(#g-sky)" opacity=".5"/><rect x="${n1(cw)}" y="${n1(F.Y(0))}" width="${n1(w-cw)}" height="${n1(h-F.Y(0))}" fill="url(#g-grass)"/>`;
       if(cl){const yb=F.Y(r.real),yt=F.Y(r.top),bw=Math.min((w-cw)*.42,40+dep/60);let p=`M${n1(kx-bw)} ${n1(yb)}`;const n=6;for(let i=0;i<=n;i++){const yy=yb+(yt-yb)*i/n,xx=kx-bw*(1-.25*i/n)-8*Math.sin(i*1.7);p+=`Q${n1(xx-14)} ${n1(yy+8)} ${n1(xx)} ${n1(yy)}`}
         p+=`L${n1(kx+bw*.75)} ${n1(yt)}`;for(let i=n;i>=0;i--){const yy=yb+(yt-yb)*i/n,xx=kx+bw*(1-.25*i/n)+8*Math.sin(i*1.3);p+=`Q${n1(xx+14)} ${n1(yy-8)} ${n1(xx)} ${n1(yy)}`}p+='Z';
-        o+=`<path d="${p}" fill="#fff" stroke="#9fb0c0" stroke-width="2"/>`;if(r.top>=6000)o+=`<path d="M${n1(kx-bw*1.5)} ${n1(yt)}L${n1(kx+bw*1.6)} ${n1(yt)}L${n1(kx+bw*.6)} ${n1(yt+18)}L${n1(kx-bw*.6)} ${n1(yt+18)}Z" fill="#fff" stroke="#9fb0c0" stroke-width="2"/>`;
+        o+=(r.top>=6000?`<path d="M${n1(kx-bw*.6)} ${n1(yt+20)}L${n1(kx-bw*1.6)} ${n1(yt)}Q${n1(kx)} ${n1(yt-10)} ${n1(kx+bw*1.7)} ${n1(yt)}L${n1(kx+bw*.7)} ${n1(yt+20)}Z" fill="url(#g-cv0)" stroke="#b9c6d3" filter="url(#f-cl)"/>`:'')+cloud(kx,(yb+yt)/2,bw*2,yb-yt,'#fff');
         if(dep>4000)for(let i=-2;i<=2;i++)o+=L(kx+i*10,yb+6,kx+i*10-6,F.Y(0)-6,'stroke="#2a7fd6" stroke-width="2" stroke-dasharray="6 6"')}
       o+=T(kx,F.Y(0)+22,ty,'text-anchor="middle" font-weight="700" class="halo"');
       const stab=S.g>1?'absolument instable':S.g<.5?'stable':'instable seulement une fois saturée (instabilité conditionnelle)';
@@ -2571,7 +2786,7 @@ reg({id:'thermo',grp:'meteo',tab:'Convection et foehn',title:'Particule d\'air q
     }else{
       const r=foehn(S),zmax=Math.max(S.H,r.base)+900,X0=40,X1=w-40,mx=(X0+X1)/2,Y=z=>h-46-(z/zmax)*(h-90),hw=(X1-X0)*.32;
       o+=`<rect width="${w}" height="${h}" fill="transparent"/>`;
-      o+=`<path d="M0 ${n1(Y(0))}L${n1(mx-hw*1.3)} ${n1(Y(0))}C${n1(mx-hw*.6)} ${n1(Y(0))} ${n1(mx-hw*.3)} ${n1(Y(S.H))} ${n1(mx)} ${n1(Y(S.H))}C${n1(mx+hw*.3)} ${n1(Y(S.H))} ${n1(mx+hw*.6)} ${n1(Y(0))} ${n1(mx+hw*1.3)} ${n1(Y(0))}L${w} ${n1(Y(0))}L${w} ${h}L0 ${h}Z" fill="#9db37a" stroke="#5d7a42" stroke-width="2"/>`;
+      o+=`<path d="M0 ${n1(Y(0))}L${n1(mx-hw*1.3)} ${n1(Y(0))}C${n1(mx-hw*.6)} ${n1(Y(0))} ${n1(mx-hw*.3)} ${n1(Y(S.H))} ${n1(mx)} ${n1(Y(S.H))}C${n1(mx+hw*.3)} ${n1(Y(S.H))} ${n1(mx+hw*.6)} ${n1(Y(0))} ${n1(mx+hw*1.3)} ${n1(Y(0))}L${w} ${n1(Y(0))}L${w} ${h}L0 ${h}Z" fill="url(#g-grass)" stroke="#5d7a42" stroke-width="2"/>`;
       const fx=z=>{const f=Math.min(1,z/S.H);return mx-hw*1.3+(hw*1.3)*Math.pow(f,.7)};
       o+=`<path d="M${n1(X0)} ${n1(Y(0)-14)}L${n1(mx-hw*1.3)} ${n1(Y(0)-14)}Q${n1(mx-hw*.4)} ${n1(Y(S.H*.6))} ${n1(mx)} ${n1(Y(S.H)-24)}Q${n1(mx+hw*.4)} ${n1(Y(S.H*.6))} ${n1(mx+hw*1.3)} ${n1(Y(0)-14)}L${n1(X1)} ${n1(Y(0)-14)}" fill="none" stroke="#ff5a1f" stroke-width="3" stroke-dasharray="10 6"/>`;
       o+=arr(X1-60,Y(0)-14,X1,Y(0)-14,'#ff5a1f',3,12);
@@ -2687,7 +2902,7 @@ reg({id:'fronts',grp:'meteo',tab:'Fronts',title:'Fronts et masses d\'air',
       [[60,800,'Ns'],[220,2500,'As'],[380,4500,'Cs'],[540,6500,'Ci']].forEach(([d,z,n])=>{o+=`<rect x="${n1(fx+d-80)}" y="${n1(Y(z+600))}" width="160" height="${n1(Y(z)-Y(z+600)+(n==='Ns'?Y(z)-gy+gy-Y(z):0))}" rx="10" fill="#fff" stroke="#9fb0c0" opacity=".9"/>`+T(fx+d,Y(z+600)-6,n,'text-anchor="middle" font-weight="700" class="halo"')});
       for(let i=0;i<14;i++)o+=L(fx+i*10,Y(800),fx+i*10-5,gy-2,'stroke="#2a7fd6" stroke-width="2" stroke-dasharray="5 5"')}
     else{o+=`<path d="M${n1(fx-200)} ${n1(gy)}L${n1(fx)} ${n1(Y(3000))}L${n1(fx+200)} ${n1(gy)}Z" fill="#c2410c" opacity=".12"/>`+cloud(fx,Y(3000),260,Y(1000)-Y(6000))+T(fx,Y(3500)-50,'air chaud rejeté en altitude','text-anchor="middle" fill="#c2410c" font-weight="700" class="halo"')}
-    o+=`<rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="#8ea86c"/><rect x="${n1(ax-30)}" y="${n1(gy-4)}" width="60" height="6" fill="#4a5560"/>`+T(ax,gy+24,'aérodrome','text-anchor="middle" font-weight="700" fill="#14240c"');
+    o+=`<rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="url(#g-grass)"/><rect x="${n1(ax-30)}" y="${n1(gy-4)}" width="60" height="6" fill="#4a5560"/>`+T(ax,gy+24,'aérodrome','text-anchor="middle" font-weight="700" fill="#14240c"');
     const passed=S.x>0,wx=passed?(S.f==='chaud'?'230°':'300°'):'190°',tt=S.f==='froid'?(passed?'baisse':'stable'):S.f==='chaud'?(passed?'hausse':'stable'):'variable',pr=passed?'en hausse':'en baisse',wxn=Math.abs(S.x)<15?(S.f==='froid'?'averses, orages, rafales':'pluie continue, plafond bas'):passed?(S.f==='froid'?'éclaircies, bonne visibilité':'bruine, ciel couvert'):(S.f==='chaud'?'nuages élevés qui s\'épaississent':'ciel encore dégagé');
     svgOut(c,`<g style="--ink:#14202b;--stage:#f4f8fb;--mut:#4b5966;--line:#c9d3dc" fill="#14202b">${o}</g>`);c.note(`<b>${FR[S.f][0]}</b> · ${FR[S.f][1]}`,'');
     c.figs([['Pression',pr,''],['Vent',wx,''],['Température',tt,''],['Temps',wxn,'',1]]);c.fx([])}
@@ -2704,10 +2919,10 @@ reg({id:'brises',grp:'meteo',tab:'Brises et vents locaux',title:'Brises, vents d
   init(c){c.st.t=0;c.st.play=!RM},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const t=c.st.t||0,gy=h*.72;let o='';
     const loop=(p0,col)=>{const pts=[],m=p0.length;for(let i=0;i<m;i++){const P0=p0[(i-1+m)%m],P1=p0[i],P2=p0[(i+1)%m],P3=p0[(i+2)%m];for(let k=0;k<16;k++){const u=k/16,u2=u*u,u3=u2*u;pts.push([0,1].map(d=>.5*(2*P1[d]+(-P0[d]+P2[d])*u+(2*P0[d]-5*P1[d]+4*P2[d]-P3[d])*u2+(-P0[d]+3*P1[d]-3*P2[d]+P3[d])*u3)))}}let s=`<path d="${PL(pts)}Z" fill="none" stroke="${col}" stroke-width="3" opacity=".55"/>`;const n=pts.length;for(let i=0;i<m;i++){const a=pts[i*16+7],b2=pts[i*16+9],mx=pts[i*16+8],dl=Math.hypot(b2[0]-a[0],b2[1]-a[1])||1,dx=(b2[0]-a[0])/dl,dy=(b2[1]-a[1])/dl;s+=arr(mx[0]-dx*12,mx[1]-dy*12,mx[0]+dx*12,mx[1]+dy*12,col,3,14)}for(let k=0;k<8;k++){const f=((t*.12+k/8)%1)*n,i=Math.floor(f),a=pts[i],b=pts[(i+1)%n],u=f-i;s+=C(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,5,`fill="${col}"`)}return s};
-    if(S.b==='mer'||S.b==='terre'){const day=S.b==='mer';o+=`<rect width="${w}" height="${n1(gy)}" fill="${day?'#8ec5f0':'#1b2a4a'}"/><rect y="${n1(gy)}" width="${n1(w/2)}" height="${n1(h-gy)}" fill="#3f7fc8"/><rect x="${n1(w/2)}" y="${n1(gy)}" width="${n1(w/2)}" height="${n1(h-gy)}" fill="${day?'#c8a86b':'#6f7f5a'}"/>`+T(w*.25,gy+30,'mer','text-anchor="middle" fill="#fff" font-weight="700"')+T(w*.75,gy+30,'terre','text-anchor="middle" fill="#fff" font-weight="700"');
+    if(S.b==='mer'||S.b==='terre'){const day=S.b==='mer';o+=`<rect width="${w}" height="${n1(gy)}" fill="${day?'url(#g-sky)':'url(#g-dusk)'}"/><rect y="${n1(gy)}" width="${n1(w/2)}" height="${n1(h-gy)}" fill="url(#g-sea)"/><path d="M0 ${n1(gy+6)}Q${n1(w*.1)} ${n1(gy+2)} ${n1(w*.2)} ${n1(gy+6)}T${n1(w*.4)} ${n1(gy+6)}" stroke="#fff" stroke-opacity=".35" fill="none"/><path d="M${n1(w/2-14)} ${n1(h)}L${n1(w/2)} ${n1(gy)}L${n1(w)} ${n1(gy)}L${n1(w)} ${n1(h)}Z" fill="${day?'url(#g-earth)':'#55633f'}"/><rect x="${n1(w/2-10)}" y="${n1(gy)}" width="22" height="${n1(h-gy)}" fill="#e8d6a4" opacity=".8"/>`+T(w*.25,gy+30,'mer','text-anchor="middle" fill="#fff" font-weight="700"')+T(w*.75,gy+30,'terre','text-anchor="middle" fill="#fff" font-weight="700"');
       const pts=day?[[w*.2,gy-20],[w*.7,gy-20],[w*.72,gy*.35],[w*.22,gy*.35]]:[[w*.72,gy-20],[w*.22,gy-20],[w*.2,gy*.4],[w*.7,gy*.4]];o+=loop(pts,day?'#ff5a1f':'#9fd0ff');if(day)o+=cloud(w*.72,gy*.28,120,30);
-      o+=C(day?w*.85:w*.15,gy*.15,day?24:14,`fill="${day?'#ffcc00':'#f4f4f4'}"`)}
-    else if(S.b==='pente'){const day=Math.floor(t/8)%2===0;o+=`<rect width="${w}" height="${h}" fill="${day?'#8ec5f0':'#1b2a4a'}"/><path d="M0 ${h}L0 ${n1(gy)}L${n1(w*.3)} ${n1(gy)}L${n1(w*.7)} ${n1(h*.15)}L${w} ${n1(h*.15)}L${w} ${h}Z" fill="#8ea86c"/>`;
+      o+=(day?C(w*.85,gy*.15,60,'fill="url(#g-sun)"'):'')+C(day?w*.85:w*.15,gy*.15,day?22:14,`fill="${day?'#fff1a8':'#f4f4f4'}"`)}
+    else if(S.b==='pente'){const day=Math.floor(t/8)%2===0;o+=`<rect width="${w}" height="${h}" fill="${day?'#8ec5f0':'#1b2a4a'}"/><path d="M0 ${h}L0 ${n1(gy)}L${n1(w*.3)} ${n1(gy)}L${n1(w*.7)} ${n1(h*.15)}L${w} ${n1(h*.15)}L${w} ${h}Z" fill="url(#g-grass)"/>`;
       const pts=[[w*.3,gy-12],[w*.68,h*.15-12],[w*.6,h*.08],[w*.25,gy-60]];o+=loop(day?pts:pts.slice().reverse(),day?'#ff5a1f':'#9fd0ff')+T(w*.4,h*.12,day?'jour : vent anabatique (montant)':'nuit : vent catabatique (descendant)','font-weight="700" class="halo"')}
     else{o+=`<rect width="${w}" height="${h}" fill="#e9c98b"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="#c8a86b"/>`;for(let i=0;i<60;i++){const x=((i*83+t*120)%(w+40))-20,y=(i*37)%gy;o+=C(w-x,y,1.5,'fill="#b08a4a" opacity=".6"')}
       for(let i=0;i<5;i++)o+=arr(w-40,gy*.2+i*gy*.15,w-160,gy*.2+i*gy*.15,'#c2410c',3,10);o+=T(w-30,gy*.12,'Sahara → côte','text-anchor="end" font-weight="700" class="halo"')+T(30,gy-20,'visibilité réduite, 40 °C et plus','font-weight="700" class="halo"')}
@@ -2740,7 +2955,7 @@ reg({id:'orage',grp:'meteo',tab:'Orages',title:'Le cumulonimbus et la microrafal
   ctl:[{k:'m',t:'s',l:'Sujet',v:'cycle',o:[['cycle','Cycle de vie du cumulonimbus'],['micro','Microrafale en approche']]},{k:'t',l:'Temps',min:0,max:60,v:25,u:'min',when:S=>S.m==='cycle'},{k:'x',l:'Position de l\'avion sur la finale',min:0,max:100,v:40,u:'%',when:S=>S.m==='micro'}],
   stage:'<svg class="full"></svg>',
   ret:['Stade cumulus : ascendances. Stade de maturité : ascendances et descendances violentes, grêle, foudre, rafales. Dissipation : descendances, enclume qui s\'étale.','On contourne un orage d\'au moins 10 NM et on ne passe jamais dessous : grêle et rafales s\'étendent loin du nuage.','Microrafale : d\'abord du vent de face (la vitesse augmente), puis une forte descendance et du vent arrière (la vitesse chute) près du sol.','Remise de gaz immédiate si la vitesse varie brutalement en courte finale sous un nuage d\'orage.'],
-  up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const gy=h*.82;let o=`<rect width="${w}" height="${h}" fill="#dbe7f1"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="#8ea86c"/>`,note='',cls='';
+  up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const gy=h*.82;let o=`<rect width="${w}" height="${h}" fill="#dbe7f1"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="url(#g-grass)"/>`,note='',cls='';
     if(S.m==='cycle'){const t=S.t,st=t<15?0:t<35?1:2,top=gy-(st===0?(t/15)*(gy*.5):gy*.85),cx=w/2,cw=w*.18;o+=cloud(cx,(top+gy*.55)/2,cw*2,Math.abs(gy*.55-top)+40,'#f4f6f8','#7d8fa3');
       if(st>=1)o+=`<path d="M${n1(cx-cw*1.6)} ${n1(top)}L${n1(cx+cw*1.8)} ${n1(top)}L${n1(cx+cw*.8)} ${n1(top+30)}L${n1(cx-cw*.6)} ${n1(top+30)}Z" fill="#f4f6f8" stroke="#7d8fa3"/>`;
       if(st<=1)for(let i=-1;i<=1;i++)o+=arr(cx+i*cw*.4,gy*.6,cx+i*cw*.4,top+60,'#d62f2f',3,10);
@@ -2791,7 +3006,7 @@ reg({id:'nuages',grp:'meteo',o:5,tab:'Les nuages',title:'Les nuages : dix genres
   foot:'Hauteurs typiques des latitudes moyennes ; les limites d\'étages varient avec la latitude et la saison.',
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;let o='';
     if(S.m==='gen'){const top=h*.05,bot=h*.95,Y=km=>bot-km/12.5*(bot-top),X=f=>w*(.06+f*.88),sel=S.g;
-      o+=`<defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7fc6"/><stop offset="1" stop-color="#bcdaf2"/></linearGradient></defs><rect width="${w}" height="${n1(bot)}" fill="url(#nsky)"/><rect y="${n1(bot)}" width="${w}" height="${n1(h-bot)}" fill="#7d9a5e"/>`;
+      o+=`<defs><linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7fc6"/><stop offset="1" stop-color="#bcdaf2"/></linearGradient></defs><rect width="${w}" height="${n1(bot)}" fill="url(#nsky)"/><rect y="${n1(bot)}" width="${w}" height="${n1(h-bot)}" fill="url(#g-grass)"/>`;
       for(const [km,t] of [[2,'≈ 2 km (6 500 ft)'],[6,'≈ 6 km (20 000 ft)']])o+=L(0,Y(km),w,Y(km),'stroke="#fff" stroke-dasharray="6 6" opacity=".7"')+T(w-8,Y(km)-6,t,'text-anchor="end" fill="#fff" font-size="12.5"');
       for(const [a,b,t] of [[6,12.5,'étage supérieur'],[2,6,'étage moyen'],[0,2,'étage inférieur']]){const ym=(Y(a)+Y(b))/2;o+=`<text x="16" y="${n1(ym)}" transform="rotate(-90 16 ${n1(ym)})" text-anchor="middle" font-weight="700" font-size="13" fill="#fff" stroke="#1d2f40" stroke-width="2.5" paint-order="stroke">${t}</text>`}
       const P={Ci:[.14,10.6],Cc:[.4,8.6],Cs:[.62,9.6],Ac:[.16,4.4],As:[.42,5.6],Ns:[.68,2.9],Sc:[.45,1.35],St:[.25,.45],Cu:[.07,1.7],Cb:[.9,5.5]},sw=w*.88;
@@ -2800,7 +3015,7 @@ reg({id:'nuages',grp:'meteo',o:5,tab:'Les nuages',title:'Les nuages : dix genres
         Cs:(x,y)=>`<rect x="${n1(x-sw*.1)}" y="${n1(y-9)}" width="${n1(sw*.2)}" height="18" rx="9" fill="#fff" opacity=".45"/>`+C(x+sw*.05,y,7,'fill="#fff6c7"')+C(x+sw*.05,y,20,'fill="none" stroke="#fff" stroke-width="2" opacity=".8"'),
         Ac:(x,y)=>{let s='';for(let i=0;i<4;i++)s+=cloud(x-sw*.06+i*sw*.04,y+(i%2)*6,sw*.035,16,'#f4f6f8','#b9c4ce');return s},
         As:(x,y)=>`<rect x="${n1(x-sw*.1)}" y="${n1(y-12)}" width="${n1(sw*.2)}" height="24" rx="6" fill="#aab6c2"/>`+C(x-sw*.04,y,8,'fill="#fff" opacity=".55"'),
-        Ns:(x,y)=>{let s=`<rect x="${n1(x-sw*.07)}" y="${n1(Y(5))}" width="${n1(sw*.14)}" height="${n1(Y(.8)-Y(5))}" rx="10" fill="#6d7884"/>`;for(let i=0;i<9;i++)s+=L(x-sw*.06+i*sw*.015,Y(.8),x-sw*.065+i*sw*.015,bot,'stroke="#7fa7cf" stroke-width="1.5"');return s},
+        Ns:(x,y)=>{let s=`<rect x="${n1(x-sw*.075)}" y="${n1(Y(4.2))}" width="${n1(sw*.15)}" height="${n1(Y(.8)-Y(4.2))}" rx="8" fill="url(#g-cv2)"/>`+cloud(x,(Y(5.1)+Y(3.6))/2,sw*.17,Y(3.6)-Y(5.1),'#8d98a3');for(let i=0;i<9;i++)s+=L(x-sw*.06+i*sw*.015,Y(.8),x-sw*.065+i*sw*.015,bot,'stroke="#7fa7cf" stroke-width="1.5"');return s},
         Sc:(x,y)=>{let s='';for(let i=0;i<5;i++)s+=cloud(x-sw*.08+i*sw*.04,y,sw*.045,22,'#d3d9df','#9aa6b2');return s},
         St:(x,y)=>`<rect x="${n1(x-sw*.08)}" y="${n1(y-8)}" width="${n1(sw*.16)}" height="16" fill="#b4bcc5"/>`,
         Cu:(x,y)=>cloud(x,y,sw*.08,Y(1)-Y(2.6),'#fff','#a9b6c3'),
@@ -2840,7 +3055,7 @@ reg({id:'perturb',grp:'meteo',o:45,tab:'La perturbation',title:'Une perturbation
     o+=T(Lx,Ly+8,'D','text-anchor="middle" font-size="24" font-weight="800" fill="#d62f2f"')+arr(Lx+20,Ly-28,Lx+70,Ly-28,'#59636d',2.5,9)+T(Lx+74,Ly-24,'déplacement','font-size="12" fill="#59636d"');
     o+=C(Ox,Oy,7,'fill="#ff5a1f" stroke="#fff" stroke-width="2"')+T(Ox+10,Oy+20,'ton aérodrome','font-weight="700" fill="#1d2f40"')+T((xw+xc)/2,Oy+40,'secteur chaud','text-anchor="middle" font-size="12.5" fill="#9a4b1f"');
     // coupe verticale
-    const cy0=mh+8,ch=h-cy0-8,gy=cy0+ch*.92,Yk=km=>gy-km/9*(ch*.85);o+=`<rect y="${n1(cy0)}" width="${w}" height="${n1(ch)}" fill="#dfeaf5"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="#7d9a5e"/>`;
+    const cy0=mh+8,ch=h-cy0-8,gy=cy0+ch*.92,Yk=km=>gy-km/9*(ch*.85);o+=`<rect y="${n1(cy0)}" width="${w}" height="${n1(ch)}" fill="#dfeaf5"/><rect y="${n1(gy)}" width="${w}" height="${n1(h-gy)}" fill="url(#g-grass)"/>`;
     o+=`<path d="M${n1(xw)} ${n1(gy)}L${n1(xw+pk*1100)} ${n1(Yk(8.5))}L${n1(xw+pk*1100)} ${n1(Yk(7.8))}L${n1(xw+pk*400)} ${n1(Yk(4))}L${n1(xw+pk*120)} ${n1(Yk(.9))}L${n1(xw-pk*40)} ${n1(Yk(.9))}Z" fill="#c4ccd4"/>`;
     o+=`<path d="M${n1(xw+pk*150)} ${n1(Yk(.9))}L${n1(xw+pk*450)} ${n1(Yk(4))}L${n1(xw+pk*80)} ${n1(Yk(4))}L${n1(xw-pk*20)} ${n1(Yk(.6))}Z" fill="#7d8894"/>`;for(let i=0;i<7;i++){const x=xw-pk*10+i*pk*28;o+=L(x,Yk(.7),x-4,gy,'stroke="#5b8fc7" stroke-width="1.5"')}
     o+=`<rect x="${n1(xc+pk*20)}" y="${n1(Yk(.6))}" width="${n1(xw-xc-pk*60)}" height="${n1(Yk(.3)-Yk(.6))}" fill="#b4bcc5"/>`;
@@ -2889,7 +3104,7 @@ reg({id:'temsi',grp:'meteo',o:70,tab:'Cartes TEMSI et vents',title:'Lire une car
 }
 
 /* ===== Navigation ===== */
-const planeIcon=(x,y,a,s=1,col='var(--ink)')=>`<g transform="translate(${n1(x)} ${n1(y)}) rotate(${n1(a)}) scale(${s})"><path d="M0 -16L2.5 -10L2.5 -3L16 3L16 6L2.5 4L2 11L6 14L6 16L0 15L-6 16L-6 14L-2 11L-2.5 4L-16 6L-16 3L-2.5 -3L-2.5 -10Z" fill="${col}" stroke="var(--stage)" stroke-width="1.2"/></g>`;
+/* planeIcon : défini dans core2.js */
 const side=t=>Math.abs(t)<15?'de face':Math.abs(t)>165?'arrière':Math.abs(t)<60?`de trois-quarts avant ${t>0?'droit':'gauche'}`:Math.abs(t)<=120?`de travers, de la ${t>0?'droite':'gauche'}`:`de trois-quarts arrière ${t>0?'droit':'gauche'}`;
 
 { /* --- Triangle des vitesses --- */
@@ -3185,7 +3400,7 @@ reg({id:'tdp',grp:'proc',tab:'Tour de piste 3D',title:'Le tour de piste en 3D',
   stage:'<canvas class="full"></canvas><div class="labs"></div><p class="nogl" hidden>La vue 3D n\'a pas pu démarrer sur cet appareil.</p>',bg:'skyb drag',
   ret:['Le tour de piste standard se fait à gauche, à environ 1 000 ft au-dessus du terrain, sauf indication contraire de la carte VAC.','Chaque branche a ses actions : vitesse, configuration, check-list et message radio.','En vent arrière, on se place à une distance qui permet de rejoindre la piste en plané en cas de panne.','Surveille les autres avions, surtout en entrée de vent arrière et en finale.'],
   init(c){c.st.play=!RM;const cv=c.q('canvas'),t=mk3(cv);if(!t){c.q('.nogl').hidden=false;return}c.t=t;const {T3,scene,ren,cam}=t;cam.near=5;cam.updateProjectionMatrix();
-    scene.fog=new T3.Fog(0xcfe2f1,4000,20000);scene.add(new T3.HemisphereLight(0xeaf4ff,0x7d8f63,.95));const sun=new T3.DirectionalLight(0xffffff,.6);sun.position.set(-1,2,1);scene.add(sun);
+    scene.fog=new T3.Fog(0xdbe7f0,4000,20000);scene.add(new T3.HemisphereLight(0xeaf4ff,0x7d8f63,.95));const sun=new T3.DirectionalLight(0xffffff,.6);sun.position.set(-1,2,1);scene.add(sun);
     const ft=new T3.CanvasTexture(field());ft.wrapS=ft.wrapT=T3.RepeatWrapping;ft.repeat.set(26,26);ft.anisotropy=ren.capabilities.getMaxAnisotropy();const gg=new T3.PlaneGeometry(40000,40000);gg.rotateX(-Math.PI/2);scene.add(new T3.Mesh(gg,new T3.MeshLambertMaterial({map:ft,color:0xd2d9c6})));
     const rt=new T3.CanvasTexture(runwayTex());const rg=new T3.PlaneGeometry(900,70);rg.rotateX(-Math.PI/2);const rw=new T3.Mesh(rg,new T3.MeshBasicMaterial({map:rt}));rw.position.set(450,2,0);scene.add(rw);
     c.ac=new T3.Group();c.ac.rotation.order='YZX';c.P=plane3(T3);c.P.g.scale.setScalar(30);c.ac.add(c.P.g);scene.add(c.ac);c.lab=lab3(c.q('.labs'),'#ff5a1f');
@@ -3212,7 +3427,7 @@ reg({id:'pannemot',grp:'proc',tab:'Panne moteur',title:'Panne moteur en campagne
   ret:['Priorité : piloter. Vitesse de plané d\'abord, le reste ensuite.','Un champ face au vent réduit la vitesse sol au toucher ; on évite lignes électriques, fossés, cultures hautes et pentes fortes.','Avec du vent, on plane plus loin sous le vent et moins loin face au vent.','Les actions et vitesses exactes sont celles du manuel de vol de ton avion.'],
   foot:'Distances de plané pour une finesse de 9 (avion fictif) ; check-list générique.',
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const f=9,gl=S.hz*f/6076,vz=68*101.3/f,t=S.hz/vz,dr=S.wv*t/60,cx=w*.5,cy=h*.5,sc=Math.min(w,h)*.38/Math.max(gl+dr,.8),[dx,dy]=pol(0,0,dr*sc,S.wd+180);
-    let o=`<rect width="${w}" height="${h}" fill="#9db37a"/>`+C(cx+dx,cy+dy,gl*sc,'fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 5"')+T(cx+dx,cy+dy-gl*sc-8,`portée en plané : ${fr(gl,1)} NM`,'text-anchor="middle" font-weight="700" class="halo"');
+    let o=fieldsBg(w,h,9,1)+C(cx+dx,cy+dy,gl*sc,'fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 5"')+T(cx+dx,cy+dy-gl*sc-8,`portée en plané : ${fr(gl,1)} NM`,'text-anchor="middle" font-weight="700" class="halo"');
     const scale=sc*1.2/Math.max(1,gl);for(const [id,n,fx,fy,q] of FIELDS){const x=cx+fx*Math.min(w,h)*.42,y=cy+fy*Math.min(w,h)*.42,ok=Math.hypot(x-cx-dx,y-cy-dy)<=gl*sc;o+=`<rect x="${n1(x-36)}" y="${n1(y-18)}" width="72" height="36" rx="4" fill="${q==='bon'?'#d9c27a':q==='moyen'?'#b9c97a':'#c9b07a'}" stroke="${id===S.ch?'#ff5a1f':ok?'#fff':'#7a5'}" stroke-width="${id===S.ch?4:2}"/>`+T(x,y+6,id,'text-anchor="middle" font-weight="800" font-size="18"');if(id==='C')o+=L(x-50,y-30,x+50,y+30,'stroke="#7c3aed" stroke-width="2"')}
     o+=planeIcon(cx,cy,0,1.3,'#ff5a1f')+arr(...pol(w-50,50,30,S.wd),...pol(w-50,50,-20,S.wd),'#2563eb',3,10)+T(w-50,94,`vent ${S.wv} kt`,'text-anchor="middle" font-weight="700" fill="#fff"');
     const F=FIELDS.find(x=>x[0]===S.ch),fxp=cx+F[2]*Math.min(w,h)*.42,fyp=cy+F[3]*Math.min(w,h)*.42,ok=Math.hypot(fxp-cx-dx,fyp-cy-dy)<=gl*sc;svgOut(c,o);
@@ -3338,7 +3553,7 @@ reg({id:'vhf',grp:'radio',o:5,tab:'La radio VHF',title:'La radio VHF : fréquenc
       o+=L(X(121.5),y-60,X(121.5),y+40,'stroke="#d62f2f" stroke-width="3"')+T(X(121.5),y-66,'121,5 détresse','text-anchor="middle" font-weight="700" fill="#d62f2f" class="halo"')+L(X(123.45),y+40,X(123.45),y+90,'stroke="#7c3aed" stroke-width="2"')+T(X(123.45),y+106,'123,45 : air-air dans certaines régions','text-anchor="middle" font-size="12.5" fill="#7c3aed" class="halo"');
       o+=wrapTx(w/2,h*.82,'Espacement des canaux : 25 kHz, ou 8,33 kHz là où il est imposé (affichage à 3 décimales).',w*.9,13,'text-anchor="middle" class="tk"');svgOut(c,o);c.note('MHz = millions de vibrations par seconde. En VHF, les ondes vont en ligne droite : relief et courbure de la Terre arrêtent la liaison.','');c.figs([]);c.fx([])}
     else if(S.m==='port'){const D=1.23*(Math.sqrt(S.z)+Math.sqrt(S.zs)),cx=w/2,R=w*2.2,cy=h*.95+R-h*.25,sc=w*.42/250,ex=1+Math.min(1.5,S.z/12000)*.8;
-      o+=`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(R)}" fill="#8aa86c"/>`;const ang=D*sc/R,gx=cx-w*.4,[sx,sy]=[gx,cy-Math.sqrt(R*R-(gx-cx)**2)];
+      o+=`<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(R)}" fill="url(#g-grass)"/>`;const ang=D*sc/R,gx=cx-w*.4,[sx,sy]=[gx,cy-Math.sqrt(R*R-(gx-cx)**2)];
       const ant=sy-6-S.zs/3000*40;o+=L(sx,sy,sx,ant,'stroke="#3a4148" stroke-width="4"')+C(sx,ant,4,'fill="#d62f2f"');
       const px=Math.min(w*.95,sx+D*sc),py=cy-Math.sqrt(R*R-(px-cx)**2)-24-S.z/12000*h*.35;o+=sideplane(px,py,0,1.3,'#ff5a1f')+L(sx,ant,px,py,'stroke="#1f6fd1" stroke-width="2.5" stroke-dasharray="8 5"');
       o+=T(w/2,h*.12,`Portée théorique ≈ ${fr(D)} NM`,'text-anchor="middle" font-size="20" font-weight="800"')+T(w/2,h*.12+22,'au-delà, la courbure de la Terre masque l\'émetteur','text-anchor="middle" class="tk"');
@@ -3380,7 +3595,7 @@ reg({id:'finale',grp:'pilot',tab:'Finale et PAPI',title:'Finale à 3° et PAPI',
   ret:['Plan standard de 3° : environ 300 ft de hauteur par NM de distance. À 3 NM, on doit être vers 1 000 ft.','Taux de descente à tenir ≈ vitesse sol × 5 : à 80 kt, environ 400 ft/min. Avec du vent de face, la vitesse sol baisse, le taux aussi.','PAPI : deux blancs, deux rouges, on est sur le plan. Tout blanc : trop haut. Tout rouge : trop bas, danger d\'obstacles.','Trop haut, la piste paraît longue et étroite ; trop bas, elle paraît écrasée et large.'],
   init(c){
     const cv=c.q('canvas'),t=mk3(cv);if(!t){c.q('.nogl').hidden=false;return}c.t=t;const {T3,scene,cam,ren}=t;
-    scene.fog=new T3.Fog(0xcfe2f1,3000,18000);cam.fov=14;cam.near=1;cam.far=30000;cam.updateProjectionMatrix();
+    scene.fog=new T3.Fog(0xdbe7f0,3000,18000);cam.fov=14;cam.near=1;cam.far=30000;cam.updateProjectionMatrix();
     scene.add(new T3.HemisphereLight(0xeaf4ff,0x7d8f63,.95));const sun=new T3.DirectionalLight(0xffffff,.6);sun.position.set(-1,2,1);scene.add(sun);
     const ft=new T3.CanvasTexture(field());ft.wrapS=ft.wrapT=T3.RepeatWrapping;ft.repeat.set(120,120);ft.anisotropy=ren.capabilities.getMaxAnisotropy();
     const gg=new T3.PlaneGeometry(60000,60000);gg.rotateX(-Math.PI/2);scene.add(new T3.Mesh(gg,new T3.MeshLambertMaterial({map:ft,color:0xd2d9c6})));
@@ -3441,7 +3656,7 @@ reg({id:'decrochage',grp:'pilot',tab:'Décrochage',title:'Décrochage et récup�
       const bump=(up?-1:1)*(near?ch*.06:ch*.03)*(1+al/10)*(up?1:.4);p+=` C${n1(cx-ch*.45)} ${n1(y0+bump*.2)} ${n1(cx-ch*.25)} ${n1(y0+bump)} ${n1(cx)} ${n1(y0+bump)} S${n1(cx+ch*.5)} ${n1(y0+bump*.2)} ${n1(cx+ch*.95)} ${n1(y0+(up?al*1.2:al*.6))}`;
       o+=`<path d="${p}" fill="none" stroke="#2563eb" stroke-width="2" opacity=".75"/>`}
     o+=arr(cx-ch*.95,cy+ch*.42,cx-ch*.6,cy+ch*.42,'var(--mut)',2.5,9)+T(cx-ch*.95,cy+ch*.42-8,'vent relatif','class="tk halo"');
-    o+=`<g transform="translate(${n1(cx)} ${n1(cy)}) rotate(${n1(rot)})"><path d="M${n1(-ch/2)} 0C${n1(-ch/2)} ${n1(-ch*.07)} ${n1(-ch*.3)} ${n1(-ch*.1)} ${n1(-ch*.1)} ${n1(-ch*.09)}C${n1(ch*.15)} ${n1(-ch*.07)} ${n1(ch*.4)} ${n1(-ch*.02)} ${n1(ch/2)} 0C${n1(ch*.3)} ${n1(ch*.02)} ${n1(-ch*.2)} ${n1(ch*.035)} ${n1(-ch*.4)} ${n1(ch*.03)}C${n1(-ch*.48)} ${n1(ch*.025)} ${n1(-ch/2)} ${n1(ch*.01)} ${n1(-ch/2)} 0Z" fill="#8a97a3" stroke="var(--ink)" stroke-width="1.5"/>`+L(-ch*.6,0,ch*.6,0,'stroke="var(--mut)" stroke-dasharray="5 4"')+`</g>`;
+    o+=`<g transform="translate(${n1(cx)} ${n1(cy)}) rotate(${n1(rot)})"><path d="M${n1(-ch/2)} 0C${n1(-ch/2)} ${n1(-ch*.07)} ${n1(-ch*.3)} ${n1(-ch*.1)} ${n1(-ch*.1)} ${n1(-ch*.09)}C${n1(ch*.15)} ${n1(-ch*.07)} ${n1(ch*.4)} ${n1(-ch*.02)} ${n1(ch/2)} 0C${n1(ch*.3)} ${n1(ch*.02)} ${n1(-ch*.2)} ${n1(ch*.035)} ${n1(-ch*.4)} ${n1(ch*.03)}C${n1(-ch*.48)} ${n1(ch*.025)} ${n1(-ch/2)} ${n1(ch*.01)} ${n1(-ch/2)} 0Z" fill="url(#g-foil)" stroke="#2b3743" stroke-width="1.5" filter="url(#f-sh)"/>`+L(-ch*.6,0,ch*.6,0,'stroke="var(--mut)" stroke-dasharray="5 4"')+`</g>`;
     o+=L(cx-ch*.62,cy,cx,cy,'stroke="#ff5a1f" stroke-dasharray="4 4"')+arc(cx,cy,ch*.58,270,270+Math.max(al,.01),'stroke="#ff5a1f" stroke-width="3"')+T(cx-ch*.62,cy-ch*.06,`α = ${fr(al,1)}°`,'text-anchor="end" font-weight="700" fill="#ff5a1f" class="halo"');
     if(warn)o+=`<g><rect x="${n1(cx-80)}" y="${n1(cy+ch*.28)}" width="160" height="32" rx="6" fill="${stall?'#e0483e':'#e8b400'}"/>`+T(cx,cy+ch*.28+21,stall?'DÉCROCHAGE':'AVERTISSEUR','text-anchor="middle" font-weight="800" fill="#fff"')+'</g>';
     // courbe Cz(α)
@@ -3473,7 +3688,7 @@ reg({id:'arrondi',grp:'pilot',tab:'Arrondi',title:'L\'arrondi et la remise de ga
   foot:'Modèle simplifié, avion école fictif : approche à 65 kt et 500 ft/min, décrochage vers 46 kt.',
   init(c){c.st.play=!RM;c.st.t=0},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const R=traj(S.hf,S.m);c.R=R;const P=R.pts,xmax=P[P.length-1][1]+300,g=h*.8,ky=h*.6/90,kx=(w-60)/Math.max(xmax,1200),X=x=>30+x*kx,Y=v=>g-v*ky;
-    let o=`<rect x="0" y="${n1(g)}" width="${w}" height="${n1(h-g)}" fill="#9db37a"/><rect x="${n1(X(P.find(p=>p[2]<20)?.[1]||0)-30)}" y="${n1(g)}" width="${n1(w)}" height="10" fill="#4a5560"/>`;
+    let o=`<rect width="${w}" height="${n1(g)}" fill="url(#g-sky)" opacity=".6"/><rect x="0" y="${n1(g)}" width="${w}" height="${n1(h-g)}" fill="url(#g-grass)"/><rect x="${n1(X(P.find(p=>p[2]<20)?.[1]||0)-30)}" y="${n1(g)}" width="${n1(w)}" height="10" fill="url(#g-runway)"/>`;
     for(const ft of [10,20,50]){o+=L(0,Y(ft),w,Y(ft),'class="gl"')+T(6,Y(ft)-4,ft+' ft','class="tk halo"')}
     o+=`<path d="${PL(P.map(p=>[X(p[1]),Y(p[2])]))}" fill="none" stroke="#ff5a1f" stroke-width="2.5" stroke-dasharray="7 5"/>`;
     const i=Math.min(P.length-1,Math.floor((c.st.t||0)/.05)),p=P[i],pitch=p[5]==='app'?-2:p[5]==='rg'?8:p[5]==='st'?-4:clamp(2+(8.3+p[3])*.9,0,10);o+=sideplane(X(p[1]),Y(p[2])-10,pitch,1.6,'var(--ink)');
@@ -3495,7 +3710,7 @@ reg({id:'ventravers',grp:'pilot',tab:'Vent de travers',title:'Atterrissage par v
   foot:'Piste 27 imaginaire, approche à 65 kt. Le Cessna 172, par exemple, annonce 15 kt de vent traversier démontré.',
   init(c){c.st.play=!RM;c.st.t=0},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const rel=(S.wd-270)*DEG,xw=S.wv*Math.sin(rel),hw=S.wv*Math.cos(rel),dr=Math.asin(clamp(xw/65,-1,1))/DEG,u=clamp((c.st.t||0)/8,0,1);
-    const rx=w*.5,rw=Math.min(w*.12,70),top=h*.06,thr=h*.5;let o=`<rect width="${w}" height="${h}" fill="#9db37a"/><rect x="${n1(rx-rw/2)}" y="${n1(top)}" width="${n1(rw)}" height="${n1(thr-top)}" fill="#4a5560"/>`;
+    const rx=w*.5,rw=Math.min(w*.12,70),top=h*.06,thr=h*.5;let o=fieldsBg(w,h,11,.95)+`<rect x="${n1(rx-rw/2-10)}" y="${n1(top-10)}" width="${n1(rw+20)}" height="${n1(thr-top+20)}" fill="#9fb27f" opacity=".9"/><rect x="${n1(rx-rw/2)}" y="${n1(top)}" width="${n1(rw)}" height="${n1(thr-top)}" fill="url(#g-runway)" stroke="#e8e8e8" stroke-width="1.5"/>`;
     for(let y=top+20;y<thr-30;y+=40)o+=L(rx,y,rx,y+20,'stroke="#fff" stroke-width="3"');o+=T(rx,thr-10,'27','text-anchor="middle" font-weight="800" fill="#fff" font-size="20"')+L(rx,thr,rx,h,'stroke="#fff" stroke-dasharray="4 8" opacity=".6"');
     const ay=h-(h-thr*.6)*u-30,dec=S.m==='cr'?(ay<thr+20?dr*clamp((thr+20-ay)/60,0,1):0):0,hd=S.m==='cr'?dr-dec:0;
     o+=planeIcon(rx,ay,hd,1.8,'#ff5a1f');
@@ -4066,19 +4281,20 @@ quiz:{o:['S\'évaluer matière par matière','Passer un examen blanc'],c:['Chois
 
 /* ===== Formation guidée : plan, moteur des leçons et onglet « La formation » ===== */
 const PLAN=[
- ['deb','Premiers pas','',0,['parcours','avion','axes','tableau']],
- ['mdv','Principes du vol','mdv',10,['portance','polaire','trainees','forces','puissance','virage','stabilite','trim','moteur','decrochage','vrille','effetsol','sillage']],
- ['aero','Connaissance de l\'avion','aero',20,['geometrie','moteur4t','carbu','helice','circuits','pitot','anemo','altim','vario','gyro','gyroinst','compas','instmot']],
- ['perf','Performances et préparation du vol','perf',20,['centrage','vitesses','pistes','distances','abaque','montee','carburant']],
- ['met','Météorologie','met',20,['altimetrie','isobares','thermo','nuages','brouillard','brises','fronts','perturb','orage','metar','temsi']],
- ['nav','Navigation','nav',20,['carte','caps','triangle','travers','un60','lognav','transition','vor','adf']],
- ['regl','Réglementation','regl',20,['documents','espaces','vmc','niveaux','hauteurs','zones','pdv','jour','priorites','signaux','transpondeur','degradation']],
- ['fh','Performances humaines','fh',10,['vision','illusions','collision','oreille','hypoxie','decision']],
- ['proc','Procédures opérationnelles','proc',10,['avitaillement','vac','tdp','pannemot','pannes']],
- ['com','Communications','com',10,['vhf','phraseo','detresse']],
- ['vol','Le vol en pratique','',0,['finale','arrondi','ventravers','examen']],
- ['rev','Révision finale','',0,['calcul','fiches','lexique','quiz']]];
-const LESSONS=PLAN.flatMap((m,mi)=>m[4].map((id,li)=>({id,mi,li})));
+ ['deb','Premiers pas','',0,[['Découvrir l\'avion',['parcours','avion','axes','tableau']]]],
+ ['mdv','Principes du vol','mdv',10,[['Portance et traînée',['portance','polaire','trainees']],['Équilibre, puissance et virage',['forces','puissance','virage']],['Stabilité et commandes',['stabilite','trim','moteur']],['Les limites du domaine de vol',['decrochage','vrille','effetsol','sillage']]]],
+ ['aero','Connaissance de l\'avion','aero',20,[['Cellule',['geometrie']],['Moteur et hélice',['moteur4t','carbu','helice']],['Circuits',['circuits']],['Instruments de pression',['pitot','anemo','altim','vario']],['Instruments gyroscopiques et compas',['gyro','gyroinst','compas']],['Instruments moteur',['instmot']]]],
+ ['perf','Performances et préparation du vol','perf',20,[['Masse et centrage',['centrage']],['Les vitesses',['vitesses']],['Décollage et atterrissage',['pistes','distances','abaque']],['Montée et plané',['montee']],['Carburant',['carburant']]]],
+ ['met','Météorologie','met',20,[['Atmosphère, pression et vent',['altimetrie','isobares']],['Température, nuages et brouillards',['thermo','nuages','brouillard']],['Vents locaux',['brises']],['Fronts, perturbations et orages',['fronts','perturb','orage']],['Messages et cartes',['metar','temsi']]]],
+ ['nav','Navigation','nav',20,[['Cartes et caps',['carte','caps']],['Le vent',['triangle','travers']],['Navigation à l\'estime',['un60','lognav']],['Altimétrie en route',['transition']],['Radionavigation',['vor','adf']]]],
+ ['regl','Réglementation','regl',20,[['Licence et documents',['documents']],['Espaces aériens et VMC',['espaces','vmc','zones']],['Règles de l\'air',['niveaux','hauteurs','priorites','jour']],['Plan de vol et services',['pdv','transpondeur','signaux','degradation']]]],
+ ['fh','Performances humaines','fh',10,[['Les sens et leurs pièges',['vision','illusions','collision','oreille']],['Physiologie',['hypoxie']],['Psychologie',['decision']]]],
+ ['proc','Procédures opérationnelles','proc',10,[['Au sol',['avitaillement','vac']],['En vol',['tdp','pannemot','pannes']]]],
+ ['com','Communications','com',10,[['Radiotéléphonie',['vhf','phraseo','detresse']]]],
+ ['vol','Le vol en pratique','',0,[['Approche et atterrissage',['finale','arrondi','ventravers']],['Le test en vol',['examen']]]],
+ ['rev','Révision finale','',0,[['Outils de révision',['calcul','fiches','lexique']],['Examen blanc',['quiz']]]]];
+const modIds=m=>m[4].flatMap(ch=>ch[1]);
+const LESSONS=PLAN.flatMap((m,mi)=>{let li=0;return m[4].flatMap((ch,ci)=>ch[1].map(id=>({id,mi,ci,li:li++,num:`${mi+1}.${li}`})))});
 const doneMap=()=>store._done||(store._done={});
 const simById=id=>SIMS.find(x=>x.id===id);
 const nextTodo=()=>{const d=doneMap(),l=LESSONS.find(x=>!d[x.id]&&simById(x.id));return l?l.id:'quiz'};
@@ -4113,10 +4329,27 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .fles button{display:flex;gap:8px;align-items:center;text-align:left;min-height:42px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
 .fles button:hover{border-color:var(--skyi)}.fles .k{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--soft);color:var(--mut)}
 .fles button.d .k{background:#2f8f55;color:#fff}
+.rm-hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:0 0 22px;padding:18px 20px;border-radius:18px;color:#fff;background:linear-gradient(115deg,#0b2545,#1d5d9b);box-shadow:0 8px 24px rgba(11,37,69,.25)}
+.rm-ring{position:relative;width:86px;height:86px;flex:none}.rm-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.rm-ring svg circle:first-child{stroke:rgba(255,255,255,.18)}.rm-ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 22px/1 'Barlow Condensed',sans-serif}
+.rm-k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}.rm-t{font:700 30px/1.1 'Barlow Condensed',sans-serif;margin:2px 0 10px}
+.rm-go{min-height:46px;padding:0 18px;border:0;border-radius:12px;background:#ff7a3d;color:#fff;font-weight:700;font-size:16px;box-shadow:0 3px 10px rgba(255,122,61,.4)}
+.rm{list-style:none;margin:0;padding:0;position:relative}.rm::before{content:'';position:absolute;left:21px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--line)}
+.rm-m{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;margin:0 0 16px}
+.rm-n{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:700 20px/1 'Barlow Condensed',sans-serif;color:#fff;background:linear-gradient(145deg,#2f75c0,#174d87);box-shadow:0 0 0 5px var(--stage),0 3px 8px rgba(0,0,0,.15)}
+.rm-m.full .rm-n{background:linear-gradient(145deg,#33b26b,#1b7d45)}.rm-m.part .rm-n{background:linear-gradient(145deg,#ff9a62,#ec5f1f)}
+.rm-c{padding:12px 16px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 2px 10px rgba(15,40,70,.06)}
+.rm-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}.rm-h b{font:700 22px/1.15 'Barlow Condensed',sans-serif}.rm-h span{font-size:13.5px;color:var(--mut)}
+.rm-b{height:5px;border-radius:3px;background:var(--line);margin:8px 0 6px;overflow:hidden}.rm-b i{display:block;height:100%;background:#2f9d5d}
+.rm-ch{margin:8px 0 0}.rm-ch small{display:block;margin:0 0 4px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.rm-ch div{display:flex;flex-wrap:wrap;gap:6px}
+.rm-ch button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 11px 0 6px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-size:14.5px;color:var(--ink)}
+.rm-ch button em{font-style:normal;display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 5px;border-radius:12px;background:var(--hov);font-size:12px;font-weight:700;color:var(--mut)}
+.rm-ch button:hover{border-color:var(--skyi)}.rm-ch button.d em{background:#2f9d5d;color:#fff}.rm-ch button.nx{border-color:#ff7a3d;box-shadow:0 0 0 2px color-mix(in srgb,#ff7a3d 30%,transparent)}
+.rm-q{margin-top:10px;min-height:36px;padding:0 12px;border:1px dashed var(--line2);border-radius:18px;background:transparent;font-weight:600;color:var(--skyi)}
 </style>`);
 function coursHook(s,c){
   const C=COURS[s.id],pos=LESSONS.find(l=>l.id===s.id);if(!C||!pos)return;
-  const M=PLAN[pos.mi],n=M[4].length,gi=LESSONS.indexOf(pos),nx=LESSONS.slice(gi+1).find(l=>simById(l.id)),nxs=nx&&simById(nx.id);
+  const M=PLAN[pos.mi],n=modIds(M).length,gi=LESSONS.indexOf(pos),nx=LESSONS.slice(gi+1).find(l=>simById(l.id)),nxs=nx&&simById(nx.id);
   const qs=(typeof QB!=='undefined'?QB:[]).filter(q=>q[4]===s.id).slice(0,2);
   const mix=(a,seed)=>{const r=a.slice();let x=seed*7+3;for(let i=r.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
   const box=document.createElement('details');box.className='crs';box.open=store._copen!==false;
@@ -4129,6 +4362,7 @@ function coursHook(s,c){
     ${qs.length?`<p class="ch">Vérifie que tu as compris</p>`+qs.map((q,qi)=>`<div class="cq"><p>${q[1]}</p>${mix(q[2],qi+s.id.length).map(o=>`<button class="cop" data-ok="${o===q[2][0]?1:0}">${o}</button>`).join('')}<p class="cex" hidden>${q[3]}</p></div>`).join(''):''}
     <div class="cnav"><button class="btn cdone"></button>${nxs?`<button class="btn cnext">Leçon suivante : ${nxs.tab} →</button>`:''}<button class="btn cplan">Plan de la formation</button></div></div>`;
   const lead=$('.lead',c.el);lead.after(box);
+  $('h2',c.el).insertAdjacentHTML('beforebegin',`<p class="kick"><b>${pos.num}</b>Module ${pos.mi+1} · ${M[1]}</p>`);
   const sumUp=()=>{const d=isDone(),b=$('.cdone',box);b.textContent=d?'Leçon terminée ✓':'Marquer la leçon comme terminée';b.classList.toggle('is',d)};sumUp();
   box.addEventListener('toggle',()=>{store._copen=box.open;save()});
   let cap=null;const showCap=t=>{if(!cap){cap=document.createElement('div');cap.className='ccap';c.stage.appendChild(cap);cap.addEventListener('click',e=>{if(e.target.closest('button'))cap.hidden=true})}cap.hidden=false;cap.innerHTML=`${t}<button aria-label="Fermer">×</button>`};
@@ -4143,23 +4377,49 @@ function coursHook(s,c){
       if(window.innerWidth<900)c.stage.scrollIntoView({behavior:'smooth',block:'start'});return}
     const o=e.target.closest('.cop');
     if(o){const q=o.closest('.cq');if(q.dataset.a)return;q.dataset.a=1;for(const b of $$('.cop',q)){if(b.dataset.ok==='1')b.classList.add('ok');else if(b===o)b.classList.add('ko')}$('.cex',q).hidden=false;return}
-    if(e.target.closest('.cdone')){const d=doneMap();if(d[s.id])delete d[s.id];else d[s.id]=1;save();sumUp();return}
+    if(e.target.closest('.cdone')){const d=doneMap();if(d[s.id])delete d[s.id];else d[s.id]=1;save();sumUp();navHook(s);return}
     if(e.target.closest('.cnext')&&nx){if(!isDone()){doneMap()[s.id]=1;save();sumUp()}show(nx.id);const t=simById(nx.id);if(t&&t.c){const sd=$('.side',t.c.el);if(sd)sd.scrollTop=0}window.scrollTo(0,0);return}
     if(e.target.closest('.cplan'))show('formation');
   });
 }
 
-reg({id:'formation',grp:'deb',o:0,tab:'La formation',title:'Ta formation théorique PPL, leçon par leçon',
-  lead:'Une formation complète pour la théorie du PPL, rangée dans l\'ordre où un débutant apprend le mieux. Chaque leçon ouvre un simulateur avec son cours, des manipulations guidées et deux questions.',
-  ctl:[{t:'b',b:[['Continuer là où j\'en suis',c=>{show(nextTodo())}],['Remettre la progression à zéro',c=>{if(c.st.arm){store._done={};save();c.st.arm=false}else c.st.arm=true}]]}],
+/* ----- Arbre de navigation et en-tête ----- */
+const SEQ=()=>['formation',...LESSONS.filter(l=>simById(l.id)).map(l=>l.id)];
+const ring=(p,col='#46c37b')=>`<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="5"/><circle cx="18" cy="18" r="15" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(p*94.25).toFixed(1)} 94.25"/></svg>`;
+let treeOK=false;
+const app=$('#app'),narrow=()=>window.innerWidth<=1180;
+try{if(store._tc)app.classList.add('tc')}catch(e){}
+$('#tgl').addEventListener('click',()=>{if(narrow()){app.classList.toggle('open')}else{app.classList.toggle('tc');store._tc=app.classList.contains('tc')?1:0;save();if(cur&&cur.c){requestAnimationFrame(()=>{cur.c.w=cur.c.stage.clientWidth;cur.c.h=cur.c.stage.clientHeight;cur.c.update()})}}});
+$('#scrim').addEventListener('click',()=>app.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')app.classList.remove('open')});
+const markGo=dir=>{const q=SEQ(),i=q.indexOf(cur?cur.id:'formation');if(dir>0&&cur&&cur.id!=='formation'&&!doneMap()[cur.id]){doneMap()[cur.id]=1;save()}const t=dir>0?(cur&&cur.id==='formation'?nextTodo():q[i+1]):q[i-1];if(t){show(t);window.scrollTo(0,0);const sd=$('.side',simById(t).c.el);if(sd)sd.scrollTop=0}};
+$('#prev').addEventListener('click',()=>markGo(-1));$('#next').addEventListener('click',()=>markGo(1));
+function navHook(s){const tree=$('#tree');if(!tree)return;const d=doneMap(),pos=LESSONS.find(l=>l.id===s.id),av=LESSONS.filter(l=>simById(l.id)),nd=av.filter(l=>d[l.id]).length;
+  if(!treeOK){treeOK=true;tree.innerHTML=`<div class="tw-h"><b>Plan du cours</b><span class="tw-c"></span></div><div class="tw-p"><i></i></div><input class="tw-s" type="search" placeholder="Chercher une leçon…" aria-label="Chercher une leçon"><button class="t-home" data-s="formation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Vue d'ensemble de la formation</button>`+
+    PLAN.map((m,mi)=>`<details class="tm" data-m="${mi}"><summary><span class="mn">${mi+1}</span><span class="mt">${m[1]}</span><span class="mc"></span><span class="mb"><i></i></span></summary>`+m[4].map(ch=>{const ids=ch[1].filter(id=>simById(id));return ids.length?`<div class="tch">${ch[0]}</div><div class="tls">${ids.map(id=>`<button class="tn" data-s="${id}"><span class="n">${LESSONS.find(l=>l.id===id).num}</span><span class="t">${simById(id).tab}</span></button>`).join('')}</div>`:''}).join('')+(m[2]?`<div class="tls"><button class="tn qz" data-qz="${m[2]}"><span class="n">QCM</span><span class="t">Contrôle de la matière</span></button></div>`:'')+`</details>`).join('')+'<p class="nomatch" hidden>Aucune leçon trouvée.</p>';
+    tree.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){show(b.dataset.s);app.classList.remove('open');window.scrollTo(0,0);return}const q=e.target.closest('[data-qz]');if(q){goQuiz(q.dataset.qz);app.classList.remove('open')}});
+    const inp=$('.tw-s',tree),norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    inp.addEventListener('input',()=>{const q=norm(inp.value.trim());let any=0;for(const dm of $$('.tm',tree)){let hit=0;for(const b of $$('.tn',dm)){const ok=!q||norm(b.textContent).includes(q);b.hidden=!ok;if(ok)hit++}for(const h of $$('.tch',dm)){const nx=h.nextElementSibling;h.hidden=!!q&&!$$('.tn:not([hidden])',nx).length}dm.hidden=!!q&&!hit;if(q&&hit)dm.open=true;any+=hit}$('.nomatch',tree).hidden=!!any})}
+  for(const b of $$('.tn[data-s]',tree)){const id=b.dataset.s;b.classList.toggle('d',!!d[id]);b.classList.toggle('cur',id===s.id);if(id===s.id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+  $('.t-home',tree).classList.toggle('cur',s.id==='formation');
+  PLAN.forEach((m,mi)=>{const dm=$(`.tm[data-m="${mi}"]`,tree),ids=modIds(m).filter(id=>simById(id)),k=ids.filter(id=>d[id]).length;$('.mc',dm).textContent=`${k}/${ids.length}`;$('.mb i',dm).style.width=`${k/ids.length*100}%`;dm.classList.toggle('full',k===ids.length)});
+  $('.tw-c',tree).textContent=`${nd} / ${av.length}`;$('.tw-p i',tree).style.width=`${nd/av.length*100}%`;
+  if(pos){const dm=$(`.tm[data-m="${pos.mi}"]`,tree);if(!dm.open)dm.open=true;const b=$(`.tn[data-s="${s.id}"]`,tree);if(b&&!narrow()){const r=b.getBoundingClientRect(),tr=tree.getBoundingClientRect();if(r.top<tr.top+60||r.bottom>tr.bottom-20)tree.scrollTop+=r.top-tr.top-tr.height/3}}
+  const M=pos&&PLAN[pos.mi];$('#crumb').innerHTML=pos?`<span>Module ${pos.mi+1} · ${M[1]}</span><i>›</i><span>${M[4][pos.ci][0]}</span><i>›</i><b><span class="nm">${pos.num}</span>${s.tab}</b>`:`<b>${s.id==='formation'?'Plan de la formation':s.tab}</b>`;
+  $('#pos').innerHTML=`${ring(nd/av.length)}${nd} / ${av.length} leçons`;
+  const q=SEQ(),i=q.indexOf(s.id);$('#prev').disabled=i<=0;$('#prev').style.visibility=i<=0?'hidden':'visible';const nb=$('#next');nb.hidden=i===q.length-1;nb.textContent=s.id==='formation'?(nd?'Continuer ›':'Commencer ›'):'Suivante ›'}
+
+reg({id:'formation',grp:'deb',o:0,tab:'La formation',title:'Ta formation théorique PPL',
+  lead:'Douze modules, dans l\'ordre où un débutant apprend le mieux. Chaque leçon ouvre un simulateur avec son cours, des manipulations guidées et deux questions. Suis l\'arbre de gauche, ou le bouton « Suivante » en haut à droite.',
+  ctl:[{t:'b',b:[['Continuer là où j\'en suis',c=>{show(nextTodo())}],['Remettre la progression à zéro',c=>{if(c.st.arm){store._done={};save();c.st.arm=false;navHook(simById('formation'))}else c.st.arm=true}]]}],
   stage:'<div class="full hst fplan" style="overflow:auto"></div>',
-  ret:['Méthode pour chaque leçon : lis l\'essentiel, fais les étapes « Manipule pas à pas », réponds aux deux questions, puis marque la leçon terminée.','À la fin de chaque module, fais le QCM de la matière ; refais-le plus tard jusqu\'à dépasser nettement le seuil de réussite de l\'examen.','Relis les fiches de révision des modules déjà faits chaque semaine : c\'est la répétition espacée qui fixe les connaissances.','Les heures indiquées sont la durée réglementaire de cours théorique par matière (140 h au total). Ce site est un support interactif : il complète ton instructeur, il ne le remplace pas.','Ta progression est enregistrée dans ce navigateur, sur cet appareil.'],
+  ret:['Méthode pour chaque leçon : lis l\'essentiel, fais les étapes « Manipule pas à pas », réponds aux deux questions, puis passe à la leçon suivante.','À la fin de chaque module, fais le QCM de la matière ; refais-le plus tard jusqu\'à dépasser nettement le seuil de réussite de l\'examen.','Relis les fiches de révision des modules déjà faits chaque semaine : c\'est la répétition espacée qui fixe les connaissances.','Les heures indiquées sont la durée réglementaire de cours théorique par matière (140 h au total). Ce site est un support interactif : il complète ton instructeur, il ne le remplace pas.','Ta progression est enregistrée dans ce navigateur, sur cet appareil.'],
   foot:'Contenu pédagogique indépendant. Les références réglementaires marocaines (AIP, guide VFR, DGAC) font foi.',
   init(c){c.stage.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){show(b.dataset.go);return}const q=e.target.closest('[data-qz]');if(q)goQuiz(q.dataset.qz)})},
-  up(c){const box=c.q('.fplan');if(!box)return;const d=doneMap(),av=LESSONS.filter(l=>simById(l.id)),nd=av.filter(l=>d[l.id]).length,nt=nextTodo(),ns=simById(nt);
-    const open=PLAN.findIndex(m=>m[4].some(id=>!d[id]));
-    box.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:0 0 16px"><div style="flex:1 1 260px"><div style="font-size:15px;color:var(--mut)">Progression</div><div style="font-size:28px;font-weight:800">${nd} / ${av.length} leçons</div><div style="height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:${nd/av.length*100}%;background:#2f8f55"></i></div></div><button class="btn" data-go="${nt}" style="min-height:52px;font-size:17px;padding:0 20px;background:var(--skyi);color:#fff;border-color:var(--skyi)">${nd?'Continuer':'Commencer'} : ${ns?ns.tab:''} →</button></div>`+
-      PLAN.map((m,mi)=>{const ls=m[4].filter(id=>simById(id)),k=ls.filter(id=>d[id]).length;return `<details class="fmod" ${mi===open||(open<0&&mi===0)?'open':''}><summary><span><b style="font-size:17px">${mi?`Module ${mi} · `:''}${m[1]}</b>${m[3]?` <span style="color:var(--mut);font-size:14px">· ${m[3]} h de cours réglementaires</span>`:''}</span><span style="font-weight:700;color:${k===ls.length?'#2f8f55':'var(--mut)'}">${k} / ${ls.length}</span><span class="fbar"><i style="width:${k/ls.length*100}%"></i></span></summary><div class="fles">${ls.map((id,j)=>`<button data-go="${id}" class="${d[id]?'d':''}"><span class="k">${d[id]?'✓':j+1}</span><span>${simById(id).tab}</span></button>`).join('')}${m[2]?`<button data-qz="${m[2]}" style="border-style:dashed"><span class="k">?</span><span>Contrôle : QCM de la matière</span></button>`:''}</div></details>`}).join('');
+  up(c){const box=c.q('.fplan');if(!box)return;const d=doneMap(),av=LESSONS.filter(l=>simById(l.id)),nd=av.filter(l=>d[l.id]).length,nt=nextTodo(),ns=simById(nt),nl=LESSONS.find(l=>l.id===nt);
+    box.innerHTML=`<div class="rm-hero"><div class="rm-ring">${ring(nd/av.length,'#2f9d5d').replace('rgba(255,255,255,.2)','var(--line)')}<b>${fr(nd/av.length*100)} %</b></div><div><div class="rm-k">Ta progression</div><div class="rm-t">${nd} leçon${nd>1?'s':''} sur ${av.length}</div><button class="rm-go" data-go="${nt}">${nd?'Continuer':'Commencer'} · ${nl?nl.num+' ':''}${ns?ns.tab:''} →</button></div></div><ol class="rm">`+
+      PLAN.map((m,mi)=>{const ids=modIds(m).filter(id=>simById(id)),k=ids.filter(id=>d[id]).length,st=k===ids.length?'full':k?'part':'';return `<li class="rm-m ${st}"><span class="rm-n">${k===ids.length?'✓':mi+1}</span><div class="rm-c"><div class="rm-h"><b>${m[1]}</b><span>${m[3]?m[3]+' h de cours · ':''}${k}/${ids.length} leçons</span></div><div class="rm-b"><i style="width:${k/ids.length*100}%"></i></div>`+
+        m[4].map(ch=>{const cs=ch[1].filter(id=>simById(id));return cs.length?`<div class="rm-ch"><small>${ch[0]}</small><div>${cs.map(id=>{const L=LESSONS.find(l=>l.id===id);return `<button data-go="${id}" class="${d[id]?'d':''}${id===nt?' nx':''}"><em>${L.num}</em>${simById(id).tab}</button>`}).join('')}</div></div>`:''}).join('')+(m[2]?`<button class="rm-q" data-qz="${m[2]}">QCM de la matière →</button>`:'')+`</div></li>`}).join('')+'</ol>';
     c.note(c.st.arm?'Clique encore une fois sur « Remettre la progression à zéro » pour confirmer.':'',c.st.arm?'warn':'');c.figs([['Leçons terminées',`${nd} / ${av.length}`,'',1],['Avancement',fr(nd/av.length*100),'%']]);c.fx([])}
 });
 
