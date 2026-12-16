@@ -17,8 +17,14 @@ function dec(tok,i,all){let m;
   if(/^(NSC|NCD|SKC)$/.test(tok))return ['Pas de nuage significatif','cld'];
   if(m=tok.match(/^(M?\d\d)\/(M?\d\d)$/)){const f=s=>+s.replace('M','-');return [`Température ${f(m[1])} °C, point de rosée ${f(m[2])} °C`,'temp',{t:f(m[1]),td:f(m[2])}]}
   if(m=tok.match(/^Q(\d{4})$/))return [`QNH ${+m[1]} hPa`,'qnh',{q:+m[1]}];
+  if(tok==='AUTO')return ['Message produit automatiquement, sans observateur','type'];
+  if(tok==='COR')return ['Message corrigé','type'];
+  if(tok==='AMD')return ['Prévision amendée (TAF modifié)','type'];
+  if(m=tok.match(/^RE([A-Z]{2,6})$/))return [`Temps récent (depuis le message précédent) : ${(m[1].match(/.{2}/g)||[]).map(p=>WX[p]||p).join(' ').toLowerCase()}`,'wx'];
+  if(m=tok.match(/^T(X|N)(M?\d\d)\/(\d\d)(\d\d)Z$/))return [`Température ${m[1]==='X'?'maximale':'minimale'} prévue ${+m[2].replace('M','-')} °C, le ${+m[3]} à ${m[4]} h UTC`,'temp'];
+  if(m=tok.match(/^R(\d\d[LRC]?)\/(\d{4})([UDN])?$/))return [`Portée visuelle de piste ${m[1]} : ${+m[2]} m${m[3]?{U:', en hausse',D:', en baisse',N:', sans changement'}[m[3]]:''}`,'vis'];
   if(tok==='NOSIG')return ['Pas de changement significatif prévu dans les 2 heures','trend'];
-  if(/^(BECMG|TEMPO|FM\d+|PROB\d\d)$/.test(tok))return [{BECMG:'Devenant (changement progressif)',TEMPO:'Temporairement'}[tok]||(tok.startsWith('FM')?'À partir de':`Probabilité ${tok.slice(4)} %`),'trend'];
+  if(/^(BECMG|TEMPO|FM\d+|PROB\d\d)$/.test(tok))return [{BECMG:'Devenant (changement progressif)',TEMPO:'Temporairement (fluctuations de moins d\'une heure chacune)'}[tok]||(tok.startsWith('FM')?'À partir de':`Probabilité ${tok.slice(4)} %`),'trend'];
   if(m=tok.match(/^([+-]|VC)?([A-Z]{2})+$/)){const pre=tok.match(/^([+-]|VC)/),body=tok.replace(/^([+-]|VC)/,''),parts=body.match(/.{2}/g)||[];if(parts.every(p=>WX[p]))return [`${pre?{'+':'Fort(e) ','-':'Faible ','VC':'Au voisinage : '}[pre[1]]:''}${parts.map(p=>WX[p]).join(' de ')}`,'wx',{s:parts}]}
   return ['Groupe non décodé ici','?']}
 reg({id:'metar',grp:'meteo',tab:'Décodeur METAR et TAF',title:'Décodeur METAR et TAF',

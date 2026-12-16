@@ -122,6 +122,7 @@ function build(s){
   c.update=()=>{c.sync();s.up(c);store[s.id]=Object.assign({},S);save()};
   c.w=c.stage.clientWidth;c.h=c.stage.clientHeight;
   if(s.init)s.init(c);
+  if(typeof coursHook==='function')coursHook(s,c);
   const ro=new ResizeObserver(()=>{const w=c.stage.clientWidth,h=c.stage.clientHeight;if(!w||!h||(w===c.w&&h===c.h&&c.ok))return;c.w=w;c.h=h;c.ok=1;if(s.resize)s.resize(c);s.up(c)});
   ro.observe(c.stage);c.ro=ro;
   return c;

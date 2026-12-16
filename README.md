@@ -1,12 +1,12 @@
 # Labo PPL
 
-Recueil animé pour préparer la PPL au Maroc, du premier jour à l'examen.
+Formation animée pour préparer la théorie de la PPL au Maroc, du premier jour à l'examen.
 
 **Site en ligne : https://ycherrou.github.io/labo-ppl/**
-72 simulateurs interactifs (2D et 3D) répartis en 13 rubriques, avec formules, points à retenir, QCM corrigés et examen blanc.
+Une formation guidée de **91 leçons en 11 modules** (les matières de l'examen théorique), appuyée sur **92 simulateurs interactifs** (2D et 3D) répartis en 13 rubriques. Chaque leçon réunit un cours, des manipulations pas à pas qui pilotent le simulateur, un piège d'examen et des questions corrigées. S'y ajoutent un entraînement au calcul mental, un lexique, des fiches de révision imprimables, des QCM par matière et un examen blanc.
 
 Le site tient en une seule page statique : pas de serveur, pas de base de données, pas de compte, pas de traceur.
-La progression de chaque visiteur (curseurs, cases cochées du parcours) est gardée dans son propre navigateur (localStorage).
+La progression de chaque visiteur (leçons terminées, curseurs, cases cochées) est gardée dans son propre navigateur (localStorage).
 
 ## Contenu du dossier
 
@@ -48,30 +48,36 @@ puis ouvre http://localhost:8000
 - **Polices** Barlow et Barlow Condensed, chargées depuis Google Fonts. Sans connexion, le site utilise la police système.
 - Aucune autre ressource externe : three.js est embarqué.
 
+## La formation guidée
+
+L'onglet « La formation » (`#formation`) présente le plan complet : Premiers pas, Principes du vol, Connaissance de l'avion, Performances et préparation du vol, Météorologie, Navigation, Réglementation, Performances humaines, Procédures opérationnelles, Communications, Le vol en pratique et Révision finale. Chaque module se termine par le QCM de sa matière. Le bouton « Continuer » ouvre la première leçon non terminée.
+
+Dans chaque onglet concerné, le bloc « Le cours » (repliable) donne les objectifs, l'essentiel, les étapes guidées, le piège d'examen et deux questions, puis permet de marquer la leçon terminée et de passer à la suivante.
+
 ## Liens directs vers un simulateur
 
 Chaque simulateur a sa propre ancre, pratique pour partager un lien précis ou l'intégrer à un cours :
-`https://ycherrou.github.io/labo-ppl/#forces`, `https://ycherrou.github.io/labo-ppl/#vmc`, etc. Sans ancre, le site s'ouvre sur « Ton parcours PPL ».
+`https://ycherrou.github.io/labo-ppl/#forces`, `https://ycherrou.github.io/labo-ppl/#vmc`, etc. Sans ancre, le site s'ouvre sur « La formation » (ou sur le dernier onglet visité).
 
 | Rubrique | Simulateurs (ancre) |
 |---|---|
-| Débuter | L'avion (`#avion`) · Les trois axes (`#axes`) · Le tableau de bord (`#tableau`) · Ton parcours PPL (`#parcours`) |
-| Réglementation | Suis-je en VMC ? (`#vmc`) · Espaces aériens (`#espaces`) · Niveaux de croisière (`#niveaux`) · Hauteurs minimales (`#hauteurs`) · Zones P, R, D (`#zones`) · Plan de vol (`#pdv`) · Météo qui se dégrade (`#degradation`) · Signaux (`#signaux`) · Transpondeur et interception (`#transpondeur`) · Priorités de passage (`#priorites`) · Jour et nuit (`#jour`) |
-| Aéronef | Moteur et magnétos (`#moteur4t`) · Carburateur (`#carbu`) · Circuits électrique et carburant (`#circuits`) |
+| Débuter | La formation (`#formation`) · L'avion (`#avion`) · Les trois axes (`#axes`) · Le tableau de bord (`#tableau`) · Ton parcours PPL (`#parcours`) |
+| Réglementation | Documents et licence (`#documents`) · Suis-je en VMC ? (`#vmc`) · Espaces aériens (`#espaces`) · Niveaux de croisière (`#niveaux`) · Hauteurs minimales (`#hauteurs`) · Zones P, R, D (`#zones`) · Plan de vol (`#pdv`) · Météo qui se dégrade (`#degradation`) · Signaux (`#signaux`) · Transpondeur et interception (`#transpondeur`) · Priorités de passage (`#priorites`) · Jour et nuit (`#jour`) |
+| Aéronef | Géométrie de l'avion (`#geometrie`) · Hélice (`#helice`) · Moteur et magnétos (`#moteur4t`) · Carburateur (`#carbu`) · Circuits électrique et carburant (`#circuits`) |
 | Instruments | Pitot-statique (`#pitot`) · Anémomètre (`#anemo`) · Altimètre (`#altim`) · Variomètre (`#vario`) · Gyroscope (`#gyro`) · Instruments gyroscopiques (`#gyroinst`) · Compas et bille (`#compas`) · Instruments moteur (`#instmot`) |
-| Mécanique du vol | Forces en vol (`#forces`) · Profil et polaire (`#polaire`) · Courbes de puissance (`#puissance`) · Centrage et stabilité (`#stabilite`) · Effets moteur (`#moteur`) · Vrille (`#vrille`) · Effet de sol (`#effetsol`) · Turbulence de sillage (`#sillage`) · Compensateur (trim) (`#trim`) |
-| Performances | Masse et centrage (`#centrage`) · Décollage et atterrissage (`#distances`) · Lire un abaque (`#abaque`) · Carburant et réserves (`#carburant`) · Vitesses Vi, Vp, Vs (`#vitesses`) |
-| Facteurs humains | Hypoxie (`#hypoxie`) · Oreille interne (`#oreille`) · Illusions visuelles (`#illusions`) · Voir et éviter (`#collision`) |
-| Météo | Calages altimétriques (`#altimetrie`) · Convection et foehn (`#thermo`) · Décodeur METAR et TAF (`#metar`) · Pression et vent (`#isobares`) · Fronts (`#fronts`) · Brises et vents locaux (`#brises`) · Brouillards (`#brouillard`) · Orages (`#orage`) |
-| Navigation | Triangle des vitesses (`#triangle`) · Vent de travers (`#travers`) · Cap vrai → cap compas (`#caps`) · VOR (`#vor`) · Lire une carte (`#carte`) · Log de navigation (`#lognav`) · Règle du 1 sur 60 (`#un60`) · ADF et NDB (`#adf`) |
-| Procédures | Lire une carte VAC (`#vac`) · Tour de piste 3D (`#tdp`) · Panne moteur (`#pannemot`) · Pannes en vol (`#pannes`) |
-| Radio | Phraséologie (`#phraseo`) · Détresse et panne radio (`#detresse`) |
+| Mécanique du vol | Forces en vol (`#forces`) · Le virage (`#virage`) · D'où vient la portance (`#portance`) · Les traînées (`#trainees`) · Profil et polaire (`#polaire`) · Courbes de puissance (`#puissance`) · Centrage et stabilité (`#stabilite`) · Effets moteur (`#moteur`) · Vrille (`#vrille`) · Effet de sol (`#effetsol`) · Turbulence de sillage (`#sillage`) · Compensateur (trim) (`#trim`) |
+| Performances | La piste et ses distances (`#pistes`) · Montée et plané (`#montee`) · Masse et centrage (`#centrage`) · Décollage et atterrissage (`#distances`) · Lire un abaque (`#abaque`) · Carburant et réserves (`#carburant`) · Vitesses Vi, Vp, Vs (`#vitesses`) |
+| Facteurs humains | La vision (`#vision`) · Stress et décision (`#decision`) · Hypoxie (`#hypoxie`) · Oreille interne (`#oreille`) · Illusions visuelles (`#illusions`) · Voir et éviter (`#collision`) |
+| Météo | Les nuages (`#nuages`) · La perturbation (`#perturb`) · Calages altimétriques (`#altimetrie`) · Convection et foehn (`#thermo`) · Décodeur METAR et TAF (`#metar`) · Pression et vent (`#isobares`) · Fronts (`#fronts`) · Brises et vents locaux (`#brises`) · Brouillards (`#brouillard`) · Orages (`#orage`) · Cartes TEMSI et vents (`#temsi`) |
+| Navigation | Altitude et niveau de transition (`#transition`) · Triangle des vitesses (`#triangle`) · Vent de travers (`#travers`) · Cap vrai → cap compas (`#caps`) · VOR (`#vor`) · Lire une carte (`#carte`) · Log de navigation (`#lognav`) · Règle du 1 sur 60 (`#un60`) · ADF et NDB (`#adf`) |
+| Procédures | Avitaillement (`#avitaillement`) · Lire une carte VAC (`#vac`) · Tour de piste 3D (`#tdp`) · Panne moteur (`#pannemot`) · Pannes en vol (`#pannes`) |
+| Radio | La radio VHF (`#vhf`) · Phraséologie (`#phraseo`) · Détresse et panne radio (`#detresse`) |
 | En vol | Finale et PAPI (`#finale`) · Décrochage (`#decrochage`) · Arrondi (`#arrondi`) · Vent de travers (`#ventravers`) |
-| Révision | QCM et examen blanc (`#quiz`) · Examen pratique (`#examen`) |
+| Révision | Calcul mental (`#calcul`) · Lexique (`#lexique`) · Fiches de révision (`#fiches`) · QCM et examen blanc (`#quiz`) · Examen pratique (`#examen`) |
 
 ## Modifier le site
 
-Les sources sont dans `source/` : `shell.html` (structure et styles), `core.js` et `core2.js` (moteur commun, instruments, avion 3D), puis un fichier par rubrique (`s_regl.js`, `s_met2.js`, `s_quiz.js`…).
+Les sources sont dans `source/` : `shell.html` (structure et styles), `core.js` et `core2.js` (moteur commun, instruments, avion 3D), puis un fichier par rubrique (`s_regl.js`, `s_met2.js`, `s_quiz.js`…). Le contenu des leçons est dans `cours1.js`, `cours2.js` et `cours3.js` (objet `COURS`, une entrée par ancre : objectifs, paragraphes, étapes guidées et piège) ; le plan et le moteur de la formation sont dans `cours.js`.
 Chaque simulateur est déclaré avec `reg({id, grp, tab, title, lead, ctl, stage, ret, foot, init, up, tick})`.
 
 Pour reconstruire `index.html` après une modification (Python 3 requis) :
@@ -84,7 +90,7 @@ python3 build.py three.min.js ../index.html
 Le premier argument est le chemin de `three.min.js` tel qu'il sera écrit dans la page (à côté de `index.html`) ; le second est le fichier produit.
 Sans argument, `build.py` écrit `index.html` dans `source/` avec three.js chargé depuis cdnjs.
 
-Les questions du QCM sont dans `s_quiz.js` (tableau `QB`) : chaque ligne contient la matière, la question, la bonne réponse en premier puis trois leurres, l'explication et l'ancre du simulateur à revoir. Les réponses sont mélangées à l'affichage.
+Les questions du QCM sont dans `s_quiz.js` et `s_quiz2.js` (tableau `QB`) : chaque ligne contient la matière, la question, la bonne réponse en premier puis trois leurres, l'explication et l'ancre du simulateur à revoir. Les réponses sont mélangées à l'affichage.
 
 ## Avertissements à garder visibles
 
@@ -92,6 +98,7 @@ Les questions du QCM sont dans `s_quiz.js` (tableau `QB`) : chaque ligne contien
 - Les valeurs réglementaires citées viennent du guide VFR Maroc (édition du 7 mars 2026) et des normes OACI ; elles peuvent changer : vérifie toujours la source officielle.
 - Les cartes, terrains, fréquences, indicatifs, messages METAR et performances d'avion présentés sont fictifs ou donnés à titre d'exemple.
 - Les QCM sont des questions d'entraînement rédigées pour ce recueil, pas les questions officielles de l'examen.
+- Les cartes TEMSI et de vent, les aérodromes, les pistes et les messages radio sont des exemples d'entraînement ; les produits météo réels et les valeurs propres au Maroc (altitude de transition, durées de validité, documents exigés) sont à vérifier auprès des sources officielles (AIP Maroc, DGAC, DGM).
 
 ## Licence
 
