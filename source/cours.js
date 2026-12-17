@@ -2,22 +2,22 @@
 const PLAN=[
  ['deb','Premiers pas','',0,[['Découvrir l\'avion',['parcours','avion','axes','tableau']]]],
  ['mdv','Principes du vol','mdv',10,[['Portance et traînée',['portance','polaire','trainees']],['Équilibre, puissance et virage',['forces','puissance','virage']],['Stabilité et commandes',['stabilite','trim','moteur']],['Les limites du domaine de vol',['decrochage','vrille','effetsol','sillage']]]],
- ['aero','Connaissance de l\'avion','aero',20,[['Cellule',['geometrie']],['Moteur et hélice',['moteur4t','carbu','helice']],['Circuits',['circuits']],['Instruments de pression',['pitot','anemo','altim','vario']],['Instruments gyroscopiques et compas',['gyro','gyroinst','compas']],['Instruments moteur',['instmot']]]],
+ ['aero','Connaissance de l\'avion','aero',20,[['Cellule',['geometrie','cellule']],['Moteur et hélice',['moteur4t','carbu','helice']],['Circuits',['circuits']],['Instruments de pression',['pitot','anemo','altim','vario']],['Instruments gyroscopiques et compas',['gyro','gyroinst','compas']],['Instruments moteur',['instmot']]]],
  ['perf','Performances et préparation du vol','perf',20,[['Masse et centrage',['centrage']],['Les vitesses',['vitesses']],['Décollage et atterrissage',['pistes','distances','abaque']],['Montée et plané',['montee']],['Carburant',['carburant']]]],
- ['met','Météorologie','met',20,[['Atmosphère, pression et vent',['altimetrie','isobares']],['Température, nuages et brouillards',['thermo','nuages','brouillard']],['Vents locaux',['brises']],['Fronts, perturbations et orages',['fronts','perturb','orage']],['Messages et cartes',['metar','temsi']]]],
+ ['met','Météorologie','met',20,[['Atmosphère, pression et vent',['altimetrie','isobares']],['Température, nuages et visibilité',['thermo','nuages','brouillard','visibilite']],['Masses d\'air et vents locaux',['climat','brises']],['Fronts, perturbations et orages',['fronts','perturb','orage']],['Dangers pour l\'avion léger',['givrage','turbulence']],['Messages et cartes',['metar','temsi']]]],
  ['nav','Navigation','nav',20,[['Cartes et caps',['carte','caps']],['Le vent',['triangle','travers']],['Navigation à l\'estime',['un60','lognav']],['Altimétrie en route',['transition']],['Radionavigation',['vor','adf']]]],
  ['regl','Réglementation','regl',20,[['Licence et documents',['documents']],['Espaces aériens et VMC',['espaces','vmc','zones']],['Règles de l\'air',['niveaux','hauteurs','priorites','jour']],['Plan de vol et services',['pdv','transpondeur','signaux','degradation']]]],
- ['fh','Performances humaines','fh',10,[['Les sens et leurs pièges',['vision','illusions','collision','oreille']],['Physiologie',['hypoxie']],['Psychologie',['decision']]]],
+ ['fh','Performances humaines','fh',10,[['Les sens et leurs pièges',['vision','illusions','collision','oreille']],['Physiologie',['hypoxie','sante']],['Psychologie',['decision']]]],
  ['proc','Procédures opérationnelles','proc',10,[['Au sol',['avitaillement','vac']],['En vol',['tdp','pannemot','pannes']]]],
- ['com','Communications','com',10,[['Radiotéléphonie',['vhf','phraseo','detresse']]]],
+ ['com','Communications','com',10,[['Radiotéléphonie',['alphabet','vhf','phraseo','detresse']]]],
  ['vol','Le vol en pratique','',0,[['Approche et atterrissage',['finale','arrondi','ventravers']],['Le test en vol',['examen']]]],
- ['rev','Révision finale','',0,[['Outils de révision',['calcul','fiches','lexique']],['Examen blanc',['quiz']]]]];
+ ['rev','Révision finale','',0,[['Outils de révision',['calcul','fiches','lexique']],['QCM et examens blancs',['bilan','quiz']]]]];
 const modIds=m=>m[4].flatMap(ch=>ch[1]);
 const LESSONS=PLAN.flatMap((m,mi)=>{let li=0;return m[4].flatMap((ch,ci)=>ch[1].map(id=>({id,mi,ci,li:li++,num:`${mi+1}.${li}`})))});
 const doneMap=()=>store._done||(store._done={});
 const simById=id=>SIMS.find(x=>x.id===id);
 const nextTodo=()=>{const d=doneMap(),l=LESSONS.find(x=>!d[x.id]&&simById(x.id));return l?l.id:'quiz'};
-const goQuiz=mat=>{const q=simById('quiz');if(!q)return;show('quiz');const c=q.c;if(!c)return;c.S.mat=mat;const ct=q.ctl.find(k=>k.k==='mat');if(ct&&ct.on)ct.on(c);c.update()};
+const goQuiz=mat=>{const q=simById('quiz');if(!q)return;show('quiz');const c=q.c;if(!c)return;c.S.mat=mat;if('md' in c.S)c.S.md='train';const ct=q.ctl.find(k=>k.k==='mat');if(ct&&ct.on)ct.on(c);c.update()};
 document.head.insertAdjacentHTML('beforeend',`<style>
 .crs{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);overflow:hidden}
 .crs>summary{cursor:pointer;padding:10px 14px;font-weight:700;color:var(--skyi);list-style:none;min-height:24px}
@@ -66,6 +66,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .rm-ch button:hover{border-color:var(--skyi)}.rm-ch button.d em{background:#2f9d5d;color:#fff}.rm-ch button.nx{border-color:#ff7a3d;box-shadow:0 0 0 2px color-mix(in srgb,#ff7a3d 30%,transparent)}
 .rm-q{margin-top:10px;min-height:36px;padding:0 12px;border:1px dashed var(--line2);border-radius:18px;background:transparent;font-weight:600;color:var(--skyi)}
 </style>`);
+document.head.insertAdjacentHTML('beforeend',`<style>.cplus,.cref{margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--card,#fff)}.cplus summary,.cref summary{cursor:pointer;font-weight:700}.cplus p{margin:8px 0 2px;line-height:1.55}.cref ul{margin:8px 0 4px 18px;font-size:14px}.cval{font-size:14px;margin:8px 0 2px;color:#8a4b00}</style>`);
 function coursHook(s,c){
   const C=COURS[s.id],pos=LESSONS.find(l=>l.id===s.id);if(!C||!pos)return;
   const M=PLAN[pos.mi],n=modIds(M).length,gi=LESSONS.indexOf(pos),nx=LESSONS.slice(gi+1).find(l=>simById(l.id)),nxs=nx&&simById(nx.id);
@@ -78,6 +79,8 @@ function coursHook(s,c){
     <p class="ch">L'essentiel</p>${C.c.map(p=>`<p>${p}</p>`).join('')}
     ${C.e.length?`<p class="ch">Manipule pas à pas</p><ol class="csteps">${C.e.map((e,i)=>`<li><button class="btn cgo" data-k="${i}">${e[0]}</button><span class="cobs" hidden>${e[2]||''}</span></li>`).join('')}</ol>`:''}
     ${C.p?`<div class="cpiege"><b>Piège d'examen</b> : ${C.p}</div>`:''}
+    ${C.x?`<details class="cplus"><summary>Pour aller plus loin · exemple chiffré</summary><p>${C.x}</p></details>`:''}
+    ${(()=>{const R=(C.r||[]).concat(REFS[M[0]]||[]);return R.length?`<details class="cref"><summary>Sources et références</summary><ul>${R.map(x=>`<li>${x}</li>`).join('')}</ul>${(AVAL[s.id]||[]).length?`<p class="cval"><b>À faire valider par un instructeur :</b> ${AVAL[s.id].join(' ; ')}</p>`:''}</details>`:''})()}
     ${qs.length?`<p class="ch">Vérifie que tu as compris</p>`+qs.map((q,qi)=>`<div class="cq"><p>${q[1]}</p>${mix(q[2],qi+s.id.length).map(o=>`<button class="cop" data-ok="${o===q[2][0]?1:0}">${o}</button>`).join('')}<p class="cex" hidden>${q[3]}</p></div>`).join(''):''}
     <div class="cnav"><button class="btn cdone"></button>${nxs?`<button class="btn cnext">Leçon suivante : ${nxs.tab} →</button>`:''}<button class="btn cplan">Plan de la formation</button></div></div>`;
   const lead=$('.lead',c.el);lead.after(box);
@@ -132,7 +135,7 @@ reg({id:'formation',grp:'deb',o:0,tab:'La formation',title:'Ta formation théori
   lead:'Douze modules, dans l\'ordre où un débutant apprend le mieux. Chaque leçon ouvre un simulateur avec son cours, des manipulations guidées et deux questions. Suis l\'arbre de gauche, ou le bouton « Suivante » en haut à droite.',
   ctl:[{t:'b',b:[['Continuer là où j\'en suis',c=>{show(nextTodo())}],['Remettre la progression à zéro',c=>{if(c.st.arm){store._done={};save();c.st.arm=false;navHook(simById('formation'))}else c.st.arm=true}]]}],
   stage:'<div class="full hst fplan" style="overflow:auto"></div>',
-  ret:['Méthode pour chaque leçon : lis l\'essentiel, fais les étapes « Manipule pas à pas », réponds aux deux questions, puis passe à la leçon suivante.','À la fin de chaque module, fais le QCM de la matière ; refais-le plus tard jusqu\'à dépasser nettement le seuil de réussite de l\'examen.','Relis les fiches de révision des modules déjà faits chaque semaine : c\'est la répétition espacée qui fixe les connaissances.','Les heures indiquées sont la durée réglementaire de cours théorique par matière (140 h au total). Ce site est un support interactif : il complète ton instructeur, il ne le remplace pas.','Ta progression est enregistrée dans ce navigateur, sur cet appareil.'],
+  ret:['Méthode pour chaque leçon : lis l\'essentiel, fais les étapes « Manipule pas à pas », réponds aux deux questions, puis passe à la leçon suivante.','À la fin de chaque module, fais le QCM de la matière ; refais-le plus tard jusqu\'à dépasser nettement le seuil de réussite de l\'examen.','Chaque jour, quelques minutes de « Révisions du jour » (module 12, QCM) suffisent : les questions ratées reviennent, celles qui sont sues s\'espacent.','Relis les fiches de révision des modules déjà faits chaque semaine : c\'est la répétition espacée qui fixe les connaissances.','Les heures indiquées sont la durée réglementaire de cours théorique par matière (140 h au total). Ce site est un support interactif : il complète ton instructeur, il ne le remplace pas.','Ta progression est enregistrée dans ce navigateur, sur cet appareil.'],
   foot:'Contenu pédagogique indépendant. Les références réglementaires marocaines (AIP, guide VFR, DGAC) font foi.',
   init(c){c.stage.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){show(b.dataset.go);return}const q=e.target.closest('[data-qz]');if(q)goQuiz(q.dataset.qz)})},
   up(c){const box=c.q('.fplan');if(!box)return;const d=doneMap(),av=LESSONS.filter(l=>simById(l.id)),nd=av.filter(l=>d[l.id]).length,nt=nextTodo(),ns=simById(nt),nl=LESSONS.find(l=>l.id===nt);

@@ -1,7 +1,7 @@
 /* ===== Météorologie : compléments ===== */
 { /* --- Décodeur METAR / TAF --- */
-const SAMPLES=[['METAR GMMN 141000Z 33012KT 9999 FEW030 19/11 Q1018 NOSIG','Beau temps à Casablanca'],['METAR GMME 140700Z 00000KT 0800 FG VV002 12/12 Q1021 BECMG 3000 BR','Brouillard matinal à Rabat'],['METAR GMMX 141400Z 05008KT CAVOK 24/03 Q1015 NOSIG','CAVOK à Marrakech'],['METAR GMTT 141100Z 09025G38KT 6000 -SHRA BKN015 SCT025TCU 17/14 Q1009 TEMPO 3000 SHRA','Chergui et averses à Tanger'],['METAR GMAD 141200Z 09015KT 3000 DU SCT040 31/05 Q1010','Poussière à Agadir'],['TAF GMMN 140500Z 1406/1506 33010KT 9999 FEW030 TEMPO 1406/1409 4000 BR BECMG 1412/1414 36015KT','Prévision (TAF) à Casablanca']];
-const WX={MI:'mince',BC:'en bancs',PR:'partiel',DR:'chasse basse',BL:'chasse haute',SH:'averses',TS:'orage',FZ:'se congelant',DZ:'bruine',RA:'pluie',SN:'neige',SG:'neige en grains',PL:'granules de glace',GR:'grêle',GS:'grésil',BR:'brume',FG:'brouillard',FU:'fumée',DU:'poussière',SA:'sable',HZ:'brume sèche',SQ:'grains',FC:'trombe',SS:'tempête de sable',DS:'tempête de poussière',VA:'cendres volcaniques',UP:'précipitation inconnue'};
+const SAMPLES=[['METAR GMMN 141000Z 33012KT 9999 FEW030 19/11 Q1018 NOSIG','Beau temps à Casablanca'],['METAR GMME 140700Z 00000KT 0800 FG VV002 12/12 Q1021 BECMG 3000 BR','Brouillard matinal à Rabat'],['METAR GMMX 141400Z 05008KT CAVOK 24/03 Q1015 NOSIG','CAVOK à Marrakech'],['METAR GMTT 141100Z 09025G38KT 6000 -SHRA BKN015 SCT025TCU 17/14 Q1009 TEMPO 3000 SHRA','Chergui et averses à Tanger'],['METAR GMAD 141200Z 09015KT 3000 DU SCT040 31/05 Q1010','Poussière à Agadir'],['METAR GMFF 141500Z 27014G26KT 8000 TSRA FEW025CB BKN030 22/17 Q1012','Orage à Fès'],['METAR GMMX 141300Z 36006KT 4000 HZ NSC 33/08 Q1012','Brume sèche à Marrakech'],['METAR GMML 141200Z 06030G40KT 1500 SA NSC 29/04 Q1008','Vent de sable à Laâyoune'],['METAR GMMN 140600Z 22008KT 4000 RA BKN008 OVC020 14/13 Q1004','Pluie et plafond bas à Casablanca'],['TAF GMMN 140500Z 1406/1506 33010KT 9999 FEW030 TEMPO 1406/1409 4000 BR BECMG 1412/1414 36015KT','Prévision (TAF) à Casablanca']];
+const WXC={MI:'mince',BC:'en bancs',PR:'partiel',DR:'chasse basse',BL:'chasse haute',SH:'averses',TS:'orage',FZ:'se congelant',DZ:'bruine',RA:'pluie',SN:'neige',SG:'neige en grains',PL:'granules de glace',GR:'grêle',GS:'grésil',BR:'brume',FG:'brouillard',FU:'fumée',DU:'poussière',SA:'sable',HZ:'brume sèche',SQ:'grains',FC:'trombe',SS:'tempête de sable',DS:'tempête de poussière',VA:'cendres volcaniques',UP:'précipitation inconnue'};
 const CL={FEW:'quelques nuages (1 à 2/8)',SCT:'épars (3 à 4/8)',BKN:'fragmentés (5 à 7/8)',OVC:'couvert (8/8)'};
 function dec(tok,i,all){let m;
   if(/^(METAR|SPECI|TAF)$/.test(tok))return [tok==='TAF'?'Prévision d\'aérodrome (TAF)':tok==='SPECI'?'Observation spéciale':'Observation régulière (METAR)','type'];
@@ -20,13 +20,29 @@ function dec(tok,i,all){let m;
   if(tok==='AUTO')return ['Message produit automatiquement, sans observateur','type'];
   if(tok==='COR')return ['Message corrigé','type'];
   if(tok==='AMD')return ['Prévision amendée (TAF modifié)','type'];
-  if(m=tok.match(/^RE([A-Z]{2,6})$/))return [`Temps récent (depuis le message précédent) : ${(m[1].match(/.{2}/g)||[]).map(p=>WX[p]||p).join(' ').toLowerCase()}`,'wx'];
+  if(m=tok.match(/^RE([A-Z]{2,6})$/))return [`Temps récent (depuis le message précédent) : ${(m[1].match(/.{2}/g)||[]).map(p=>WXC[p]||p).join(' ').toLowerCase()}`,'wx'];
   if(m=tok.match(/^T(X|N)(M?\d\d)\/(\d\d)(\d\d)Z$/))return [`Température ${m[1]==='X'?'maximale':'minimale'} prévue ${+m[2].replace('M','-')} °C, le ${+m[3]} à ${m[4]} h UTC`,'temp'];
   if(m=tok.match(/^R(\d\d[LRC]?)\/(\d{4})([UDN])?$/))return [`Portée visuelle de piste ${m[1]} : ${+m[2]} m${m[3]?{U:', en hausse',D:', en baisse',N:', sans changement'}[m[3]]:''}`,'vis'];
   if(tok==='NOSIG')return ['Pas de changement significatif prévu dans les 2 heures','trend'];
   if(/^(BECMG|TEMPO|FM\d+|PROB\d\d)$/.test(tok))return [{BECMG:'Devenant (changement progressif)',TEMPO:'Temporairement (fluctuations de moins d\'une heure chacune)'}[tok]||(tok.startsWith('FM')?'À partir de':`Probabilité ${tok.slice(4)} %`),'trend'];
-  if(m=tok.match(/^([+-]|VC)?([A-Z]{2})+$/)){const pre=tok.match(/^([+-]|VC)/),body=tok.replace(/^([+-]|VC)/,''),parts=body.match(/.{2}/g)||[];if(parts.every(p=>WX[p]))return [`${pre?{'+':'Fort(e) ','-':'Faible ','VC':'Au voisinage : '}[pre[1]]:''}${parts.map(p=>WX[p]).join(' de ')}`,'wx',{s:parts}]}
+  if(m=tok.match(/^([+-]|VC)?([A-Z]{2})+$/)){const pre=tok.match(/^([+-]|VC)/),body=tok.replace(/^([+-]|VC)/,''),parts=body.match(/.{2}/g)||[];if(parts.every(p=>WXC[p]))return [`${pre?{'+':'Fort(e) ','-':'Faible ','VC':'Au voisinage : '}[pre[1]]:''}${parts.map(p=>WXC[p]).join(' de ')}`,'wx',{s:parts}]}
   return ['Groupe non décodé ici','?']}
+
+function metarScene(c){const w=c.w,h=c.h*.6;if(!w||!h||!c.st.wxs)return;const {wind,v,clds,wx,ceil}=c.st.wxs,t=RM?0:(c.st.t||0),gy=h-34,has=k=>wx.includes(k),storm=has('TS')||(ceil!=null&&ceil<1000)||has('RA')&&ceil!=null,dusty=has('DU')||has('SA')||has('DS')||has('SS'),vis=v==null?10000:v;
+  const zmax=6000,Y=z=>gy-Math.min(z,zmax)/zmax*(gy-30);let o=WX.sky(w,gy+2,storm?'storm':'day');if(!storm&&!(ceil!=null&&ceil<5000))o+=WX.sun(w*.86,h*.16,14);
+  o+=`<g opacity="${n1(clamp(vis/8000,.08,1))}">${WX.atlas(-w*.05,w*.6,gy+1,h*.16,3,false)}${WX.atlas(w*.4,w*1.05,gy+1,h*.12,5,false)}</g>`+WX.ground(0,gy,w,h-gy,dusty?'desert':'grass')+WX.town(w*.08,gy,.9)+WX.runway(w*.3,w*.92,gy+2,6);
+  const sorted=[...clds].sort((a,b)=>b.z-a.z);for(const k of sorted){const y=Y(k.z);if(k.t==='VV'){o+=WX.fog(0,w,y,gy+2,.9,t);continue}if(k.x==='CB'){o+=WX.cb(w*.62,y,h*.04,w*.22)+WX.rain(w*.52,w*.7,y+4,gy,t,1.4,'rain',3);continue}
+    if(k.t==='OVC')o+=WX.band(-20,w+20,y,y-Math.max(16,h*.09),storm?2:1,3,.5);else if(k.t==='BKN'){for(let i=0;i<3;i++)o+=WX.band(w*(-.05+i*.36),w*(.27+i*.36),y,y-Math.max(14,h*.08),storm?2:1,5+i,.7)}
+    else{const n=k.t==='FEW'?2:4;for(let i=0;i<n;i++){const x=w*((i+.5)/n)+Math.sin(i*2.3)*w*.05,ht=k.x==='TCU'?Math.min(y-14,h*.35):Math.max(18,h*.09);o+=cloud(x,y-ht/2,k.x==='TCU'?Math.max(w*.12,ht*.85):w*.09,ht)}}
+    o+=WX.badge(w-8,y+16,`${k.t}${k.x||''} ${fr(k.z)} ft`,'#14202b','end',12)}
+  const pr=has('SH')||has('RA')||has('DZ')||has('SN'),cb=ceil!=null?Y(ceil):Y(4000);if(pr&&!clds.some(k=>k.x==='CB'))o+=WX.rain(0,w,cb,gy,t,has('DZ')?.8:1.2,has('SN')?'snow':has('DZ')?'drizzle':'rain',has('DZ')?1:3);
+  if(has('FG')||has('BR'))o+=WX.fog(0,w,gy-h*(has('FG')?.4:.2),gy+2,has('FG')?.95:.55,t);if(has('HZ'))o+=`<rect width="${n1(w)}" height="${n1(gy)}" fill="#d9b98a" opacity=".35"/>`;if(dusty)o+=WX.dust(0,w,h*.15,gy,has('SA')||has('DS')||has('SS')?.85:.55,t);
+  if(has('TS')&&(t%3.2)<.15)o+=`<rect width="${n1(w)}" height="${n1(h)}" fill="#fff" opacity=".18"/>`;
+  if(vis<5000)o+=`<rect width="${n1(w)}" height="${n1(gy)}" fill="${dusty||has('HZ')?'#d2b48a':'#e6eaee'}" opacity="${n1(clamp((1-vis/5000)*.6,0,.6))}"/>`;
+  const sx=w*.27,f=wind?wind.f:0,inf=clamp(f/15,.15,1),dir=wind&&wind.d!=null?(Math.sin(wind.d*DEG)>0?-1:1):1;o+=`<path d="M${n1(sx)} ${n1(gy)}v-34" stroke="#59636d" stroke-width="2.5"/><path d="M${n1(sx)} ${n1(gy-34)}l${n1(26*dir*inf)} ${n1(3+(1-inf)*14)}v6l${n1(-26*dir*inf)} ${n1(-1)}z" fill="#ff7a1a" stroke="#c2410c" stroke-width=".8"/>`;
+  if(wind&&wind.f){const x=46,y=50,a=wind.d??0;o+=C(x,y,28,'fill="#fff" opacity=".9"')+T(x,y-16,'N','text-anchor="middle" font-size="10" fill="#5a6b7c"')+arr(...pol(x,y,24,a),...pol(x,y,-18,a),'#d63a2f',3,9)+WX.badge(x,y+46,`${wind.d==null?'VRB':String(wind.d).padStart(3,'0')}° ${wind.f} kt${wind.g?' G'+wind.g:''}`,'#14202b','middle',12)}
+  const vfr=(v==null||v>=5000)&&(ceil==null||ceil>=1500);o+=WX.badge(w/2,26,vfr?'VMC en CTR : vol VFR possible':'Sous 5 km ou 1 500 ft : VFR spécial nécessaire en CTR',vfr?'#14532d':'#b45309','middle',14)+WX.badge(w/2,52,`visibilité ${vis>=10000?'10 km ou plus':vis>=1000?fr(vis/1000,1)+' km':fr(vis)+' m'}`,'#14202b','middle',12);
+  const svg=c.q('svg');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=o}
 reg({id:'metar',grp:'meteo',tab:'Décodeur METAR et TAF',title:'Décodeur METAR et TAF',
   lead:'Choisis un exemple ou colle un vrai message : chaque groupe est traduit, et le ciel correspondant se dessine. Clique sur un groupe pour le mettre en évidence.',
   ctl:[{k:'ex',t:'s',l:'Exemple (fictif)',v:'0',o:SAMPLES.map((s,i)=>[String(i),s[1]]),on:c=>{c.st.txt=SAMPLES[+c.S.ex][0];c.st.sel=-1;const ta=c.q('textarea');if(ta)ta.value=c.st.txt}}],
@@ -35,22 +51,16 @@ reg({id:'metar',grp:'meteo',tab:'Décodeur METAR et TAF',title:'Décodeur METAR 
   foot:'Exemples fictifs construits pour l\'exercice. Pour un vol, consulte les messages officiels du service météorologique.',
   init(c){c.st.txt=SAMPLES[+c.S.ex][0];c.st.sel=-1;const ta=c.q('textarea');ta.value=c.st.txt;ta.addEventListener('input',()=>{c.st.txt=ta.value.toUpperCase();c.st.sel=-1;this.up(c)});
     c.q('.metar').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){c.st.sel=+b.dataset.t;this.up(c)}})},
-  up(c){const w=c.w,h=c.h*.6;if(!w||!h)return;const toks=c.st.txt.trim().split(/\s+/).filter(Boolean),D=toks.map((t,i)=>dec(t,i,toks));let cut=toks.findIndex(t=>/^(BECMG|TEMPO|FM\d+|PROB\d\d)$/.test(t));if(cut<0)cut=toks.length;
+  up(c){const w=c.w,h=c.h*.6;if(!w||!h)return;c.st.t=c.st.t||0;const toks=c.st.txt.trim().split(/\s+/).filter(Boolean),D=toks.map((t,i)=>dec(t,i,toks));let cut=toks.findIndex(t=>/^(BECMG|TEMPO|FM\d+|PROB\d\d)$/.test(t));if(cut<0)cut=toks.length;
     const obs=D.slice(0,cut),get=k=>obs.filter(d=>d[1]===k&&d[2]).map(d=>d[2]),wind=get('wind')[0],vis=get('vis')[0],clds=get('cld'),tmp=get('temp')[0],wx=get('wx').flatMap(x=>x.s);
-    c.q('.metar').innerHTML=toks.map((t,i)=>`<span class="tok${i===c.st.sel?' on':''}" data-t="${i}">${esc(t)}</span>`).join(' ');
+    const tk=toks.map((t,i)=>`<span class="tok${i===c.st.sel?' on':''}" data-t="${i}">${esc(t)}</span>`).join(' ');if(c.st.tk!==tk){c.q('.metar').innerHTML=tk;c.st.tk=tk}
     const ceil=clds.filter(x=>x.t==='BKN'||x.t==='OVC'||x.t==='VV').map(x=>x.z).sort((a,b)=>a-b)[0],v=vis?vis.v:null;
-    let o=`<defs><linearGradient id="msk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${wx.includes('TS')||ceil<1500?'#7d8fa3':'#5d97d3'}"/><stop offset="1" stop-color="#cfe2f1"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#msk)"/><rect y="${n1(h-40)}" width="${w}" height="40" fill="${wx.includes('DU')||wx.includes('SA')?'#c8a86b':'#8ea86c'}"/>`;
-    const Y=z=>h-40-Math.min(z,6000)/6000*(h-70);
-    for(const k of clds){const n={FEW:2,SCT:4,BKN:6,OVC:10,VV:10}[k.t]||2;for(let i=0;i<n;i++)o+=cloud((i+.5)*w/n,Y(k.z),w/n*({FEW:.45,SCT:.7,BKN:1}[k.t]||1.15),k.x==='CB'||k.x==='TCU'?60:24,k.t==='VV'?'#d9dde1':'#fff','#9fb0c0');o+=T(w-8,Y(k.z)+5,`${k.t} ${fr(k.z)} ft`,'text-anchor="end" font-weight="700" class="halo"')}
-    if(v!=null&&v<5000)o+=`<rect width="${w}" height="${h}" fill="#e6eaee" opacity="${n1(clamp(1-v/5000,0,.85))}"/>`;
-    if(wx.includes('RA')||wx.includes('DZ'))for(let i=0;i<40;i++){const x=(i*97)%w,y=((i*53)%(h-60))+20;o+=L(x,y,x-4,y+12,'stroke="#2a7fd6" stroke-width="1.5" opacity=".7"')}
-    if(wind&&wind.f){const x=60,y=h-80,a=wind.d??0;o+=C(x,y,26,'fill="var(--bg)" opacity=".85"')+arr(...pol(x,y,24,a),...pol(x,y,-18,a),'#d63a2f',3,9)+T(x,y+42,`${wind.d==null?'VRB':String(wind.d).padStart(3,'0')}° ${wind.f} kt${wind.g?' G'+wind.g:''}`,'text-anchor="middle" font-weight="700" class="halo"')}
-    const vfr=(v==null||v>=5000)&&(ceil==null||ceil>=1500);o+=T(w/2,26,vfr?'VMC en CTR : vol VFR possible':'Sous 5 km ou 1 500 ft : VFR spécial nécessaire en CTR','text-anchor="middle" font-weight="700" font-size="17" class="halo"');
-    const svg=c.q('svg');svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.innerHTML=`<g style="--ink:#14202b;--stage:#f4f8fb;--mut:#4b5966;--line:#c9d3dc" fill="#14202b">${o}</g>`;
+    c.st.wxs={wind,v,clds,wx,ceil};metarScene(c);const vfr=(v==null||v>=5000)&&(ceil==null||ceil>=1500);
     const sel=c.st.sel>=0&&D[c.st.sel];c.note(sel?`<b>${esc(toks[c.st.sel])}</b> · ${D[c.st.sel][0]}`:vfr?'Conditions compatibles avec le vol VFR (à confirmer avec le TAF et la route).':'Conditions marginales ou IMC pour le VFR.',sel?'':vfr?'ok':'warn');
     c.figs([['Visibilité',v==null?'—':v>=10000?'≥ 10':fr(v/1000,1),'km'],['Plafond',ceil==null?'aucun':fr(ceil),ceil==null?'':'ft',1],['Écart T − Td',tmp?fr(tmp.t-tmp.td):'—','°C']]);
     c.extra(`<table><tbody>${toks.map((t,i)=>`<tr${i===c.st.sel?' class="cur"':''}><td>${esc(t)}</td><td style="text-align:left">${D[i][0]}</td></tr>`).join('')}</tbody></table>`);
-    c.fx([['Base des nuages convectifs','≈ 400 ft × (T − Td)',tmp?`400 × ${tmp.t-tmp.td} ≈ ${fr(400*(tmp.t-tmp.td))} ft`:'—'],['Risque de brouillard','écart T − Td faible (≤ 2 °C), vent faible, nuit claire',tmp&&tmp.t-tmp.td<=2?'<b>écart faible : brouillard possible</b>':'—']])}
+    c.fx([['Base des nuages convectifs','≈ 400 ft × (T − Td)',tmp?`400 × ${tmp.t-tmp.td} ≈ ${fr(400*(tmp.t-tmp.td))} ft`:'—'],['Risque de brouillard','écart T − Td faible (≤ 2 °C), vent faible, nuit claire',tmp&&tmp.t-tmp.td<=2?'<b>écart faible : brouillard possible</b>':'—']])},
+  tick(c,dt){if(RM||!c.st.wxs)return;c.st.t=(c.st.t||0)+dt;c.st.acc=(c.st.acc||0)+dt;if(c.st.acc<1/30)return;c.st.acc=0;metarScene(c)}
 });
 }
 
@@ -60,7 +70,7 @@ function pfield(x,y,g){let p=1013;for(const [sx,sy,s,a] of SYS)p+=s*g*14*Math.ex
 function contours(F,nx,ny,lev){const segs=[];for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const v=[F[i][j],F[i+1][j],F[i+1][j+1],F[i][j+1]],P=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],pts=[];
   for(let k=0;k<4;k++){const a=v[k],b=v[(k+1)%4];if((a<lev)!==(b<lev)){const t=(lev-a)/(b-a),p1=P[k],p2=P[(k+1)%4];pts.push([p1[0]+(p2[0]-p1[0])*t,p1[1]+(p2[1]-p1[1])*t])}}
   if(pts.length===2)segs.push(pts);else if(pts.length===4){segs.push([pts[0],pts[1]]);segs.push([pts[2],pts[3]])}}return segs}
-reg({id:'isobares',grp:'meteo',tab:'Pression et vent',title:'Isobares, anticyclone, dépression et vent',
+0&&reg({id:'isobares',grp:'meteo',tab:'Pression et vent',title:'Isobares, anticyclone, dépression et vent',
   lead:'Dans l\'hémisphère nord, le vent tourne dans le sens des aiguilles d\'une montre autour d\'un anticyclone, en sens inverse autour d\'une dépression. Près du sol, le frottement le fait converger vers la dépression.',
   ctl:[{k:'lv',t:'s',l:'Niveau',v:'sol',o:[['sol','Près du sol (frottement)'],['alt','En altitude (vent géostrophique)']]},{k:'g',l:'Creusement des systèmes',min:.4,max:1.6,st:.1,v:1,d:1,f:v=>v<.8?'faible':v<1.2?'moyen':'fort'}],
   stage:'<svg class="full"></svg>',
@@ -79,7 +89,7 @@ reg({id:'isobares',grp:'meteo',tab:'Pression et vent',title:'Isobares, anticyclo
 
 { /* --- Fronts et masses d'air --- */
 const FR={froid:['Front froid','L\'air froid, plus dense, soulève brutalement l\'air chaud : nuages à fort développement (cumulonimbus), averses, orages, rafales. Derrière : ciel de traîne, bonne visibilité.'],chaud:['Front chaud','L\'air chaud glisse lentement sur l\'air froid : nuages en couches, de haut en bas (Ci, Cs, As, Ns), pluie continue, plafonds bas, visibilité réduite.'],occ:['Occlusion','Le front froid rattrape le front chaud : l\'air chaud est rejeté en altitude, le temps combine les deux.']};
-reg({id:'fronts',grp:'meteo',tab:'Fronts',title:'Fronts et masses d\'air',
+0&&reg({id:'fronts',grp:'meteo',tab:'Fronts',title:'Fronts et masses d\'air',
   lead:'Coupe verticale d\'un front qui passe sur un aérodrome. Fais avancer le temps : regarde le ciel, la pression, le vent et la température changer au passage.',
   ctl:[{k:'f',t:'s',l:'Type de front',v:'froid',o:Object.entries(FR).map(([k,v])=>[k,v[0]])},{k:'x',l:'Position du front par rapport à l\'aérodrome',min:-100,max:100,v:-30,f:v=>v<0?`à ${-v*5} km`:v>0?`passé depuis ${v*5} km`:'au-dessus'}],
   stage:'<svg class="full"></svg>',
@@ -101,7 +111,7 @@ reg({id:'fronts',grp:'meteo',tab:'Fronts',title:'Fronts et masses d\'air',
 
 { /* --- Brises et vents locaux --- */
 const BR={mer:['Brise de mer (jour)','Le jour, la terre chauffe plus vite que la mer : l\'air monte sur la terre et la brise souffle de la mer vers la terre au sol.'],terre:['Brise de terre (nuit)','La nuit, la terre refroidit plus vite : la brise s\'inverse et souffle de la terre vers la mer, plus faiblement.'],pente:['Vents de pente','Le jour, l\'air chauffé monte le long des pentes (vent anabatique) ; la nuit, l\'air refroidi descend vers les vallées (vent catabatique).'],chergui:['Chergui','Vent chaud et très sec venant du Sahara (secteur est à sud-est) : températures élevées, brume sèche ou de sable, visibilité réduite, performances dégradées.']};
-reg({id:'brises',grp:'meteo',tab:'Brises et vents locaux',title:'Brises, vents de pente et chergui',
+0&&reg({id:'brises',grp:'meteo',tab:'Brises et vents locaux',title:'Brises, vents de pente et chergui',
   lead:'Des vents locaux créés par les différences de température entre la terre, la mer et les reliefs. Choisis une situation et regarde la circulation de l\'air.',
   ctl:[{k:'b',t:'s',l:'Situation',v:'mer',o:Object.entries(BR).map(([k,v])=>[k,v[0]])},playCtl()],
   stage:'<svg class="full"></svg>',
@@ -122,7 +132,7 @@ reg({id:'brises',grp:'meteo',tab:'Brises et vents locaux',title:'Brises, vents d
 }
 
 { /* --- Brouillards --- */
-reg({id:'brouillard',grp:'meteo',tab:'Brouillards',title:'Brouillard de rayonnement et d\'advection',
+0&&reg({id:'brouillard',grp:'meteo',tab:'Brouillards',title:'Brouillard de rayonnement et d\'advection',
   lead:'Le brouillard se forme quand l\'air se refroidit jusqu\'à son point de rosée. Fais avancer la nuit : la température baisse ; si elle rejoint le point de rosée, le brouillard apparaît.',
   ctl:[{k:'ty',t:'s',l:'Type',v:'ray',o:[['ray','Rayonnement (nuit claire, terre)'],['adv','Advection (air humide sur mer froide)']]},{k:'hr',l:'Heure locale',min:18,max:34,st:.5,v:28,f:v=>{const x=v%24;return `${String(Math.floor(x)).padStart(2,'0')}:${x%1?'30':'00'}`}},{k:'ciel',t:'s',l:'Ciel',v:'clair',o:[['clair','Clair'],['couv','Couvert']],when:S=>S.ty==='ray'},{k:'vt',l:'Vent',min:0,max:20,v:3,u:'kt',when:S=>S.ty==='ray'},{k:'sp',l:'Écart T − Td au coucher du soleil',min:2,max:14,v:6,u:'°C'}],
   stage:'<svg class="full"></svg>',
@@ -140,7 +150,7 @@ reg({id:'brouillard',grp:'meteo',tab:'Brouillards',title:'Brouillard de rayonnem
 }
 
 { /* --- Orages et microrafales --- */
-reg({id:'orage',grp:'meteo',tab:'Orages',title:'Le cumulonimbus et la microrafale',
+0&&reg({id:'orage',grp:'meteo',tab:'Orages',title:'Le cumulonimbus et la microrafale',
   lead:'Un orage naît, mûrit et meurt en moins d\'une heure. Fais avancer son cycle, puis regarde ce qu\'une microrafale fait à un avion en approche.',
   ctl:[{k:'m',t:'s',l:'Sujet',v:'cycle',o:[['cycle','Cycle de vie du cumulonimbus'],['micro','Microrafale en approche']]},{k:'t',l:'Temps',min:0,max:60,v:25,u:'min',when:S=>S.m==='cycle'},{k:'x',l:'Position de l\'avion sur la finale',min:0,max:100,v:40,u:'%',when:S=>S.m==='micro'}],
   stage:'<svg class="full"></svg>',

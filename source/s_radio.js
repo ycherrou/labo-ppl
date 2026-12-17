@@ -1,5 +1,5 @@
 /* ===== Communications ===== */
-const ALPHA={A:'Alpha',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliett',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu',0:'Zéro',1:'Un',2:'Deux',3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf'};
+const ALPHA={A:'Alfa',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliett',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu',0:'Zéro',1:'Un',2:'Deux',3:'Trois',4:'Quatre',5:'Cinq',6:'Six',7:'Sept',8:'Huit',9:'Neuf'};
 const spell=s=>[...s.replace(/[^A-Z0-9]/gi,'').toUpperCase()].map(ch=>ALPHA[ch]||ch).join(' ');
 
 { /* --- Phraséologie d'un tour de piste --- */
@@ -8,19 +8,21 @@ const DLG=cs=>[[0,'pi',`Exemple Sol, ${cs}, bonjour, Cessna 172 au parking de l'
   [2,'pi',`${cs}, vent arrière piste 27.`,'report de position'],[2,'at',`${cs}, rappelez en finale, numéro 2 derrière un Piper en étape de base.`,'information de trafic'],[2,'pi',`Rappellerons en finale, numéro 2, trafic en vue, ${cs}.`,'collationnement et confirmation du trafic'],
   [3,'pi',`${cs}, finale piste 27.`,'report en finale'],[3,'at',`${cs}, autorisé atterrissage piste 27, vent 260 degrés 10 nœuds.`,'autorisation d\'atterrissage'],[3,'pi',`Autorisés atterrissage piste 27, ${cs}.`,'collationnement'],
   [4,'at',`${cs}, dégagez par Bravo, contactez le Sol.`,'après l\'atterrissage'],[4,'pi',`Dégageons par Bravo, contactons le Sol, ${cs}.`,'collationnement']];
+const DLG_EN=cs=>[`Exemple Ground, ${cs}, good morning, Cessna 172 at the flying club apron, with information Alfa, request taxi for local circuits.`,`${cs}, Exemple Ground, taxi to holding point runway 27 via Alfa, QNH 1018.`,`Taxi to holding point runway 27 via Alfa, QNH 1018, ${cs}.`,`Exemple Tower, ${cs}, holding point runway 27, ready for departure.`,`${cs}, line up and take off runway 27, wind 270 degrees 8 knots.`,`Line up and take off runway 27, ${cs}.`,`${cs}, downwind runway 27.`,`${cs}, report final, number 2 behind a Piper on base leg.`,`Will report final, number 2, traffic in sight, ${cs}.`,`${cs}, final runway 27.`,`${cs}, cleared to land runway 27, wind 260 degrees 10 knots.`,`Cleared to land runway 27, ${cs}.`,`${cs}, vacate via Bravo, contact Ground.`,`Vacate via Bravo, contact Ground, ${cs}.`];
+const sayCs=cs=>spell(cs.replace(/^CN-?/i,'CN'));
 const POS=['Au parking','Au point d\'arrêt','En vent arrière','En finale','Piste dégagée'];
 reg({id:'phraseo',grp:'radio',tab:'Phraséologie',title:'Phraséologie : un tour de piste à la radio',
   lead:'Un échange complet sur un aérodrome contrôlé imaginaire. Tape ton indicatif, puis avance message par message : chaque ligne indique ce qu\'elle contient et pourquoi.',
-  ctl:[{k:'n',l:'Message',min:1,max:14,v:3,f:v=>`${v} / 14`},{t:'b',b:[['Précédent',c=>{c.S.n=Math.max(1,c.S.n-1)}],['Suivant',c=>{c.S.n=Math.min(14,c.S.n+1)}]]}],
+  ctl:[{k:'n',l:'Message',min:1,max:14,v:3,f:v=>`${v} / 14`},{t:'b',b:[['Précédent',c=>{c.S.n=Math.max(1,c.S.n-1)}],['Suivant',c=>{c.S.n=Math.min(14,c.S.n+1)}],['Écouter le message',c=>{const cs=(c.q('.cs').value||'CN-ABC').toUpperCase().slice(0,8),i=c.S.n-1;if(c.S.lg==='en')SAY(DLG_EN(sayCs(cs))[i],'en-GB',.9);else SAY(DLG(sayCs(cs))[i][2],'fr-FR',.95)}]]},{k:'lg',t:'s',l:'Langue',v:'fr',o:[['fr','Français'],['en','Anglais']]}],
   stage:'<div class="full hst"><label class="row" style="max-width:420px;margin:0 auto 12px"><span>Ton indicatif (immatriculation)</span><input type="text" class="cs in" style="grid-column:1/-1;height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)" value="CN-ABC" maxlength="8"></label><p class="sp metar" style="max-width:760px;margin:0 auto 14px;font-size:16px"></p><div class="dlg"></div></div>',
   ret:['Structure d\'un message : à qui (station appelée), qui (indicatif), où (position), quoi (demande ou report).','On collationne toujours les autorisations et instructions : piste, cheminement, QNH, altitude ou niveau, cap, code transpondeur.','Indicatif abrégé : première lettre de l\'immatriculation et au moins les deux dernières, seulement après que le contrôleur l\'a utilisé.','Les chiffres et lettres s\'épellent avec l\'alphabet OACI ; au Maroc, les échanges se font en français ou en anglais.'],
   foot:'Aérodrome, fréquences et trafic imaginaires.',
   init(c){const inp=c.q('.cs');inp.addEventListener('input',()=>c.update())},
   up(c){const cs=(c.q('.cs').value||'CN-ABC').toUpperCase().slice(0,8),D=DLG(esc(cs)),n=c.S.n,ab=cs.replace(/[^A-Z0-9]/g,''),abr=ab.length>3?ab[0]+'-'+ab.slice(-2):ab;
     c.q('.sp').innerHTML=`${esc(cs)} se prononce : <b>${spell(cs)}</b><br><span class="tk">Indicatif abrégé possible : ${esc(abr)} (${spell(abr)})</span>`;
-    c.q('.dlg').innerHTML=D.map((d,i)=>`<p class="${d[1]}${i>=n?' off':''}"><small>${d[1]==='pi'?'Pilote':'Contrôleur'} · ${POS[d[0]]}</small>${d[2]}${i===n-1?`<small style="color:var(--hi);margin-top:4px">${d[3]}</small>`:''}</p>`).join('');
+    const EN=DLG_EN(esc(cs));c.q('.dlg').innerHTML=D.map((d,i)=>`<p class="${d[1]}${i>=n?' off':''}"><small>${d[1]==='pi'?'Pilote':'Contrôleur'} · ${POS[d[0]]}</small>${c.S.lg==='en'?EN[i]:d[2]}${i===n-1?`<small style="color:var(--hi);margin-top:4px">${d[3]}${c.S.lg==='en'?' · en français : '+d[2]:''}</small>`:''}</p>`).join('');
     const cur=D[n-1];c.note(`<b>${cur[1]==='pi'?'Pilote':'Contrôleur'}</b> · ${cur[3]}.`,'');c.figs([['Position',POS[cur[0]],'']]);
-    c.extra(`<h3 class="sub" style="margin-top:0">Alphabet OACI</h3><p style="columns:2;font-size:15px;margin:6px 0">${Object.entries(ALPHA).filter(([k])=>isNaN(k)).map(([k,v])=>`<b>${k}</b> ${v}`).join('<br>')}</p>`);c.fx([])}
+    c.extra(`${canSay()?'':'<p class="nosay">Synthèse vocale indisponible dans ce navigateur.</p>'}<h3 class="sub" style="margin-top:0">Alphabet OACI</h3><p style="columns:2;font-size:15px;margin:6px 0">${Object.entries(ALPHA).filter(([k])=>isNaN(k)).map(([k,v])=>`<b>${k}</b> ${v}`).join('<br>')}</p>`);c.fx([])}
 });
 }
 

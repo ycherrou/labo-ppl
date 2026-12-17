@@ -22,7 +22,7 @@ const GEN=[['Ci','Cirrus','sup','filaments blancs et soyeux, faits de cristaux d
   ['Cu','Cumulus','dev','nuages en chou-fleur à base plate, bien séparés','averses s\'ils grossissent','turbulence sous la base et dans le nuage'],
   ['Cb','Cumulonimbus','dev','tour immense coiffée d\'une enclume, du bas jusqu\'au sommet de la troposphère','averses violentes, grêle','orage : turbulence extrême, givrage, foudre, cisaillement de vent. On le contourne largement']];
 const ET={sup:'étage supérieur',moy:'étage moyen',inf:'étage inférieur',dev:'développement vertical'};
-reg({id:'nuages',grp:'meteo',o:5,tab:'Les nuages',title:'Les nuages : dix genres, trois étages',
+0&&reg({id:'nuages',grp:'meteo',o:5,tab:'Les nuages',title:'Les nuages : dix genres, trois étages',
   lead:'Un nuage naît quand de l\'air humide se refroidit jusqu\'à saturation. Sa forme dit comment : en couche (air stable, refroidi doucement) ou en tour (air instable, qui monte tout seul). Sa hauteur donne son étage.',
   ctl:[{k:'m',t:'s',l:'Thème',v:'gen',o:[['gen','Les dix genres'],['form','Comment se forment les nuages']]},{k:'g',t:'s',l:'Genre',v:'Cu',o:GEN.map(g=>[g[0],`${g[1]} (${g[0]})`]),when:S=>S.m==='gen'},
     {t:'b',b:[['Genre suivant',c=>{const i=GEN.findIndex(g=>g[0]===c.S.g);c.S.g=GEN[(i+1)%GEN.length][0];c.sync()}]],when:S=>S.m==='gen'}],
@@ -65,7 +65,7 @@ const ZN=[['avant','Avant la perturbation','beau temps, quelques cirrus','normal
   ['chaud','Secteur chaud','stratus, bruine, brumes','stable','sud-ouest','douce et humide','médiocre'],
   ['ff','Front froid : cumulonimbus','averses violentes, grains, orages possibles','minimale puis remonte brusquement','rafales, tourne au nord-ouest','chute brutalement','très variable'],
   ['traine','Traîne','cumulus et averses isolées, éclaircies','en hausse','nord-ouest, frais','froide','excellente hors averses']];
-reg({id:'perturb',grp:'meteo',o:45,tab:'La perturbation',title:'Une perturbation passe sur l\'aérodrome',
+0&&reg({id:'perturb',grp:'meteo',o:45,tab:'La perturbation',title:'Une perturbation passe sur l\'aérodrome',
   lead:'Une dépression des latitudes moyennes entraîne un front chaud puis un front froid. En la faisant défiler au-dessus de l\'aérodrome, on retrouve toujours la même succession de ciels.',
   ctl:[{k:'t',l:'Temps écoulé',min:0,max:100,v:20,f:v=>`${fr(v*.72)} h`},playCtl()],
   stage:'<svg class="full"></svg>',

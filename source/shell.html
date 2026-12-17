@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Labo PPL</title>
-<meta name="claude:search" content="Formation théorique complète au brevet de pilote privé (PPL) au Maroc : 91 leçons guidées en 11 modules qui suivent les matières de l'examen, chacune avec un simulateur animé en 2D ou en 3D, un cours, des manipulations pas à pas, un piège d'examen et des questions. Mécanique du vol, avion et instruments, performances, météo (nuages, TEMSI, METAR), navigation, réglementation, facteurs humains, procédures et radio, avec calcul mental, lexique, fiches imprimables, QCM corrigés et examen blanc. La progression est enregistrée.">
-<meta name="description" content="Labo PPL : formation interactive et gratuite à la théorie du PPL au Maroc. 91 leçons guidées avec simulateurs animés, cours, exercices, lexique, fiches de révision, QCM et examen blanc.">
+<meta name="claude:search" content="Formation théorique complète au brevet de pilote privé (PPL) au Maroc : 99 leçons guidées en 12 modules qui suivent les matières de l'examen, chacune avec un simulateur animé en 2D ou en 3D, un cours, des manipulations pas à pas, un piège d'examen et des questions. Mécanique du vol, avion et instruments, performances, météo (nuages, fronts, givrage, turbulence, climat du Maroc, METAR), navigation, réglementation, facteurs humains, procédures et radio, avec calcul mental, lexique, fiches imprimables, plus de 600 QCM corrigés avec révisions espacées, épreuves chronométrées et tableau de bord. La progression est enregistrée et exportable.">
+<meta name="description" content="Labo PPL : formation interactive et gratuite à la théorie du PPL au Maroc. 99 leçons guidées avec simulateurs animés, cours, exercices, lexique, fiches de révision, plus de 600 QCM et examens blancs.">
 <meta name="theme-color" content="#1f5fa8">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Labo PPL : recueil animé pour préparer la PPL au Maroc">
-<meta property="og:description" content="91 leçons guidées et 92 simulateurs interactifs pour la théorie du PPL, du premier jour à l'examen.">
+<meta property="og:description" content="99 leçons guidées et simulateurs interactifs, plus de 600 QCM, pour la théorie du PPL, du premier jour à l'examen.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f5fa8'/%3E%3Cpath d='M32 8l4 14 20 10v5l-20-4-1 13 7 6v4l-10-3-10 3v-4l7-6-1-13-20 4v-5l20-10z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,6 +50,16 @@ button{cursor:pointer}
 <linearGradient id="g-cv0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f2f6f9"/><stop offset=".85" stop-color="#d3dce5"/><stop offset="1" stop-color="#b6c3cf"/></linearGradient>
 <linearGradient id="g-cv1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f4f6"/><stop offset=".55" stop-color="#cdd4db"/><stop offset="1" stop-color="#8f9ba7"/></linearGradient>
 <linearGradient id="g-cv2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6b0ba"/><stop offset=".5" stop-color="#76828e"/><stop offset="1" stop-color="#4a5560"/></linearGradient>
+<linearGradient id="g-night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1630"/><stop offset=".7" stop-color="#1d2f55"/><stop offset="1" stop-color="#3b4b70"/></linearGradient>
+<linearGradient id="g-storm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5a6c"/><stop offset=".6" stop-color="#7d8b99"/><stop offset="1" stop-color="#b3bcc4"/></linearGradient>
+<linearGradient id="g-fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f5" stop-opacity="0"/><stop offset=".35" stop-color="#eef2f5" stop-opacity=".75"/><stop offset="1" stop-color="#f4f6f8" stop-opacity=".95"/></linearGradient>
+<linearGradient id="g-dust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8b67a" stop-opacity="0"/><stop offset=".5" stop-color="#cfa766" stop-opacity=".55"/><stop offset="1" stop-color="#b98a4b" stop-opacity=".85"/></linearGradient>
+<linearGradient id="g-warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb37a" stop-opacity=".1"/><stop offset="1" stop-color="#ff8a4c" stop-opacity=".28"/></linearGradient>
+<linearGradient id="g-cold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa8ff" stop-opacity=".12"/><stop offset="1" stop-color="#3f7fe0" stop-opacity=".32"/></linearGradient>
+<linearGradient id="g-desert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3c48c"/><stop offset=".5" stop-color="#cfa66a"/><stop offset="1" stop-color="#a97f48"/></linearGradient>
+<linearGradient id="g-far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb1c6"/><stop offset="1" stop-color="#b9c6d3"/></linearGradient>
+<linearGradient id="g-mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d8f7e"/><stop offset="1" stop-color="#7d8a6a"/></linearGradient>
+<linearGradient id="g-snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dce7f2"/></linearGradient>
 <radialGradient id="g-puff" cx=".4" cy=".32" r=".72"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#f4f7fa"/><stop offset="1" stop-color="#cfd9e3"/></radialGradient>
 <radialGradient id="g-puffg" cx=".4" cy=".32" r=".72"><stop offset="0" stop-color="#eef1f4"/><stop offset=".6" stop-color="#c3ccd5"/><stop offset="1" stop-color="#93a0ad"/></radialGradient>
 <radialGradient id="g-puffd" cx=".4" cy=".32" r=".72"><stop offset="0" stop-color="#9aa5b0"/><stop offset=".6" stop-color="#6c7884"/><stop offset="1" stop-color="#46515c"/></radialGradient>

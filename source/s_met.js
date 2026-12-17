@@ -1,6 +1,6 @@
 /* ===== Météo et altimétrie ===== */
 { /* --- Calages altimétriques --- */
-reg({id:'altimetrie',grp:'meteo',tab:'Calages altimétriques',title:'QNH, QFE, niveaux et pièges de l\'altimètre',
+0&&reg({id:'altimetrie',grp:'meteo',tab:'Calages altimétriques',title:'QNH, QFE, niveaux et pièges de l\'altimètre',
   lead:'L\'altimètre mesure une pression. Change le calage, le QNH réel et la température : compare l\'altitude que tu crois avoir et l\'altitude vraie au-dessus du relief.',
   ctl:[{k:'zt',l:'Altitude du terrain de départ',min:0,max:5000,st:50,v:1200,u:'ft'},{k:'qnh',l:'QNH réel dans la région survolée',min:980,max:1045,v:1003,u:'hPa'},{k:'qs',l:'Calage affiché à l\'altimètre',min:960,max:1045,v:1018,u:'hPa'},
     {t:'b',b:[['Caler le QNH',c=>{c.S.qs=c.S.qnh}],['Caler le QFE',c=>{c.S.qs=Math.round(c.S.qnh-c.S.zt/28)}],['Caler 1013',c=>{c.S.qs=1013}]]},
@@ -49,7 +49,7 @@ function foehn(S){const Td0=Math.min(S.td,S.t),base=125*(S.t-Td0);let T=S.t,Td=T
   for(let z=10;z<=S.H;z+=10){if(!cl&&z>=base){cl=true;Td=T}if(cl){T-=gs(T)*.1;Td=T}else{T-=.1;Td-=.02}}
   return {base,cl,Ts:T,Tds:Td,Tl:T+S.H/100,Tdl:Td+.2*S.H/100};}
 const RH=(T,Td)=>clamp(100-5*(T-Td),5,100);
-reg({id:'thermo',grp:'meteo',tab:'Convection et foehn',title:'Particule d\'air qui monte : nuages, stabilité, foehn',
+0&&reg({id:'thermo',grp:'meteo',tab:'Convection et foehn',title:'Particule d\'air qui monte : nuages, stabilité, foehn',
   lead:'Une particule d\'air se refroidit en montant : à 1 °C par 100 m tant qu\'elle est sèche, moins vite une fois saturée. Selon l\'atmosphère qui l\'entoure, elle s\'arrête ou monte jusqu\'à l\'orage.',
   ctl:[{k:'mo',t:'s',l:'Situation',v:'conv',o:[['conv','Convection au-dessus d\'une plaine'],['foehn','Passage d\'une montagne (foehn)']]},
     {k:'t',l:'Température au sol',min:0,max:40,v:30,u:'°C'},{k:'td',l:'Point de rosée au sol',min:-10,max:30,v:20,u:'°C'},

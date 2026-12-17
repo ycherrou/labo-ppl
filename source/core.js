@@ -95,6 +95,7 @@ let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localS
 function build(s){
   const sec=document.createElement('section');sec.className='sim';sec.id='s-'+s.id;sec.setAttribute('role','tabpanel');
   sec.innerHTML=`<div class="stage ${s.bg||''}">${s.stage}</div><div class="side"><h2>${s.title}</h2><p class="lead">${s.lead}</p><div class="ctls"></div><div class="note" hidden></div><div class="figs"></div><div class="extra"></div><h3 class="h3 fxh">Formules</h3><div class="fxs"></div><h3 class="h3">À retenir</h3><ul class="ret">${s.ret.map(x=>`<li>${x}</li>`).join('')}</ul>${s.foot?`<p class="foot">${s.foot}</p>`:''}</div>`;
+  for(const sv of $$('.stage svg',sec)){sv.setAttribute('role','img');sv.setAttribute('aria-label',s.title.replace(/<[^>]+>/g,''))}
   $('#main').appendChild(sec);
   const S={};for(const k of s.ctl)if(k.k)S[k.k]=k.v;
   const saved=store[s.id]||{};for(const k in saved)if(k in S&&typeof saved[k]===typeof S[k])S[k]=saved[k];
@@ -115,10 +116,11 @@ function build(s){
   c.sync=()=>{for(const r of $$('[data-i]',box)){const k=s.ctl[+r.dataset.i];r.hidden=!!(k.when&&!k.when(S));if(!k.k)continue;const inp=$('input,select',r);
       if(k.t==='c')inp.checked=!!S[k.k];else if(document.activeElement!==inp||k.t==='s')inp.value=S[k.k];
       const out=$('output',r);if(out)out.textContent=k.f?k.f(S[k.k],S):fr(S[k.k],k.d||0)+(k.u?(k.u==='°'?'°':' '+k.u):'')}};
-  c.figs=a=>{$('.figs',sec).innerHTML=a.map(([l,v,u,key])=>`<div class="fig${key?' key':''}"><small>${l}</small><b>${v}</b><em>${u||''}</em></div>`).join('')};
-  c.fx=a=>{$('.fxh',sec).hidden=!a.length;$('.fxs',sec).innerHTML=a.map(([t,e,n])=>`<div class="fx"><h4>${t}</h4><p class="eq">${e}</p><p class="num">${n}</p></div>`).join('')};
-  c.note=(h,cls='')=>{const n=$('.note',sec);n.hidden=!h;n.className='note '+cls;n.innerHTML=h||''};
-  c.extra=h=>{$('.extra',sec).innerHTML=h};
+  const _ch={};const setH=(k,el,h)=>{if(_ch[k]===h)return false;_ch[k]=h;el.innerHTML=h;return true};
+  c.figs=a=>{setH('f',$('.figs',sec),a.map(([l,v,u,key])=>`<div class="fig${key?' key':''}"><small>${l}</small><b>${v}</b><em>${u||''}</em></div>`).join(''))};
+  c.fx=a=>{$('.fxh',sec).hidden=!a.length;setH('x',$('.fxs',sec),a.map(([t,e,n])=>`<div class="fx"><h4>${t}</h4><p class="eq">${e}</p><p class="num">${n}</p></div>`).join(''))};
+  c.note=(h,cls='')=>{const n=$('.note',sec);if(_ch.n===h+'|'+cls)return;_ch.n=h+'|'+cls;n.hidden=!h;n.className='note '+cls;n.innerHTML=h||''};
+  c.extra=h=>{setH('e',$('.extra',sec),h)};
   c.update=()=>{c.sync();s.up(c);store[s.id]=Object.assign({},S);save()};
   c.w=c.stage.clientWidth;c.h=c.stage.clientHeight;
   if(s.init)s.init(c);

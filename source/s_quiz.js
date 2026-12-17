@@ -84,7 +84,7 @@ const QB=[
 ['com','En panne radio, il faut :',['Afficher 7600, rester en VMC et se poser à l\'aérodrome approprié le plus proche','Afficher 7700 et monter','Couper le transpondeur','Rentrer au terrain de départ quoi qu\'il arrive'],'7600, VMC, terrain approprié, surveillance des signaux lumineux de la tour.','detresse'],
 ['com','Indicatif abrégé possible pour CN-ABC, une fois que le contrôleur l\'a utilisé :',['C-BC','CN-A','ABC','N-BC'],'Premier caractère de l\'immatriculation et au moins les deux derniers.','phraseo']];
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-reg({id:'quiz',grp:'rev',tab:'QCM et examen blanc',title:'QCM par matière et examen blanc',
+0&&reg({id:'quiz',grp:'rev',tab:'QCM et examen blanc',title:'QCM par matière et examen blanc',
   lead:'Entraîne-toi matière par matière, ou lance un examen blanc chronométré qui mélange les neuf matières. Chaque réponse est expliquée, avec un lien vers le simulateur utile.',
   ctl:[{k:'mat',t:'s',l:'Série',v:'all',o:[['all','Examen blanc (toutes matières)'],...MAT],on:c=>c.st.set=null},{t:'b',b:[['Nouvelle série',c=>{c.st.set=null}]]}],
   stage:'<div class="full hst"><div class="qz"></div></div>',

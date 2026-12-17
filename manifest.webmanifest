@@ -1,0 +1,15 @@
+{
+  "name": "Labo PPL — formation théorique au pilote privé (Maroc)",
+  "short_name": "Labo PPL",
+  "description": "Cours animés, simulateurs et QCM pour préparer la théorie du PPL.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#1f5fa8",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
