@@ -1,7 +1,7 @@
 /* ===== Comptes élèves : connexion, synchronisation de la progression, remise à zéro =====
    Serveur : Supabase (authentification + table ppl_progress protégée par RLS).
    Sans configuration ou sans réseau, le site fonctionne comme avant, progression sur l'appareil. */
-const SB={url:'',key:''};
+const SB={url:'https://owrfumtgybvcosjvqhlv.supabase.co',key:'sb_publishable_LNoIyiYfbQp5wKQKKWc0FQ_GbRiUPDU'};
 const ACCT_ON=!!(SB.url&&SB.key);
 const BOOT_DIRTY=!!store._dirty;
 let acctPushT=0,acctBusy=false,acctGen=0,acctState=AUTH?'idle':'out';
