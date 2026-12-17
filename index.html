@@ -264,6 +264,7 @@ textarea.in{width:100%;min-height:70px;font:16px/1.4 monospace;padding:8px;borde
 <script src="three.min.js"></script>
 <script>
 'use strict';
+const BUILD='9e30ebc770';
 {
 /* ===== Outils communs ===== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -5043,6 +5044,8 @@ reg({id:'bilan',grp:'rev',tab:'Tableau de bord',title:'Mon tableau de bord : pro
 });
 function applyZoom(v){try{const z=+v||1;document.body.style.zoom=z===1?'':String(z);store._zoom=z;save();window.dispatchEvent(new Event('resize'))}catch(e){}}
 try{if(store._zoom&&store._zoom!==1)document.body.style.zoom=String(store._zoom)}catch(e){}
+/* mise à jour : si une version plus récente est en ligne, la page se recharge une fois (le cache du navigateur peut garder l'ancienne jusqu'à 10 min) */
+try{if(/github\.io$/.test(location.hostname)&&window.fetch){setTimeout(()=>{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(v=>{if(!v||!v.build||v.build===BUILD)return;let k='';try{k=sessionStorage.getItem('labo-ppl-upd')||''}catch(e){}if(k===v.build)return;try{sessionStorage.setItem('labo-ppl-upd',v.build)}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}location.reload()}).catch(()=>{})},1200)}}catch(e){}
 /* hors connexion : uniquement sur le site publié (GitHub Pages) */
 try{if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);navigator.serviceWorker.register('sw.js').catch(()=>{})}}catch(e){}
 
