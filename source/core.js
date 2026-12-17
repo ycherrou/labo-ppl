@@ -91,6 +91,9 @@ const SIMS=[];const reg=s=>SIMS.push(s);
 const AUTHK='labo-ppl-auth';let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem(AUTHK)||'null')}catch(e){AUTH=null}if(!AUTH||!AUTH.uid)AUTH=null;
 const KEY=AUTH?'labo-ppl-u-'+AUTH.uid:'labo-ppl-v1';let store={};
 try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
+/* plusieurs onglets ouverts : chacun reprend la progression écrite par les autres, pour qu'un onglet resté ouvert n'écrase pas une remise à zéro */
+window.addEventListener('storage',e=>{if(e.key!==KEY||e.newValue==null)return;let n;try{n=JSON.parse(e.newValue)||{}}catch(err){return}const keepTab=store._tab;for(const k of Object.keys(store))delete store[k];Object.assign(store,n);store._tab=keepTab;
+  try{if(typeof cur!=='undefined'&&cur&&cur.c){if(typeof navHook==='function')navHook(cur);cur.up(cur.c)}}catch(err){}});
 let saveT=0;const save=()=>{store._dirty=1;clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}try{acctSaved()}catch(e){}},300)};
 
 function build(s){

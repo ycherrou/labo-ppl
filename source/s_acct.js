@@ -54,7 +54,7 @@ function resetDialog(){let m=document.querySelector('.rzm');if(!m){m=document.cr
   m.querySelector('.acd').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='no'){m.hidden=true;return}
     const sc=m.querySelector('input[name=rz]:checked').value,M=PLAN[+sel.value],lab=sc==='all'?'toute la formation':sc==='qcm'?'les résultats des QCM':`le module « ${M[1]} »`,msg=m.querySelector('.msg');
     if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer';msg.className='msg err';msg.textContent=`Clique sur « Confirmer » pour effacer ${lab}.`;return}
-    resetProgress(sc,M);b.disabled=true;msg.className='msg ok';msg.textContent=`C'est fait : ${lab} ${sc==='qcm'?'ont':'a'} été remis${sc==='qcm'?'':sc==='mod'?'':'e'} à zéro.`;setTimeout(()=>{location.hash=sc==='mod'?modIds(M)[0]:'formation';location.reload()},1100)});
+    resetProgress(sc,M);try{for(const x of SIMS){if(!x.c)continue;if(sc==='all'||(sc==='mod'&&modIds(M).includes(x.id))){for(const k of x.ctl)if(k.k)x.c.S[k.k]=k.v}if(x.c.st&&'set' in x.c.st)x.c.st.set=null}show(sc==='mod'?modIds(M)[0]:'formation')}catch(err){}b.disabled=true;msg.className='msg ok';msg.textContent=`C'est fait : ${lab} ${sc==='qcm'?'ont':'a'} été remis${sc==='qcm'?'':sc==='mod'?'':'e'} à zéro.`;setTimeout(()=>{location.hash=sc==='mod'?modIds(M)[0]:'formation';location.reload()},1100)});
   m.querySelector('.acd').addEventListener('change',e=>{const b=m.querySelector('[data-a=go]');if(b.dataset.arm==='1'){b.dataset.arm='';b.textContent='Remettre à zéro';m.querySelector('.msg').textContent=''}});
   setTimeout(()=>{const x=m.querySelector('input[name=rz]:checked');if(x)x.focus()},50)}
 async function acctLogin(id,pw,importGuest){const email=idToEmail(id);

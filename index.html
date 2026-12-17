@@ -102,7 +102,7 @@ header#top{position:relative;z-index:30;display:flex;align-items:center;gap:10px
 .tm>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:8px 8px;border-radius:12px}
 .tm>summary::-webkit-details-marker{display:none}.tm>summary:hover{background:var(--hov)}
 .tm .mn{grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;font:700 15px/1 'Barlow Condensed',sans-serif;color:#fff;background:linear-gradient(145deg,#2f75c0,#174d87);box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
-.tm.full .mn{background:linear-gradient(145deg,#33b26b,#1b7d45)}
+.tm.mdone .mn{background:linear-gradient(145deg,#33b26b,#1b7d45)}
 .tm .mt{font-weight:700;line-height:1.2;font-size:15px}
 .tm .mc{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;justify-self:end}
 .tm .mb{grid-column:2/4;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.tm .mb i{display:block;height:100%;background:#2f9d5d}
@@ -264,7 +264,7 @@ textarea.in{width:100%;min-height:70px;font:16px/1.4 monospace;padding:8px;borde
 <script src="three.min.js"></script>
 <script>
 'use strict';
-const BUILD='9e30ebc770';
+const BUILD='5c87ff4323';
 {
 /* ===== Outils communs ===== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -359,6 +359,9 @@ const SIMS=[];const reg=s=>SIMS.push(s);
 const AUTHK='labo-ppl-auth';let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem(AUTHK)||'null')}catch(e){AUTH=null}if(!AUTH||!AUTH.uid)AUTH=null;
 const KEY=AUTH?'labo-ppl-u-'+AUTH.uid:'labo-ppl-v1';let store={};
 try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
+/* plusieurs onglets ouverts : chacun reprend la progression écrite par les autres, pour qu'un onglet resté ouvert n'écrase pas une remise à zéro */
+window.addEventListener('storage',e=>{if(e.key!==KEY||e.newValue==null)return;let n;try{n=JSON.parse(e.newValue)||{}}catch(err){return}const keepTab=store._tab;for(const k of Object.keys(store))delete store[k];Object.assign(store,n);store._tab=keepTab;
+  try{if(typeof cur!=='undefined'&&cur&&cur.c){if(typeof navHook==='function')navHook(cur);cur.up(cur.c)}}catch(err){}});
 let saveT=0;const save=()=>{store._dirty=1;clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}try{acctSaved()}catch(e){}},300)};
 
 function build(s){
@@ -5105,7 +5108,7 @@ function resetDialog(){let m=document.querySelector('.rzm');if(!m){m=document.cr
   m.querySelector('.acd').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='no'){m.hidden=true;return}
     const sc=m.querySelector('input[name=rz]:checked').value,M=PLAN[+sel.value],lab=sc==='all'?'toute la formation':sc==='qcm'?'les résultats des QCM':`le module « ${M[1]} »`,msg=m.querySelector('.msg');
     if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer';msg.className='msg err';msg.textContent=`Clique sur « Confirmer » pour effacer ${lab}.`;return}
-    resetProgress(sc,M);b.disabled=true;msg.className='msg ok';msg.textContent=`C'est fait : ${lab} ${sc==='qcm'?'ont':'a'} été remis${sc==='qcm'?'':sc==='mod'?'':'e'} à zéro.`;setTimeout(()=>{location.hash=sc==='mod'?modIds(M)[0]:'formation';location.reload()},1100)});
+    resetProgress(sc,M);try{for(const x of SIMS){if(!x.c)continue;if(sc==='all'||(sc==='mod'&&modIds(M).includes(x.id))){for(const k of x.ctl)if(k.k)x.c.S[k.k]=k.v}if(x.c.st&&'set' in x.c.st)x.c.st.set=null}show(sc==='mod'?modIds(M)[0]:'formation')}catch(err){}b.disabled=true;msg.className='msg ok';msg.textContent=`C'est fait : ${lab} ${sc==='qcm'?'ont':'a'} été remis${sc==='qcm'?'':sc==='mod'?'':'e'} à zéro.`;setTimeout(()=>{location.hash=sc==='mod'?modIds(M)[0]:'formation';location.reload()},1100)});
   m.querySelector('.acd').addEventListener('change',e=>{const b=m.querySelector('[data-a=go]');if(b.dataset.arm==='1'){b.dataset.arm='';b.textContent='Remettre à zéro';m.querySelector('.msg').textContent=''}});
   setTimeout(()=>{const x=m.querySelector('input[name=rz]:checked');if(x)x.focus()},50)}
 async function acctLogin(id,pw,importGuest){const email=idToEmail(id);
@@ -5772,7 +5775,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .rm{list-style:none;margin:0;padding:0;position:relative}.rm::before{content:'';position:absolute;left:21px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--line)}
 .rm-m{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;margin:0 0 16px}
 .rm-n{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font:700 20px/1 'Barlow Condensed',sans-serif;color:#fff;background:linear-gradient(145deg,#2f75c0,#174d87);box-shadow:0 0 0 5px var(--stage),0 3px 8px rgba(0,0,0,.15)}
-.rm-m.full .rm-n{background:linear-gradient(145deg,#33b26b,#1b7d45)}.rm-m.part .rm-n{background:linear-gradient(145deg,#ff9a62,#ec5f1f)}
+.rm-m.mdone .rm-n{background:linear-gradient(145deg,#33b26b,#1b7d45)}.rm-m.part .rm-n{background:linear-gradient(145deg,#ff9a62,#ec5f1f)}
 .rm-c{padding:12px 16px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg);box-shadow:0 2px 10px rgba(15,40,70,.06)}
 .rm-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}.rm-h b{font:700 22px/1.15 'Barlow Condensed',sans-serif}.rm-h span{font-size:13.5px;color:var(--mut)}
 .rm-b{height:5px;border-radius:3px;background:var(--line);margin:8px 0 6px;overflow:hidden}.rm-b i{display:block;height:100%;background:#2f9d5d}
@@ -5841,7 +5844,7 @@ function navHook(s){const tree=$('#tree');if(!tree)return;const d=doneMap(),pos=
     inp.addEventListener('input',()=>{const q=norm(inp.value.trim());let any=0;for(const dm of $$('.tm',tree)){let hit=0;for(const b of $$('.tn',dm)){const ok=!q||norm(b.textContent).includes(q);b.hidden=!ok;if(ok)hit++}for(const h of $$('.tch',dm)){const nx=h.nextElementSibling;h.hidden=!!q&&!$$('.tn:not([hidden])',nx).length}dm.hidden=!!q&&!hit;if(q&&hit)dm.open=true;any+=hit}$('.nomatch',tree).hidden=!!any})}
   for(const b of $$('.tn[data-s]',tree)){const id=b.dataset.s;b.classList.toggle('d',!!d[id]);b.classList.toggle('cur',id===s.id);if(id===s.id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
   $('.t-home',tree).classList.toggle('cur',s.id==='formation');
-  PLAN.forEach((m,mi)=>{const dm=$(`.tm[data-m="${mi}"]`,tree),ids=modIds(m).filter(id=>simById(id)),k=ids.filter(id=>d[id]).length;$('.mc',dm).textContent=`${k}/${ids.length}`;$('.mb i',dm).style.width=`${k/ids.length*100}%`;dm.classList.toggle('full',k===ids.length)});
+  PLAN.forEach((m,mi)=>{const dm=$(`.tm[data-m="${mi}"]`,tree),ids=modIds(m).filter(id=>simById(id)),k=ids.filter(id=>d[id]).length;$('.mc',dm).textContent=`${k}/${ids.length}`;$('.mb i',dm).style.width=`${k/ids.length*100}%`;dm.classList.toggle('mdone',k===ids.length)});
   $('.tw-c',tree).textContent=`${nd} / ${av.length}`;$('.tw-p i',tree).style.width=`${nd/av.length*100}%`;
   if(pos){const dm=$(`.tm[data-m="${pos.mi}"]`,tree);if(!dm.open)dm.open=true;const b=$(`.tn[data-s="${s.id}"]`,tree);if(b&&!narrow()){const r=b.getBoundingClientRect(),tr=tree.getBoundingClientRect();if(r.top<tr.top+60||r.bottom>tr.bottom-20)tree.scrollTop+=r.top-tr.top-tr.height/3}}
   const M=pos&&PLAN[pos.mi];$('#crumb').innerHTML=pos?`<span>Module ${pos.mi+1} · ${M[1]}</span><i>›</i><span>${M[4][pos.ci][0]}</span><i>›</i><b><span class="nm">${pos.num}</span>${s.tab}</b>`:`<b>${s.id==='formation'?'Plan de la formation':s.tab}</b>`;
@@ -5857,7 +5860,7 @@ reg({id:'formation',grp:'deb',o:0,tab:'La formation',title:'Ta formation théori
   init(c){c.stage.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){show(b.dataset.go);return}const q=e.target.closest('[data-qz]');if(q)goQuiz(q.dataset.qz)})},
   up(c){const box=c.q('.fplan');if(!box)return;const d=doneMap(),av=LESSONS.filter(l=>simById(l.id)),nd=av.filter(l=>d[l.id]).length,nt=nextTodo(),ns=simById(nt),nl=LESSONS.find(l=>l.id===nt);
     box.innerHTML=`<div class="rm-hero"><div class="rm-ring">${ring(nd/av.length,'#2f9d5d').replace('rgba(255,255,255,.2)','var(--line)')}<b>${fr(nd/av.length*100)} %</b></div><div><div class="rm-k">Ta progression</div><div class="rm-t">${nd} leçon${nd>1?'s':''} sur ${av.length}</div><button class="rm-go" data-go="${nt}">${nd?'Continuer':'Commencer'} · ${nl?nl.num+' ':''}${ns?ns.tab:''} →</button></div></div><ol class="rm">`+
-      PLAN.map((m,mi)=>{const ids=modIds(m).filter(id=>simById(id)),k=ids.filter(id=>d[id]).length,st=k===ids.length?'full':k?'part':'';return `<li class="rm-m ${st}"><span class="rm-n">${k===ids.length?'✓':mi+1}</span><div class="rm-c"><div class="rm-h"><b>${m[1]}</b><span>${m[3]?m[3]+' h de cours · ':''}${k}/${ids.length} leçons</span></div><div class="rm-b"><i style="width:${k/ids.length*100}%"></i></div>`+
+      PLAN.map((m,mi)=>{const ids=modIds(m).filter(id=>simById(id)),k=ids.filter(id=>d[id]).length,st=k===ids.length?'mdone':k?'part':'';return `<li class="rm-m ${st}"><span class="rm-n">${k===ids.length?'✓':mi+1}</span><div class="rm-c"><div class="rm-h"><b>${m[1]}</b><span>${m[3]?m[3]+' h de cours · ':''}${k}/${ids.length} leçons</span></div><div class="rm-b"><i style="width:${k/ids.length*100}%"></i></div>`+
         m[4].map(ch=>{const cs=ch[1].filter(id=>simById(id));return cs.length?`<div class="rm-ch"><small>${ch[0]}</small><div>${cs.map(id=>{const L=LESSONS.find(l=>l.id===id);return `<button data-go="${id}" class="${d[id]?'d':''}${id===nt?' nx':''}"><em>${L.num}</em>${simById(id).tab}</button>`}).join('')}</div></div>`:''}).join('')+(m[2]?`<button class="rm-q" data-qz="${m[2]}">QCM de la matière →</button>`:'')+`</div></li>`}).join('')+'</ol>';
     c.note('','');c.figs([['Leçons terminées',`${nd} / ${av.length}`,'',1],['Avancement',fr(nd/av.length*100),'%']]);c.fx([])}
 });
