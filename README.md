@@ -48,7 +48,7 @@ puis ouvre http://localhost:8000
 
 ## Ressources externes
 
-- **Polices** Barlow et Barlow Condensed, chargées depuis Google Fonts. Sans connexion, le site utilise la police système.
+- **Polices** Barlow et Barlow Condensed (licence SIL Open Font License), intégrées dans la page : l'affichage est le même partout, même sans connexion.
 - Aucune autre ressource externe : three.js est embarqué.
 
 ## La formation guidée

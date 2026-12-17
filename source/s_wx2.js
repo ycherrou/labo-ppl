@@ -99,7 +99,7 @@ reg({id:'fronts',grp:'meteo',tab:'Fronts',title:'Fronts et masses d\'air',
   init(c){c.st.t=0},
   up(c){const S=c.S,w=c.w,h=c.h;if(!w||!h)return;const t=RM?0:(c.st.t||0),f=S.f;
     if(c.st.play&&c.st.fdt){S.x=Math.min(100,S.x+c.st.fdt*10);if(S.x>=100)c.st.play=false;c.sync()}
-    const sh=h-Math.min(170,h*.3),gy=sh-26,Kx=w/1150,X=km=>w*.4+km*Kx,xf=S.x*5,zk=(gy-14)/10,Yz=km=>gy-km*zk,dX=x=>(x-X(xf))/Kx;let o=WX.sky(w,gy,'day'),cl='',fl='';
+    const sh=h-(w<560?Math.min(230,h*.42):Math.min(170,h*.3)),gy=sh-26,Kx=w/1150,X=km=>w*.4+km*Kx,xf=S.x*5,zk=(gy-14)/10,Yz=km=>gy-km*zk,dX=x=>(x-X(xf))/Kx;let o=WX.sky(w,gy,'day'),cl='',fl='';
     if(f==='chaud'){const sl=1/180,zs=d=>Math.max(0,d*sl);
       let pc=`M${n1(X(xf))} ${n1(gy)}`;for(let d=0;d<=1300;d+=20)pc+=`L${n1(X(xf+d))} ${n1(Yz(Math.min(10,zs(d))))}`;pc+=`L${n1(X(xf+1300))} ${n1(gy)}Z`;o+=`<rect width="${n1(Math.max(0,X(xf)))}" height="${n1(gy)}" fill="url(#g-warm)" opacity=".35"/><path d="${pc}" fill="url(#g-cold)" opacity=".5"/>`;
       cl+=WX.rain(X(xf+10),X(xf+300),Yz(.6),gy,t,1.1,'rain',2)+WX.band(X(xf-30),X(xf+330),x=>Yz(Math.max(.5,zs(dX(x))*.3+.4)),x=>Yz(zs(dX(x))+3),2,3)+WX.band(X(xf+280),X(xf+640),x=>Yz(zs(dX(x))+.2),x=>Yz(zs(dX(x))+1.6),1,5,.5)+WX.band(X(xf+600),X(xf+900),x=>Yz(zs(dX(x))+.9),x=>Yz(zs(dX(x))+1.3),0,7,0);
@@ -116,7 +116,7 @@ reg({id:'fronts',grp:'meteo',tab:'Fronts',title:'Fronts et masses d\'air',
     const ax=X(0),a=-xf,st=station(f,a),wd=/nord-ouest|ouest/.test(st[2])?-1:1;o+=WX.runway(ax-34,ax+34,gy+1,5)+`<path d="M${n1(ax+40)} ${n1(gy)}v-20" stroke="#59636d" stroke-width="2"/><path d="M${n1(ax+40)} ${n1(gy-20)}l${n1(16*wd)} 3v5l${n1(-16*wd)} 2z" fill="#ff7a1a"/>`+WX.badge(ax,gy+22,'aérodrome','#14202b','middle',12);
     o+=arr(12,24,70,24,'#14202b',2.5,9)+T(76,28,'déplacement du front','font-size="12.5" font-weight="700" class="halo"')+T(w-8,Yz(10)+4,'10 km','text-anchor="end" font-size="11" fill="#33475c"')+L(w-50,Yz(10),w-4,Yz(10),'stroke="#33475c" opacity=".4"');
     const rows=[['Ciel',st[0]],['Pression',st[1]],['Vent',st[2]],['Température',st[3]],['Visibilité',st[4]]],n=w>=560?5:3,cw=(w-12)/n;o+=`<rect y="${n1(sh)}" width="${n1(w)}" height="${n1(h-sh)}" fill="#f4f7fa"/>`+T(12,sh+22,'Sur l\'aérodrome, maintenant','font-weight="800" font-size="15" fill="#14202b"');
-    rows.slice(0,w>=560?5:5).forEach(([k,v],i)=>{const col=i%n,row=Math.floor(i/n),x=6+col*cw,y=sh+34+row*((h-sh-40)/Math.ceil(5/n));o+=`<rect x="${n1(x+3)}" y="${n1(y)}" width="${n1(cw-6)}" height="${n1((h-sh-40)/Math.ceil(5/n)-6)}" rx="10" fill="#fff" stroke="#d5dde5"/>`+T(x+12,y+18,k,'font-size="12" fill="#5a6b7c" font-weight="700"');WX.wrap(v,Math.max(10,Math.floor((cw-22)/7.2))).slice(0,4).forEach((ln,j)=>{o+=T(x+12,y+36+j*16,ln,'font-size="13.5" fill="#14202b"')})});
+    rows.slice(0,w>=560?5:5).forEach(([k,v],i)=>{const col=i%n,row=Math.floor(i/n),x=6+col*cw,y=sh+34+row*((h-sh-40)/Math.ceil(5/n));o+=`<rect x="${n1(x+3)}" y="${n1(y)}" width="${n1(cw-6)}" height="${n1((h-sh-40)/Math.ceil(5/n)-6)}" rx="10" fill="#fff" stroke="#d5dde5"/>`+T(x+12,y+18,k,'font-size="12" fill="#5a6b7c" font-weight="700"');WX.wrap(v,Math.max(10,Math.floor((cw-22)/7.2))).slice(0,Math.max(1,Math.floor(((h-sh-40)/Math.ceil(5/n)-6-26)/16))).forEach((ln,j)=>{o+=T(x+12,y+36+j*16,ln,'font-size="13.5" fill="#14202b"')})});
     svgOut(c,o);c.note(`<b>${FT[f]}</b> — ${a>0?`à ${fr(a)} km de l'aérodrome`:a<0?`passé depuis ${fr(-a)} km`:'sur l\'aérodrome'} : ${st[0].toLowerCase()}.`,st[5]);c.figs([]);c.fx([])},
   tick(c,dt){wxTick.call(this,c,dt)}
 });

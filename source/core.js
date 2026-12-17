@@ -88,9 +88,10 @@ function place3(el,p,cam,w,h,txt){
 /* ===== Cadre des simulateurs ===== */
 const GROUPS=[['deb','Débuter'],['regl','Réglementation'],['aero','Aéronef'],['inst','Instruments'],['vol','Mécanique du vol'],['perf','Performances'],['fh','Facteurs humains'],['meteo','Météo'],['nav','Navigation'],['proc','Procédures'],['radio','Radio'],['pilot','En vol'],['rev','Révision']];
 const SIMS=[];const reg=s=>SIMS.push(s);
-const KEY='labo-ppl-v1';let store={};
+const AUTHK='labo-ppl-auth';let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem(AUTHK)||'null')}catch(e){AUTH=null}if(!AUTH||!AUTH.uid)AUTH=null;
+const KEY=AUTH?'labo-ppl-u-'+AUTH.uid:'labo-ppl-v1';let store={};
 try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){store={}}
-let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}},300)};
+let saveT=0;const save=()=>{store._dirty=1;clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}try{acctSaved()}catch(e){}},300)};
 
 function build(s){
   const sec=document.createElement('section');sec.className='sim';sec.id='s-'+s.id;sec.setAttribute('role','tabpanel');
