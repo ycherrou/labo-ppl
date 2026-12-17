@@ -34,7 +34,29 @@ async function acctPush(now){if(!ACCT_ON||!AUTH)return;clearTimeout(acctPushT);i
   catch(e){acctState=e.code==='session'?'expired':'offline'}finally{acctBusy=false;acctUI()}}
 function acctSaved(){acctGen++;if(ACCT_ON&&AUTH&&acctState!=='expired')acctPush(false)}
 /* remise à zéro de la progression : leçons, QCM, réglages des simulateurs */
-function resetProgress(){const keep={_zoom:store._zoom,_tab:store._tab,_ver:store._ver};for(const k of Object.keys(store))delete store[k];Object.assign(store,keep,{_resetAt:Date.now(),_done:{},_qs:{}});save();try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}if(ACCT_ON&&AUTH)acctPush(true)}
+function resetProgress(scope='all',mod=null){const qsOf=m=>{const out=[];for(const q of QB)if(q[0]===m)out.push(qid(q));return out};
+  if(scope==='all'){const keep={_zoom:store._zoom,_tab:store._tab,_ver:store._ver};for(const k of Object.keys(store))delete store[k];Object.assign(store,keep,{_done:{},_qs:{}})}
+  else if(scope==='qcm'){store._qs={};delete store.quiz}
+  else if(scope==='mod'&&mod){const ids=modIds(mod);store._done=Object.assign({},store._done||{});for(const id of ids){delete store._done[id];delete store[id]}if(mod[2]&&store._qs){store._qs=Object.assign({},store._qs);for(const k of qsOf(mod[2]))delete store._qs[k]}}
+  store._resetAt=Date.now();save();try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}if(ACCT_ON&&AUTH){acctGen++;acctPush(true)}}
+/* fenêtre « Remettre à zéro » : toute la formation, un module, ou seulement les QCM */
+function resetDialog(){let m=document.querySelector('.rzm');if(!m){m=document.createElement('div');m.className='acm rzm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Remettre à zéro');document.body.appendChild(m);
+    m.addEventListener('click',e=>{if(e.target===m||e.target.closest('.x'))m.hidden=true});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.hidden=true})}
+  const dn=store._done||{},nD=Object.keys(dn).filter(k=>dn[k]).length,nQ=Object.keys(store._qs||{}).length,where=AUTH?'dans ton compte, sur tous tes appareils':'sur cet appareil (ce navigateur)';
+  const mods=PLAN.map((M,i)=>{const ids=modIds(M),k=ids.filter(id=>dn[id]).length;return `<option value="${i}">${i+1}. ${esc(M[1])} (${k}/${ids.length})</option>`}).join('');
+  m.hidden=false;m.innerHTML=`<div class="acd"><button class="x" aria-label="Fermer">×</button><h2>Remettre à zéro</h2><p>Actuellement ${where} : <b>${nD} leçon${nD>1?'s':''} terminée${nD>1?'s':''}</b> et <b>${nQ} question${nQ>1?'s':''} de QCM déjà vue${nQ>1?'s':''}</b>.</p>
+    <div class="rzo"><label><input type="radio" name="rz" value="all" checked><span><b>Toute la formation</b><br>Leçons terminées, résultats et révisions des QCM, réglages des simulateurs.</span></label>
+    <label><input type="radio" name="rz" value="mod"><span><b>Un seul module</b><br>Ses leçons redeviennent « à faire » et ses résultats de QCM sont effacés.<select class="rzs" aria-label="Module à remettre à zéro">${mods}</select></span></label>
+    <label><input type="radio" name="rz" value="qcm"><span><b>Seulement les QCM</b><br>Résultats, révisions du jour et points faibles. Les leçons terminées sont gardées.</span></label></div>
+    <p class="st">Cette action ne peut pas être annulée.${AUTH?'':' Si tu veux garder une copie, exporte d\'abord ta progression depuis le tableau de bord.'}</p>
+    <div class="row"><button class="btn danger" data-a="go">Remettre à zéro</button><button class="btn" data-a="no">Annuler</button></div><p class="msg" role="status"></p></div>`;
+  const sel=m.querySelector('.rzs');sel.addEventListener('focus',()=>{m.querySelector('input[value=mod]').checked=true});sel.addEventListener('change',()=>{m.querySelector('input[value=mod]').checked=true});
+  m.querySelector('.acd').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a==='no'){m.hidden=true;return}
+    const sc=m.querySelector('input[name=rz]:checked').value,M=PLAN[+sel.value],lab=sc==='all'?'toute la formation':sc==='qcm'?'les résultats des QCM':`le module « ${M[1]} »`,msg=m.querySelector('.msg');
+    if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer';msg.className='msg err';msg.textContent=`Clique sur « Confirmer » pour effacer ${lab}.`;return}
+    resetProgress(sc,M);b.disabled=true;msg.className='msg ok';msg.textContent=`C'est fait : ${lab} ${sc==='qcm'?'ont':'a'} été remis${sc==='qcm'?'':sc==='mod'?'':'e'} à zéro.`;setTimeout(()=>{location.hash=sc==='mod'?modIds(M)[0]:'formation';location.reload()},1100)});
+  m.querySelector('.acd').addEventListener('change',e=>{const b=m.querySelector('[data-a=go]');if(b.dataset.arm==='1'){b.dataset.arm='';b.textContent='Remettre à zéro';m.querySelector('.msg').textContent=''}});
+  setTimeout(()=>{const x=m.querySelector('input[name=rz]:checked');if(x)x.focus()},50)}
 async function acctLogin(id,pw,importGuest){const email=idToEmail(id);
   const d=await sbFetch('/auth/v1/token?grant_type=password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});
   const md=(d.user&&d.user.user_metadata)||{},a={uid:d.user.id,login:md.login||String(id).trim().toLowerCase(),name:md.name||'',at:d.access_token,rt:d.refresh_token,exp:Date.now()+d.expires_in*1000};
@@ -60,6 +82,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .acd .err{color:#c62828;font-weight:600;font-size:14.5px;min-height:1px;margin:10px 0 0}.acd .ok{color:#1f8a4c;font-weight:600;font-size:14.5px;margin:10px 0 0}.acd .x{float:right;border:0;background:none;font-size:26px;line-height:1;color:var(--mut);cursor:pointer;padding:0 4px}
 .acd .who{display:flex;align-items:center;gap:12px;margin:8px 0 6px}.acd .who .av{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#ff7a3d;color:#fff;font:700 18px/1 'Barlow Condensed',sans-serif}
 .acd .st{font-size:14px;color:var(--mut)}.acd hr{border:0;border-top:1px solid var(--line);margin:16px 0}.acd .danger{border-color:#d64545;color:#b42318}
+.rzo{display:grid;gap:8px;margin:10px 0}.rzo label{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font-weight:400;font-size:14.5px;line-height:1.4;cursor:pointer;color:var(--mut)}.rzo label b{color:var(--ink)}.rzo label:has(input:checked){border-color:#1f6fd1;background:var(--cur,#eef4fb)}.rzo input{width:auto;flex:none;padding:0;margin:3px 0 0;accent-color:#1f6fd1}.rzo label>span{flex:1}.acd .danger[data-arm="1"]{background:#c62828;color:#fff;border-color:#c62828}.rzo select{display:block;width:100%;margin-top:8px;font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line2,#c7d0d9);border-radius:10px;background:var(--card,#fff);color:var(--ink)}
 .acn{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:95;background:#14202b;color:#fff;padding:10px 16px;border-radius:12px;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.3)}
 </style>`);
 const initials=a=>{const n=(a&&(a.name||a.login)||'?').replace(/@.*/,'').trim();const p=n.split(/[\s._-]+/).filter(Boolean);return ((p[0]||'?')[0]+(p[1]?p[1][0]:'')).toUpperCase()};
@@ -74,7 +97,7 @@ function acctOpen(mode){let m=document.querySelector('.acm');if(!m){m=document.c
     <p>Ta progression (leçons terminées, résultats aux QCM, révisions) est enregistrée dans ton compte et retrouvée sur tous tes appareils.</p>
     <div class="row"><button class="btn" data-a="pw">Changer mon mot de passe</button><button class="btn" data-a="out">Se déconnecter</button></div>
     <div class="pwf" hidden><label for="acpw1">Nouveau mot de passe (8 caractères minimum)</label><input id="acpw1" type="password" autocomplete="new-password"><div class="row"><button class="btn pri" data-a="pwok">Enregistrer</button></div></div>
-    <hr><b>Remettre ma progression à zéro</b><p>Efface tes leçons terminées, tes résultats aux QCM et tes révisions, sur tous tes appareils. Ton compte est conservé.</p><div class="row"><button class="btn danger" data-a="reset">Remettre à zéro</button></div><p class="msg"></p>
+    <hr><b>Remettre ma progression à zéro</b><p>Toute la formation, un module ou seulement les QCM, sur tous tes appareils. Ton compte est conservé.</p><div class="row"><button class="btn danger" data-a="reset">Remettre à zéro…</button></div><p class="msg"></p>
     <p class="st">Sur un ordinateur partagé (club, école), pense à te déconnecter à la fin.</p></div>`}
   else{const su=mode==='signup';m.innerHTML=`<div class="acd"><button class="x" aria-label="Fermer">×</button><h2>Compte élève</h2><p>Avec un compte, ta progression est enregistrée en ligne et retrouvée sur ton téléphone, ta tablette ou l'ordinateur du club. Sans compte, elle reste sur cet appareil.</p>
     <div class="tabs"><button class="btn ${su?'':'on'}" data-a="tin">Se connecter</button><button class="btn ${su?'on':''}" data-a="tup">Créer mon compte</button></div>
@@ -92,7 +115,7 @@ function acctOpen(mode){let m=document.querySelector('.acm');if(!m){m=document.c
     if(a==='tin')acctOpen('login');else if(a==='tup')acctOpen('signup');else if(a==='out'){b.disabled=true;b.textContent='Déconnexion…';acctLogout()}
     else if(a==='pw'){m.querySelector('.pwf').hidden=false;m.querySelector('#acpw1').focus()}
     else if(a==='pwok'){const pw=m.querySelector('#acpw1').value;if(pw.length<8){msg.className='msg err';msg.textContent=ERRS.bad_password;return}b.disabled=true;try{await sbFetch('/auth/v1/user',{method:'PUT',auth:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});msg.className='msg ok';msg.textContent='Mot de passe modifié.';m.querySelector('.pwf').hidden=true}catch(err){msg.className='msg err';msg.textContent=errTxt(err)}b.disabled=false}
-    else if(a==='reset'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer : tout effacer';msg.className='msg err';msg.textContent='Clique une seconde fois pour confirmer. Cette action ne peut pas être annulée.';return}resetProgress();acctGen++;msg.className='msg ok';msg.textContent='Progression remise à zéro.';setTimeout(()=>{location.hash='formation';location.reload()},900)}});
+    else if(a==='reset'){acctClose();resetDialog()}});
   acctUI()}
 function acctClose(){const m=document.querySelector('.acm');if(m)m.hidden=true}
 if(ACCT_ON){const pn=document.getElementById('pn'),b=document.createElement('button');b.id='acct';b.type='button';b.setAttribute('aria-haspopup','dialog');b.addEventListener('click',()=>acctOpen('login'));pn.parentNode.insertBefore(b,pn);acctUI();if(AUTH)setTimeout(acctPull,300);
