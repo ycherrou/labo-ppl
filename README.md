@@ -65,6 +65,31 @@ La météo a été entièrement refaite avec un moteur de scènes commun (`s_wx.
 
 Les illustrations utilisent un même jeu de dégradés, d'ombres et de dessins d'avion (profil, dessus, face) défini dans `shell.html` (bloc `#gdefs`) et `acft.js`.
 
+
+## Comptes élèves
+
+Le bouton « Se connecter » de l'en-tête permet à chaque élève de créer un compte (nom d'utilisateur ou e-mail, et mot de passe). Sa progression (leçons terminées, résultats aux QCM, révisions) est alors enregistrée en ligne et retrouvée sur tous ses appareils. Sans compte, rien ne change : la progression reste dans le navigateur.
+
+- **Serveur** : projet Supabase `labo-ppl` (organisation RTCMA, offre gratuite, région Francfort).
+- **Base** : une table `ppl_progress`, une ligne par élève, protégée par des règles RLS (chaque élève ne lit et n'écrit que sa ligne). Script : `supabase/schema.sql`.
+- **Inscription** : fonction `signup` (`supabase/functions/signup/index.ts`), qui crée le compte sans e-mail de confirmation. Un nom d'utilisateur devient l'adresse interne `nom@eleves.labo-ppl.invalid` (aucun e-mail n'est jamais envoyé).
+- **Remise à zéro** : l'élève choisit « Remettre à zéro… » (toute la formation, un module ou seulement les QCM) ; sur un compte, elle s'applique à tous ses appareils.
+- **Ordinateur partagé** : à la déconnexion, la copie locale de la progression est effacée.
+
+### Administration (tableau de bord Supabase)
+
+- Voir les élèves et leur dernière activité : *Table Editor → ppl_progress* (colonnes `name` et `updated_at`).
+- Supprimer un compte : *Authentication → Users* (sa progression est supprimée avec lui).
+- Mot de passe oublié : dans le *SQL Editor*, remplacer `NOUVEAU` et l'identifiant puis exécuter :
+
+```sql
+update auth.users
+set encrypted_password = extensions.crypt('NOUVEAU', extensions.gen_salt('bf'))
+where email = 'identifiant@eleves.labo-ppl.invalid';
+```
+
+La clé utilisée par la page (`sb_publishable_…`, dans `source/s_acct.js`) est publique par nature : ce sont les règles RLS qui protègent les données.
+
 ## Liens directs vers un simulateur
 
 Chaque simulateur a sa propre ancre, pratique pour partager un lien précis ou l'intégrer à un cours :
